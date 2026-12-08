@@ -27,7 +27,7 @@
   document.getElementById("r07-sheet-image").addEventListener("error",e=>{e.currentTarget.hidden=true;});
   function route(){
     const h=location.hash;
-    if(h!=="#printers"&&!h.startsWith("#printers/")){if(active==="dynamics"){playing=false;img.removeAttribute("src");}active=null;return;}
+    if(h!=="#printers-r07"&&!h.startsWith("#printers/")){if(active==="dynamics"){playing=false;img.removeAttribute("src");}active=null;return;}
     const next=h==="#printers/model"?"model":h==="#printers/joint"?"joint":h==="#printers/dynamics"?"dynamics":"overview";
     Object.entries(sections).forEach(([id,el])=>{el.hidden=id!==next;});
     root.querySelectorAll("[data-r07-tab]").forEach(a=>{if(a.dataset.r07Tab===(next==="model"?"overview":next))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});

@@ -1,0 +1,155 @@
+{
+  "revision": "R09",
+  "status": "engineering calculation for a prototype, no physical acceptance",
+  "units": "SI except displacements in mm",
+  "source_pins": [
+    {
+      "source": "cad/geometry.json",
+      "sha256": "9eac8e2f75d97910999c3bac0216991c7a375233c2867515f1109455157142cc"
+    },
+    {
+      "source": "cad/assembly-index.json",
+      "sha256": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41"
+    },
+    {
+      "source": "cad/LEN_R09_Flush_Concept.step",
+      "sha256": "80b39dea3a4e5dd120a65a528e99ae58d183845f01fe34fb3bbe5809746cc669"
+    },
+    {
+      "source": "physics/mass-input.json",
+      "sha256": "f08a1c2463658387a38250fcf90678a86a5e186baf58f215c89609699ef07288"
+    },
+    {
+      "source": "physics/results.json",
+      "sha256": "2d5e1f6f57af7604f7913bf74576167ec63eb2f6e4b17a86aab4fc913fbe69c5"
+    },
+    {
+      "source": "physics/motion-field.json",
+      "sha256": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
+    },
+    {
+      "source": "deck/verification.json",
+      "sha256": "148a1c11ad7b8a04bcbe739b19a71626f62380bca5613fa1cf0e2a4a4173081b"
+    },
+    {
+      "source": "deck/trim-sensitivity.json",
+      "sha256": "a34d742024c8ca33bb855e02dc108f099b04a2567c4009b7c64e2f263d76e053"
+    },
+    {
+      "source": "deck/cluster-check.json",
+      "sha256": "a718cda8ec7c805fe43fb25707c585a13f2d8cadd5a2a726ebf4cba106b7874b"
+    },
+    {
+      "source": "support/support-screen.json",
+      "sha256": "4407f6910669982cae80b63d531b96b46baf352d98dacefe68620d83ed918b80"
+    },
+    {
+      "source": "physics/fit-summary-complete.json",
+      "sha256": "4e9919f7e91b29c4d68b1740e24b0d795b35f49a5494937219424de8bef64874"
+    },
+    {
+      "source": "joint/center-m8-force-check.json",
+      "sha256": "f2d99a8419f5b13aa13e56f60e01fb5736bf3faab25780b8213df88b9c19465c"
+    },
+    {
+      "source": "joint/lap-force-check.json",
+      "sha256": "de80e24b623dac5e0a07000965593e774e778aef3a46f9b11040f6f20501f9ea"
+    },
+    {
+      "source": "joint/direct-bearing-check.json",
+      "sha256": "e428cf4424418b3bc945496816d50e881f4970e2f70626321d9385e4555ba2b2"
+    },
+    {
+      "source": "deck/README.md",
+      "sha256": "e0ba6b3905c064bf97a9556377fb60b5be31b193a135ffce87cc16105149269b"
+    },
+    {
+      "source": "media/r09-load.pdf",
+      "sha256": "2e24d2a068be7ddd6ebf1bf8e7dc1636a6eb3aa76e1a205f525864c7ed28a93d"
+    },
+    {
+      "source": "media/motion-animation-receipt.json",
+      "sha256": "fe78d37593934a58f6b406594848166bc4b395cc95732a3b8f50f8cbb1346208"
+    },
+    {
+      "source": "media/r09-motion.gif",
+      "sha256": "128dbfe3b80431043c66a7f7edf084e250337ce5eff9738bf617d3dd62352edb"
+    },
+    {
+      "source": "media/r09-motion-poster.png",
+      "sha256": "2a89ea20fec83f58f0a3716f4174b2b2b66bcec7bca544d23d5c6250b78941f8"
+    }
+  ],
+  "published_values": {
+    "equipment_kg": 480,
+    "equipment_count": 8,
+    "rated_per_machine_kg": 60,
+    "structure_kg_rounded": 187.61224,
+    "total_kg_rounded": 667.61224,
+    "working_pad_reaction_kN_range_rounded": [
+      0.918,
+      1.738
+    ],
+    "factored_peak_pad_kN": 2.537,
+    "factored_combination": "1.35 G + 1.5 Q",
+    "upper_lap_vertical_from_weight_N": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "upper_outer_bearing_faces": 4,
+    "area_per_face_mm2": 560,
+    "long_term_upper_mdf_peak_mm": 2.29,
+    "mdf_limit_mm": 2.493,
+    "unknown_clustered_machine_feet_screen_mm": 2.85,
+    "illustrative_motion_amplitude_mm": 0.0369,
+    "motion_frequency_Hz": 6.5,
+    "motion_force_N_per_machine": 0.382,
+    "motion_damping": 0.04,
+    "equilibrium_cases_checked": 1961,
+    "friction_cases_above_assumed": 9,
+    "friction_required_max": 0.324,
+    "friction_assumed": 0.3
+  },
+  "limitations": [
+    "Rounded values from the engineering coordination receipt; not recalculated by the interface.",
+    "Foot stiffness and contact, actual force spectrum, supports, machine foot arrangement, fastener fit and first-article geometry require physical checks."
+  ],
+  "public_documents": {
+    "r09-load.pdf": {
+      "sha256": "2e24d2a068be7ddd6ebf1bf8e7dc1636a6eb3aa76e1a205f525864c7ed28a93d",
+      "bytes": 258081,
+      "pages": 1,
+      "source_pins_at_render": {
+        "cad/LEN_R09_Flush_Concept.step": "80b39dea3a4e5dd120a65a528e99ae58d183845f01fe34fb3bbe5809746cc669",
+        "physics/mass-input.json": "f08a1c2463658387a38250fcf90678a86a5e186baf58f215c89609699ef07288",
+        "physics/results.json": "2d5e1f6f57af7604f7913bf74576167ec63eb2f6e4b17a86aab4fc913fbe69c5",
+        "physics/fit-summary-complete.json": "4e9919f7e91b29c4d68b1740e24b0d795b35f49a5494937219424de8bef64874",
+        "physics/motion-field.json": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d",
+        "joint/center-m8-force-check.json": "f2d99a8419f5b13aa13e56f60e01fb5736bf3faab25780b8213df88b9c19465c",
+        "joint/lap-force-check.json": "de80e24b623dac5e0a07000965593e774e778aef3a46f9b11040f6f20501f9ea",
+        "joint/direct-bearing-check.json": "e428cf4424418b3bc945496816d50e881f4970e2f70626321d9385e4555ba2b2",
+        "deck/README.md": "e0ba6b3905c064bf97a9556377fb60b5be31b193a135ffce87cc16105149269b",
+        "deck/cluster-check.json": "a718cda8ec7c805fe43fb25707c585a13f2d8cadd5a2a726ebf4cba106b7874b"
+      }
+    },
+    "r09-motion.gif": {
+      "sha256": "128dbfe3b80431043c66a7f7edf084e250337ce5eff9738bf617d3dd62352edb",
+      "bytes": 1005286,
+      "frames": 24,
+      "image_px": [
+        768,
+        960
+      ],
+      "display_period_s": 2.4,
+      "slowdown": 15.6,
+      "displacement_scale": 3000,
+      "field_sha256": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
+    },
+    "r09-motion-poster.png": {
+      "sha256": "2a89ea20fec83f58f0a3716f4174b2b2b66bcec7bca544d23d5c6250b78941f8",
+      "bytes": 66748
+    }
+  }
+}

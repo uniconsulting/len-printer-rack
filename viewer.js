@@ -298,7 +298,8 @@ function prepareModel(){
 function route(){
  expandStage(false);
  const slug=location.hash.slice(1),product=slug==="printers-r06"?"printers":slug==="storage"?"storage":null;
- const r07=slug==="printers"||slug.startsWith("printers/");
+ if(slug==="printers"){location.replace("review/r09/");return;}
+ const r07=slug==="printers-r07"||slug.startsWith("printers/");
  $("r07").hidden=!r07;
  $("r07-return").hidden=product!=="printers";
  if(r07){if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();$("catalog").hidden=true;$("app").hidden=true;document.title="Лён / Для принтеров / R07";return;}
