@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+<title id="title">Схема опирания двух рам и восемь мест</title><desc id="desc">Четыре места сверху, четыре снизу. Две независимые верхние рамы опираются на три портала. Средняя опора несёт концы обеих рам. Зелёным отмечен контакт.</desc>
+<defs><g id="printer"><rect x="0" y="0" width="52" height="49" rx="5" fill="#ebece8" stroke="#929a95"/><rect x="7" y="7" width="38" height="34" rx="3" fill="#cdd3ce" stroke="#929a95"/><path d="M14 44h24" stroke="#68736c" stroke-width="1.5" stroke-linecap="round"/><circle cx="45" cy="4.5" r="1.7" fill="#29835b"/></g><marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="m0 0 10 5-10 5z" fill="#126644"/></marker></defs>
+<text x="180" y="20" text-anchor="middle" font-size="12" fill="#454e48" font-family="Garet,Arial">4 места · верхняя полка</text>
+<g stroke="#3c4941" stroke-width="10" fill="none" stroke-linecap="square"><path d="M30 94V218M180 94V218M330 94V218"/></g>
+<g fill="#303e35"><rect x="21" y="96" width="18" height="10" rx="1"/><rect x="168" y="96" width="24" height="10" rx="1"/><rect x="321" y="96" width="18" height="10" rx="1"/></g>
+<g fill="#46d186" stroke="#19794d" stroke-width=".6"><rect x="25" y="89" width="12" height="7"/><rect x="168" y="89" width="11" height="7"/><rect x="181" y="89" width="11" height="7"/><rect x="323" y="89" width="12" height="7"/></g>
+<rect x="21" y="82" width="158" height="7" rx="1" fill="#3d4942"/><rect x="181" y="82" width="158" height="7" rx="1" fill="#3d4942"/>
+<g stroke="#126644" stroke-width="2" marker-end="url(#arr)"><path d="M31 65v13"/><path d="M172 65v13"/><path d="M188 65v13"/><path d="M329 65v13"/></g>
+<use href="#printer" x="48" y="31"/><use href="#printer" x="112" y="31"/><use href="#printer" x="196" y="31"/><use href="#printer" x="260" y="31"/>
+<g fill="#3d4942"><rect x="20" y="198" width="159" height="9" rx="1"/><rect x="181" y="198" width="159" height="9" rx="1"/><rect x="20" y="218" width="20" height="5" rx="1"/><rect x="170" y="218" width="20" height="5" rx="1"/><rect x="320" y="218" width="20" height="5" rx="1"/></g>
+<use href="#printer" x="48" y="147"/><use href="#printer" x="112" y="147"/><use href="#printer" x="196" y="147"/><use href="#printer" x="260" y="147"/>
+<g fill="#126644" font-family="Garet,Arial" font-size="12" text-anchor="middle"><rect x="89" y="113" width="182" height="25" rx="6" fill="#dcf6e7"/><text x="180" y="130">Общая средняя опора</text></g>
+<path d="M180 113V104" stroke="#126644" stroke-width="1.4"/>
+<text x="180" y="247" text-anchor="middle" font-size="12" fill="#454e48" font-family="Garet,Arial">4 места · нижняя полка</text></svg>

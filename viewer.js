@@ -297,7 +297,11 @@ function prepareModel(){
 }
 function route(){
  expandStage(false);
- const slug=location.hash.slice(1),product=["printers","storage"].includes(slug)?slug:null;
+ const slug=location.hash.slice(1),product=slug==="printers-r06"?"printers":slug==="storage"?"storage":null;
+ const r07=slug==="printers"||slug.startsWith("printers/");
+ $("r07").hidden=!r07;
+ $("r07-return").hidden=product!=="printers";
+ if(r07){if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();$("catalog").hidden=true;$("app").hidden=true;document.title="Лён / Для принтеров / R07";return;}
  if(!product){
    if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();
    $("catalog").hidden=false;$("app").hidden=true;document.title="Лён / Стеллажи";window.scrollTo(0,0);return;
@@ -305,7 +309,7 @@ function route(){
  S.product=product;const storage=product==="storage";
  groups=allGroups.filter(g=>storage?g.product==="storage":g.product!=="storage");sheets=storage?storageSheets:printerSheets;motion=storage?[]:printerMotions;
  S.pick=null;S.mode="assembly";S.palette="real";$("palette").value="real";motionPlaying=false;
- $("catalog").hidden=true;$("app").hidden=false;$("productTitle").textContent=storage?"Для деталей и катушек":"Для принтеров";$("productRevision").textContent=storage?"Складской стеллаж · R0":"Стеллаж для 3D-принтеров · R06";
+ $("catalog").hidden=true;$("app").hidden=false;$("productTitle").textContent=storage?"Для деталей и катушек":"Для принтеров";$("productRevision").textContent=storage?"Складской стеллаж · R0":"Архив R06 · 7 принтеров";
  document.title="Лён / Стеллажи / "+$("productTitle").textContent;
  document.querySelectorAll("[data-mode]").forEach(b=>b.hidden=!(storage?["assembly","sframe","shardware"]:["assembly","end","x","explode","printer"]).includes(b.dataset.mode));
  fillDocuments();chooseSheet();setSheet(false);panel();home();window.scrollTo(0,0);prepareModel();
