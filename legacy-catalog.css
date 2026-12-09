@@ -62,7 +62,6 @@
   font-size: 15px;
   white-space: nowrap;
 }
-.passport-home img { display: block; width: clamp(85px, 9vw, 103px); height: auto; }
 
 .passport-return {
   gap: 7px;
@@ -416,9 +415,6 @@ body.inspect-full #app .passport-footer { visibility: hidden; }
 
 @media (max-width: 480px) {
   .passport-header { min-height: 58px; column-gap: 12px; }
-  .passport-home { flex-direction: column; align-items: flex-end; justify-content: center; gap: 1px; }
-  .passport-home img { width: 70px; }
-  .passport-home span { font-size: 13px; line-height: 1; }
   .passport-return { font-size: 12px; gap: 5px; }
   .passport-return svg { width: 15px; height: 15px; }
   .passport-revision { font-size: 12px; padding-inline: 8px; }

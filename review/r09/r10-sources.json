@@ -248,16 +248,16 @@
   ],
   "public_documents": {
     "index.html": {
-      "sha256": "be85c488f2d28f7b58617fd88f24177a3f30ade856c58af6e2e83efa02a523bf",
-      "bytes": 20108
+      "sha256": "044c1f971fd71930a314fa8ca72dabb8fc5c1d7f25619a83ffcdae85fe57c94c",
+      "bytes": 18383
     },
     "r09.css": {
-      "sha256": "c8062bf0bb4c7e41ced329c73649e24d7632e64c89f796dea623686733959045",
-      "bytes": 17064
+      "sha256": "76a3bdd8e6eb54e4c0fb834985ab8dab02ef7ae0ad3d505dcc238808395bd4ff",
+      "bytes": 20052
     },
     "r09.js": {
-      "sha256": "b53ee17eb239d45de821b7353e001396d952c84195293cedf2b42435e429ac69",
-      "bytes": 24164
+      "sha256": "c89ce070d16e627af347f66aba99bf183bfd05c304ab498563beac56188ccc4c",
+      "bytes": 29743
     },
     "r10-geometry.json": {
       "sha256": "fe2149ee139380dbd41d4e76a4733856fc4964164e2cbd3d478b6f857951043a",
@@ -273,8 +273,8 @@
       "bytes": 72406
     },
     "r10-layout.pdf": {
-      "sha256": "c7c1e6644474319fbca02354d67b13add21bee84e97d4550a1053c31c61ab17b",
-      "bytes": 110544,
+      "sha256": "312549adf685109b99d029c1cea12223d769117f8afbdefb30567424dfe913c9",
+      "bytes": 162879,
       "pages": 2,
       "source_pins_at_render": {
         "cad/assembly-index.json": "e1e024b28186e3724eaee7c9fe0a98a6cd43985c8898709a08bffab59e7f9c12",
@@ -283,8 +283,8 @@
       }
     },
     "r10-load.pdf": {
-      "sha256": "c721528f2716452c825dfdc7227b1e5163eb4bf6dd2cc8bff2e69f0423464302",
-      "bytes": 51844,
+      "sha256": "382dc8ae46c17d8df54cd93d9a99fca38b9404d12e003cbcbbd9a109158e0850",
+      "bytes": 109034,
       "pages": 1,
       "source_pins_at_render": {
         "validation/final-static.json": "53d62ddcd410151042f68d6069a551a51e3e06f2d22cb20cbbc5babc33818e0c",
@@ -297,8 +297,8 @@
       }
     },
     "r10-motion.gif": {
-      "sha256": "9ab2f9503e7e2ff00bae0f63ea1cb25102bffa4ba19cee5cfe985a637403b84a",
-      "bytes": 533663,
+      "sha256": "0dc44783cf31c8d83e8c511c79c0e9e305696fb59230a9a8b8782fd781fc4a21",
+      "bytes": 357406,
       "image_px": [
         900,
         740
@@ -307,8 +307,8 @@
       "field_sha256": "e605d7d6d8be522e2870431af24e48f12fe63ff1374e4a5522f7d1fa664af78e"
     },
     "r10-motion-poster.png": {
-      "sha256": "4ac0c53af04682c57a6b6ea42bfbf62a54674404b7db95be013a378038404b63",
-      "bytes": 33763,
+      "sha256": "554ecff0b8b85997c4414be5a81bfaa801fdf891b7694a2cb01a4caf29f773e4",
+      "bytes": 33407,
       "image_px": [
         900,
         740
@@ -349,8 +349,12 @@
       "bytes": 7362
     },
     "assets/len-engineering.svg": {
-      "sha256": "22e6c2a83af6579204dc38df52b6c2de9858cc0ad5d07ee4a7c8ab0295ab40a4",
-      "bytes": 17639
+      "sha256": "47ea4fbfd878f1bab4ecf4a30970175ef62a7691a1ea7099d4b8809672bef105",
+      "bytes": 18313
+    },
+    "assets/len-lab.svg": {
+      "sha256": "47ea4fbfd878f1bab4ecf4a30970175ef62a7691a1ea7099d4b8809672bef105",
+      "bytes": 18313
     }
   },
   "pdf_reader": {

@@ -6,27 +6,27 @@
   <meta name="theme-color" content="#f4f2ee">
   <title>Лён Лаб / Стеллаж R10</title>
   <link rel="icon" href="../../assets/4416e581725fcc55de.svg">
-  <link rel="stylesheet" href="r09.css?v=studio1">
-  <link rel="stylesheet" href="../../legacy-catalog.css?v=passport1">
+  <link rel="stylesheet" href="r09.css?v=equipment1">
+  <link rel="stylesheet" href="../../legacy-catalog.css?v=lab1">
   <script defer blocking="render" src="../../rack-motion.js?v=studio1"></script>
   <link rel="stylesheet" href="../../pdf-reader/reader.css?v=passport1">
-  <link rel="stylesheet" href="../../engineering-ui.css?v=showcase2">
+  <link rel="stylesheet" href="../../engineering-ui.css?v=lab1">
   <link rel="stylesheet" href="../../rack-passport.css?v=showcase2">
   <link rel="stylesheet" href="../../load-indicator.css?v=showcase2">
   <script defer src="../../load-indicator.js?v=showcase2"></script>
-  <script defer src="../../rack-passport.js?v=showcase2"></script>
+  <script defer src="../../rack-passport.js?v=equipment1"></script>
   <script type="module" src="../../pdf-reader/reader.js?v=showcase2"></script>
 </head>
 <body class="passport-page passport-r10 rack-passport">
 <header class="passport-header">
-  <a class="passport-home" href="../../#catalog" aria-label="Лён Лаб"><img src="../../assets/e0f90b6738542d33c5.svg" width="582" height="202" alt=""><span>Лаб</span></a>
+  <a class="passport-home" href="../../#catalog" aria-label="Лён Лаб"><img src="../../assets/len-lab.svg" width="912" height="202" alt=""></a>
   <a class="passport-return" href="../../#rack-r10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>В каталог</a><span class="passport-revision">Ревизия R10</span>
 </header>
 
 <main class="main rack-passport-shell">
   <div class="title passport-lead rack-passport-head">
     <h1>Стеллаж для 3D-принтеров</h1>
-    <p>2440 × 768 × 1331 мм · два яруса и четыре съёмные полки</p>
+    <p>Два яруса по четыре места. В этой компоновке семь мест заняты принтерами, а место В3 на верхнем ярусе оставлено в резерве.</p>
   </div>
   <nav class="rack-passport-nav" aria-label="Разделы паспорта R10">
     <a href="#model" data-rack-tab="model">3D-модель</a>
@@ -59,21 +59,48 @@
       <footer class="model-foot">
         <div class="model-options" role="group" aria-label="Видимость слоёв модели">
           <label><input type="checkbox" id="decks" checked> Настилы</label>
+          <label><input type="checkbox" id="printers" checked disabled> Принтеры</label>
         </div>
         <span id="r10-orbit-hint">Вращайте модель мышью, пальцем или стрелками.</span>
       </footer>
       <p class="r10-finish-note">На модели показаны чёрная порошковая окраска каркаса и дубовая отделка МДФ.</p>
       <p id="joint-note" class="overlay-note" hidden><strong>Выделено: EPDM 2 мм.</strong> Только по верхним 6 мм торцов рам. Полоса закреплена на левой раме, свободная толщина 2,5 мм; ниже — свободная щель 2 мм. Опора обеих рам — общая стальная поперечина.</p>
+      <p id="printer-error" class="overlay-note" role="status" hidden>Не удалось загрузить принтеры. Каркас можно рассмотреть отдельно.</p>
     </section>
 
     <aside class="info" aria-label="Конструкция">
       <div class="explain" aria-live="polite">
         <h2 id="mode-title">Стеллаж в сборе</h2>
-        <p id="mode-copy">Два яруса опираются на стальной каркас. На каждом ярусе по две съёмные полки с настилами из МДФ.</p>
+        <p id="mode-copy">Четыре съёмные полки лежат на трёх стальных порталах. Верхние рамы сходятся над общей поперечиной. Между их торцами проходит полоса EPDM, а под настилами из МДФ толщиной 25 мм лежат упругие прокладки.</p>
         <a id="edge-sheet" class="text-link" href="#layers" hidden>Разрез через стойку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
       </div>
+      <div class="dimensions r10-overview">
+        <h2>Габариты</h2>
+        <dl>
+          <div><dt>Стеллаж <span>Ширина × глубина × высота</span></dt><dd>2440 × 768 × 1331 <small>мм</small></dd></div>
+          <div><dt>Верхняя рама полки</dt><dd>1219 × 768 <small>мм</small></dd></div>
+          <div><dt>Нижняя рама полки</dt><dd>1200 × 726 <small>мм</small></dd></div>
+        </dl>
+      </div>
+      <details class="passport-disclosure r10-module-sizes">
+        <summary>Размеры модулей и стыка</summary>
+        <dl>
+          <div><dt>Левый верхний модуль с установленной полосой EPDM</dt><dd>1221 × 768 × 116 мм</dd></div>
+          <div><dt>Правый верхний модуль</dt><dd>1219 × 768 × 116 мм</dd></div>
+          <div><dt>Нижний модуль с лапками</dt><dd>1200 × 768 × 68 мм</dd></div>
+        </dl>
+        <p>Наружный край верхней рамы совпадает с краем стойки. У нижней рамы зазор по 1 мм с каждого торца. Полоса EPDM высотой 6 мм закреплена на торце левой верхней рамы. Её толщина до сборки 2,5 мм, в стыке 2 мм.</p>
+      </details>
     </aside>
   </div>
+    <details class="placement passport-disclosure" id="placement" hidden>
+      <summary>Размещение принтеров по ярусам</summary>
+      <div id="placement-groups" class="placement-groups"></div>
+    </details>
+    <div class="rack-actions r10-model-actions">
+      <a href="r10-assembly.step" download>Скачать STEP сборки</a>
+      <a href="#layers">Разрез полки</a>
+    </div>
   </section>
 
   <section class="r10-panel" id="description" data-rack-panel="description" aria-labelledby="r10-description-title" hidden>
@@ -147,7 +174,7 @@
     <div class="section-heading section-heading-action">
       <div><h2 id="layout-title">Компоновка</h2><p>Четыре съёмные полки, три портала, средний стык с верхней уплотняющей полосой EPDM.</p></div>
       <div class="passport-document-actions">
-        <a href="r10-layout.pdf" class="action" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Компоновка и разрез · R10">Чертёж · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a href="r10-layout.pdf?v=lab1" class="action" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Компоновка и разрез · R10">Чертёж · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
     <div class="drawing-layout layout-content">
@@ -168,7 +195,7 @@
 <footer class="passport-footer"><small>© 2026 Лён Лаб</small></footer>
 <script defer src="../../rack-material.js?v=studio1"></script>
 <script defer src="../../rack-sections.js?v=20261209-cpu"></script>
-<script defer src="r09.js?v=showcase2"></script>
+<script defer src="r09.js?v=equipment1"></script>
 </body>
 </html>
 

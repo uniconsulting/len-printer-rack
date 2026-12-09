@@ -239,8 +239,8 @@
       "bytes": 16188
     },
     "r09-layout-preview.png": {
-      "sha256": "3924782b9fa8c5a785e108969e12e82d411c3833ccb13c4391af199499bf0c04",
-      "bytes": 254629,
+      "sha256": "86f88ea00b34fa969801e3e538562ded4b2191b690eaef97c6c84c38edd54eec",
+      "bytes": 251790,
       "source_pins_at_render": {
         "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
         "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
@@ -255,8 +255,8 @@
       ]
     },
     "r09-layout.pdf": {
-      "sha256": "7c799853290442948f547a816ae3087a983a53816707a8d047eb443c3cc2ce1c",
-      "bytes": 140163,
+      "sha256": "a344752202fb900f1b88ff98aa1b4dafc03777b02f6a651b3ec2d3dba687556b",
+      "bytes": 189528,
       "source_pins_at_render": {
         "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
         "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
@@ -268,8 +268,8 @@
       "pages": 2
     },
     "r09-load.pdf": {
-      "sha256": "b05b25163e8dd987005cbe7f3a52d41f3d7bb00aa04f60190daf3338dd81edea",
-      "bytes": 53365,
+      "sha256": "1f833aeb0c4acaa2b7ea582f5fa6af7927995a2091c9b5cfbbab21bdfe8d3aef",
+      "bytes": 110675,
       "source_pins_at_render": {
         "cad/LEN_R09_Flush_Concept.step": "80b39dea3a4e5dd120a65a528e99ae58d183845f01fe34fb3bbe5809746cc669",
         "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
@@ -286,8 +286,8 @@
       "pages": 1
     },
     "r09-motion-poster.png": {
-      "sha256": "a9be07ce03f25707719697f23bca88be7a0546006ddcd2b4cabd72f55f3598c3",
-      "bytes": 33714,
+      "sha256": "421f5882d7f92551b671ed4b1ca5cc58ac9f35bbdf45a3faf5884dea06e93b19",
+      "bytes": 33381,
       "source_pins_at_render": {
         "physics/motion-field.json": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
       },
@@ -297,8 +297,8 @@
       ]
     },
     "r09-motion.gif": {
-      "sha256": "2f591228a7a4b737f56bab99013455d84069729708573ad3f46eb96048bed110",
-      "bytes": 514485,
+      "sha256": "fe98059b17b7e325b67d54138497a22aa3f9c370cc5af1ed2bc85bfb759c0d60",
+      "bytes": 337429,
       "source_pins_at_render": {
         "physics/motion-field.json": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
       },
@@ -314,8 +314,8 @@
       "field_sha256": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
     },
     "r09-section.png": {
-      "sha256": "2d7d569367a56acb404eb951d53473efc7c7539301357c875ef9f2bf782816d7",
-      "bytes": 251216,
+      "sha256": "c1e69b8c640d5be2146e8fe036c6147b737350497dbf7dbfa2996b8e58d8bd62",
+      "bytes": 248952,
       "source_pins_at_render": {
         "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
         "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
@@ -431,6 +431,10 @@
     "assets/4416e581725fcc55de.svg": {
       "sha256": "4416e581725fcc55de902d0c245ddaf72f7025397e1c750dd450d17a9f844114",
       "bytes": 7362
+    },
+    "assets/len-lab.svg": {
+      "sha256": "47ea4fbfd878f1bab4ecf4a30970175ef62a7691a1ea7099d4b8809672bef105",
+      "bytes": 18313
     }
   },
   "printer_layout": {

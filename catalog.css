@@ -31,9 +31,7 @@
   min-block-size: var(--eng-topbar); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(200px, 250px);
   align-items: center; gap: 8px clamp(14px, 2vw, 32px); padding-block: 4px; border-block-end: 1px solid var(--eng-line);
 }
-.library-brand { display: inline-flex; inline-size: fit-content; min-height: 44px; align-items: center; gap: 9px; text-decoration: none; }
-.library-brand img { display: block; inline-size: 99px; block-size: auto; }
-.library-brand span { color: var(--eng-muted); font: var(--eng-control-type); letter-spacing: -.02em; }
+.library-brand { display: inline-flex; inline-size: fit-content; min-height: 44px; align-items: center; text-decoration: none; }
 .library-nav { display: flex; gap: 2px; padding: 3px; border-radius: var(--eng-radius); background: var(--eng-control-wash); }
 .library-nav a {
   display: inline-flex; align-items: center; min-height: var(--eng-touch-target); padding-inline: 14px;
@@ -251,8 +249,6 @@
   .library-hero-model .library-icon { display: none; }
   .library-header { grid-template-columns: 1fr auto auto; column-gap: 7px; }
   .library-nav a { padding-inline: 10px; }
-  .library-brand img { inline-size: 83px; }
-  .library-brand span { font-size: 13px; }
   .library-search-toggle { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid var(--eng-control-line); border-radius: 50%; background: var(--eng-surface); }
   .library-search-toggle[aria-expanded=true] { color: #183a28; background: var(--eng-mint); }
   .library-search { grid-column: 1 / -1; margin-block-end: 10px; }
@@ -287,16 +283,14 @@
 @media (max-width: 410px) {
   .library-hero-actions { gap: 6px; }
   .library-hero-model .library-icon { display: none; }
-  .library-brand { flex-direction: column; align-items: flex-end; justify-content: center; gap: 1px; }
-  .library-brand img { width: 70px; height: auto; }
-  .library-brand span { font-size: 13px; line-height: 1; }
   .library-nav a { padding-inline: 9px; }
   .library-header { gap: 4px; }
   .library-hero-caption-copy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .library-reading { display: grid; gap: 1px; }
 }
 @media (max-width: 350px) {
-  .library-nav a { padding-inline: 6px; font-size: 13px; }
+  .library-nav { gap: 0; padding-inline: 2px; }
+  .library-nav a { padding-inline: 3px; font-size: 13px; }
   .library-hero-actions .library-icon { display: none; }
   .library .library-hero .library-hero-actions a { font-size: 13px; padding-inline: 9px; }
 }

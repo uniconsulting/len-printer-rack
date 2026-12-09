@@ -26,7 +26,7 @@ body:has(#catalog-model[open]) {
   line-height: 1.45;
   overscroll-behavior: contain;
   overflow: auto;
-  scroll-padding: 118px 0 18px;
+  scroll-padding: 148px 0 18px;
 }
 
 #catalog-model[open] {
@@ -67,6 +67,13 @@ body:has(#catalog-model[open]) {
   padding: 16px var(--model-gutter);
   border-bottom: 1px solid var(--model-line);
   background: var(--model-paper);
+}
+
+.model-detail-brand {
+  display: block;
+  inline-size: min(var(--eng-brand-width), 121px);
+  block-size: auto;
+  margin-block-end: 8px;
 }
 
 #catalog-model-title {
@@ -710,7 +717,7 @@ body:has(#catalog-model[open]) {
   #catalog-model {
     width: min(475px, calc(100% - 32px));
     max-height: calc(100% - 32px);
-    scroll-padding-block-start: 94px;
+    scroll-padding-block-start: 125px;
   }
   .model-detail-body {
     grid-template-columns: 1fr;

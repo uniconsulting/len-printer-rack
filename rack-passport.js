@@ -8,6 +8,8 @@
 
   function canonicalHash(hash, storage) {
     const [section, nested] = (storage ? hash.slice(9) : hash.slice(1)).split("/");
+    if (!storage && (section === "placement" || section === "printers")) return "#" + section;
+    if (!storage && section === "model" && nested === "printers") return "#printers";
     if (descriptionAliases.has(section)) return storage ? "#storage/description" : "#description";
     if (modelAliases.has(section) || (section === "model" && nested)) {
       if (!storage && section === "model" && modelViews.has(nested)) return `#${nested}`;

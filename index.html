@@ -4,13 +4,13 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/9cad67c1dfff23836c.woff2">
 <link rel="stylesheet" href="load-indicator.css?v=showcase2">
 <script defer src="load-indicator.js?v=showcase2"></script>
-<link rel="stylesheet" href="site.css?v=drawings-reader"><link rel="stylesheet" href="r07.css"><link rel="stylesheet" href="legacy-catalog.css?v=passport1"><noscript><style>#canvas,.camera,.tabs,.zoom,#inspector,.pin{display:none!important}#still{display:block!important}#sheetPanel[hidden]{display:block!important}</style></noscript><script>if(location.hash==="#printers")location.replace("review/r09/");</script><link rel="stylesheet" href="pdf-reader/reader.css?v=passport1"><script type="module" src="pdf-reader/reader.js?v=showcase2"></script>
-<link rel="stylesheet" href="catalog.css?v=showcase2">
+<link rel="stylesheet" href="site.css?v=drawings-reader"><link rel="stylesheet" href="r07.css?v=lab1"><link rel="stylesheet" href="legacy-catalog.css?v=lab1"><noscript><style>#canvas,.camera,.tabs,.zoom,#inspector,.pin{display:none!important}#still{display:block!important}#sheetPanel[hidden]{display:block!important}</style></noscript><script>if(location.hash==="#printers")location.replace("review/r09/");</script><link rel="stylesheet" href="pdf-reader/reader.css?v=passport1"><script type="module" src="pdf-reader/reader.js?v=showcase2"></script>
+<link rel="stylesheet" href="catalog.css?v=lab1">
 <link rel="stylesheet" href="models-shelf.css?v=showcase2">
-<link rel="stylesheet" href="model-detail.css?v=showcase2">
-<link rel="stylesheet" href="engineering-ui.css?v=showcase2">
+<link rel="stylesheet" href="model-detail.css?v=lab1">
+<link rel="stylesheet" href="engineering-ui.css?v=lab1">
 <link rel="stylesheet" href="rack-passport.css?v=showcase2">
-<script defer src="rack-passport.js?v=showcase2"></script>
+<script defer src="rack-passport.js?v=equipment1"></script>
 <script defer src="model-spec.js"></script>
 <script defer blocking="render" src="rack-motion.js?v=studio1"></script>
 <script defer src="catalog-shell.js?v=showcase2"></script>
@@ -20,8 +20,7 @@
 <div class="library" id="catalog">
   <header class="library-header library-inset">
     <a class="library-brand" href="#catalog" aria-label="Лён Лаб">
-      <img src="assets/e0f90b6738542d33c5.svg" width="582" height="202" alt="">
-      <span>Лаб</span>
+      <img src="assets/len-lab.svg" width="912" height="202" alt="">
     </a>
     <nav class="library-nav" aria-label="Разделы каталога">
       <a href="#racks">Стеллажи</a>
@@ -262,6 +261,7 @@
   <dialog id="catalog-model" class="model-detail" aria-labelledby="catalog-model-title">
     <header class="model-detail-header">
       <div>
+        <img class="model-detail-brand" src="assets/len-lab.svg" width="912" height="202" alt="Лён Лаб">
         <h2 id="catalog-model-title" tabindex="-1">Горшок Лён х Дионк</h2>
         <p>Модель для 3D-печати</p>
       </div>
@@ -383,7 +383,7 @@
 </div>
 <div id="r07" class="r07" hidden>
 <header class="passport-header">
-  <a class="passport-home" href="#catalog" aria-label="Лён Лаб"><img src="assets/e0f90b6738542d33c5.svg" width="582" height="202" alt=""><span>Лаб</span></a>
+  <a class="passport-home" href="#catalog" aria-label="Лён Лаб"><img src="assets/len-lab.svg" width="912" height="202" alt=""></a>
   <a class="passport-return" href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>В каталог</a><span class="passport-revision">Архив R07</span>
 </header>
  <main class="r07-main"><div class="r07-head passport-lead"><h1>Стеллаж для принтеров</h1><p>8 мест по 60 кг в расчёте. Нагрузку предстоит проверить на образце.</p></div>
@@ -427,8 +427,8 @@
    <div class="r07-motion-grid">
       <div class="r07-motion">
         <div class="r07-motion-tabs" aria-label="Расчётный отклик"><button type="button" data-r07-motion="gravity" aria-pressed="true">Вес</button><button type="button" data-r07-motion="vibration" aria-pressed="false">Колебания</button><button type="button" data-r07-motion="deck" aria-pressed="false">Прогиб</button><button type="button" data-r07-motion="supports" aria-pressed="false">Опоры</button></div>
-        <div class="r07-motion-screen"><img id="r07-motion-img" src="media/r07-physics-poster.png" alt="Расчётная анимация"><p id="r07-motion-error" hidden>Файл анимации пока недоступен.</p><button id="r07-play" class="r07-btn r07-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>Запустить</button></div>
-        <div class="r07-motion-actions"><strong id="r07-motion-name">Вес и реакции опор</strong><a id="r07-open-motion" href="media/r07-gravity.gif" target="_blank" rel="noopener">GIF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        <div class="r07-motion-screen"><img id="r07-motion-img" src="media/r07-physics-poster.png?v=lab1" alt="Расчётная анимация"><p id="r07-motion-error" hidden>Файл анимации пока недоступен.</p><button id="r07-play" class="r07-btn r07-primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 12 8-12 8z"/></svg>Запустить</button></div>
+        <div class="r07-motion-actions"><strong id="r07-motion-name">Вес и реакции опор</strong><a id="r07-open-motion" href="media/r07-gravity.gif?v=lab1" target="_blank" rel="noopener">GIF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </div>
       <div class="r07-support"><h2>Почему важны пяты</h2><p id="r07-motion-summary" aria-live="polite"></p><div class="r07-compare"><table><caption>Расчётный максимум · мм</caption><thead><tr><th>Ось</th><th>A · мягкие</th><th>B · жёстче</th></tr></thead><tbody><tr><th scope="row">Y</th><td>0,369</td><td>0,0904</td></tr><tr><th scope="row">X</th><td>0,214</td><td>0,0577</td></tr></tbody></table><p>Цель ≤ 0,20 мм · 1 Н/принтер · 4% демпфирования. B: 6,94 Гц по Y вместо 3,28 Гц; гипотеза пяты kₕ 1 МН/м, kᵥ 5 МН/м.</p></div><p>B — кандидат, не испытанная опора. Нужно измерить жёсткость реальных пят, спектр сил и отклик. Анимации исходного A и настила — расчёт, не допуск.</p><a class="r07-btn r07-primary" href="drawings/r07-calculation.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Расчёт стеллажа · R07"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h8M8 16h8"/></svg><span>Расчёт и условия</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
    </div>
@@ -438,7 +438,7 @@
 </div>
 <div class="app" id="app" hidden>
 <header class="passport-header">
-  <a class="passport-home" href="#catalog" aria-label="Лён Лаб"><img src="assets/e0f90b6738542d33c5.svg" width="582" height="202" alt=""><span>Лаб</span></a>
+  <a class="passport-home" href="#catalog" aria-label="Лён Лаб"><img src="assets/len-lab.svg" width="912" height="202" alt=""></a>
   <a class="passport-return" href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>В каталог</a><span class="passport-revision" id="storageRevisionBadge" hidden>Ревизия R1-E1</span>
 </header>
 <div class="rack-passport-shell" id="rackAppShell" style="display:contents">
@@ -520,7 +520,7 @@
 </div>
 <dialog id="dialog"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="modalPlay" hidden>Запустить анимацию</button><button id="fitImage">Вписать</button><button id="magnify">Увеличить</button><button id="closeDialog">Закрыть</button></div><div id="motionTabs" class="motionTabs" hidden aria-label="Расчётные анимации"></div><p id="modalHint" class="modal-hint" hidden></p><div class="scroll"><img id="bigPic" class="bigPic" alt=""></div></dialog>
 
-<script defer src="scene-data.js?v=eskd-f65b44a46a02"></script><script defer src="rack-material.js?v=studio1"></script><script defer src="viewer.js?v=showcase2"></script><script defer src="r07.js"></script><script defer src="r07-model.js?v=deck-material-1"></script><script defer src="catalog.js?v=showcase2"></script></body></html>
+<script defer src="scene-data.js?v=lab-final1"></script><script defer src="rack-material.js?v=studio1"></script><script defer src="viewer.js?v=showcase2"></script><script defer src="r07.js?v=lab1"></script><script defer src="r07-model.js?v=deck-material-1"></script><script defer src="catalog.js?v=showcase2"></script></body></html>
 
 
 

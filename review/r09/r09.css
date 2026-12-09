@@ -76,6 +76,15 @@ strong{font-weight:400}
 .text-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;line-height:1.3;color:var(--darkgreen);text-decoration:underline;text-underline-offset:4px}
 .text-link svg{width:16px;height:16px}
 .explain .text-link{margin-top:8px}
+
+/* Deep links to the assembly keep its name and introduction in view. */
+#model { scroll-margin-block-start: 100svh; }
+.r10-overview dd { white-space: normal; }
+.r10-module-sizes { margin-block-start: 16px; }
+.r10-module-sizes dl { margin-block: 4px 12px; }
+.r10-module-sizes dl > div { padding-block: 9px; border-block-end: 1px solid var(--eng-line); }
+.r10-module-sizes dt, .r10-module-sizes p { color: var(--eng-muted); font: var(--eng-caption); }
+.r10-module-sizes dd { margin: 3px 0 0; color: var(--eng-ink); font-variant-numeric: tabular-nums; }
 .section{margin-top:var(--spacer);border-top:1px solid var(--line);padding-top:clamp(28px,4vw,48px);scroll-margin-top:20px}
 .section-heading{margin-bottom:clamp(16px,2.5vw,28px)}
 .section-heading h2{margin:0 0 7px}

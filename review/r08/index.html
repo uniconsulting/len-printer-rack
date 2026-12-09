@@ -4,11 +4,11 @@
 header{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}h1{font-size:clamp(24px,4vw,38px);letter-spacing:-.04em;margin:8px 0}.brand{color:#2d9158;font-weight:850;letter-spacing:.14em;font-size:14px}.sub{font-size:15px;margin:3px 0;color:#68766e} .notice{padding:9px 12px;border:1px solid #b0c5b5;border-radius:5px;max-width:360px;font-size:12px;line-height:1.4}
 .panel{border:1px solid #dce3da;border-radius:8px;background:#fff;margin-top:16px;overflow:hidden}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid #dce3da}button{font:inherit;font-size:13px;min-height:38px;background:#fff;border:1px solid #ccd5cb;border-radius:5px;padding:8px 14px;color:#25312a;cursor:pointer}button[aria-pressed="true"]{background:#dcf5e4;border-color:#46a767;color:#145c34;font-weight:650}button:focus-visible,canvas:focus-visible{outline:3px solid #2e8f56;outline-offset:2px}.space{flex:1}label{font-size:13px;white-space:nowrap}canvas{display:block;width:100%;height:min(68vh,690px);min-height:360px;touch-action:none;cursor:grab;background:#edf0eb}canvas:active{cursor:grabbing}.footer{padding:14px;display:flex;gap:15px;flex-wrap:wrap;align-items:center;font-size:12px;color:#5c6b61}.swatch{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-1px}.spec{margin:12px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.spec div{padding:14px;border:1px solid #dce3da;border-radius:6px;background:#fff}.spec b{display:block;font-size:18px;margin-bottom:4px}.spec span{font-size:12px;color:#5c6b61}@media(max-width:620px){main{padding:12px}.spec{grid-template-columns:1fr}.space{display:none}canvas{height:56vh;min-height:350px}}
 </style>
-<link rel="stylesheet" href="../../legacy-catalog.css?v=passport1">
-<link rel="stylesheet" href="../../engineering-ui.css">
+<link rel="stylesheet" href="../../legacy-catalog.css?v=lab1">
+<link rel="stylesheet" href="../../engineering-ui.css?v=lab1">
 <body class="passport-page passport-r08">
 <header class="passport-header">
-  <a class="passport-home" href="../../#catalog" aria-label="Лён Лаб"><img src="../../assets/e0f90b6738542d33c5.svg" width="582" height="202" alt=""><span>Лаб</span></a>
+  <a class="passport-home" href="../../#catalog" aria-label="Лён Лаб"><img src="../../assets/len-lab.svg" width="912" height="202" alt=""></a>
   <a class="passport-return" href="../../#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>В каталог</a><span class="passport-revision">Архив R08</span>
 </header>
 <main>
@@ -27,8 +27,9 @@ header{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-conte
 <script src="../../rack-material.js?v=deck-material-1"></script>
 <script src="../../rack-sections.js"></script>
 <script>
+(() => {
 const mesh=JSON.parse(document.getElementById('mesh').textContent);const canvas=document.getElementById('canvas'),gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});
-if(!gl){document.getElementById('status').textContent='WebGL недоступен. Для геометрии используйте STEP.';throw Error('WebGL unavailable')}
+if(!gl){document.getElementById('status').textContent='WebGL недоступен. Для геометрии используйте STEP.';return}
 function compile(kind,src){const o=gl.createShader(kind);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(o));return o}
 const prog=gl.createProgram();
 gl.attachShader(prog,compile(gl.VERTEX_SHADER,`
@@ -127,4 +128,5 @@ function drawRanges(parts){
 }
 function choose(k){mode=k;const v=views[k];yaw=v.yaw;pitch=v.pitch;zoom=1;deck=k==='all';document.getElementById('boards').checked=deck;for(const id of Object.keys(views))document.getElementById(id).setAttribute('aria-pressed',id===k);status.textContent=k==='all'?'Вращение: перетащите модель':'Сечение модели по границам выбранного вида';draw()}
 for(const k of Object.keys(views))document.getElementById(k).onclick=()=>choose(k);document.getElementById('reset').onclick=()=>choose(mode);document.getElementById('boards').onchange=e=>{deck=e.target.checked;draw()};let last=null;canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);last=[e.clientX,e.clientY]};canvas.onpointerup=canvas.onpointercancel=()=>last=null;canvas.onpointermove=e=>{if(last){yaw+=(e.clientX-last[0])*.009;pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.clientY-last[1])*.009));last=[e.clientX,e.clientY];draw()}};canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.35,Math.min(6,zoom*Math.exp(-e.deltaY*.0015)));draw()},{passive:false});canvas.onkeydown=e=>{const d=({ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,.13],ArrowDown:[0,-.13]})[e.key];if(d){yaw+=d[0];pitch=Math.max(-1.55,Math.min(1.55,pitch+d[1]));e.preventDefault();draw()}else if(['+','=','-'].includes(e.key)){zoom=Math.max(.35,Math.min(6,zoom*(e.key==='-'?.85:1.15)));draw()}};new ResizeObserver(draw).observe(canvas);choose(location.hash==='#edge'?'close':'all');
+})();
 </script></body></html>

@@ -29,6 +29,7 @@
   --eng-mint: #dcf6e7;
   --eng-focus: #19794d;
   --eng-topbar: 72px;
+  --eng-brand-width: 137px;
   --eng-touch-target: 44px;
   --eng-radius: 12px;
   --eng-control-type: 550 14px/20px var(--eng-font);
@@ -48,11 +49,39 @@
 }
 
 @media (max-width: 800px) {
-  :root { --eng-topbar: 60px; }
+  :root { --eng-topbar: 60px; --eng-brand-width: 109px; }
+}
+
+@media (max-width: 350px) {
+  :root { --eng-brand-width: 94px; }
+
+  :is(.passport-page, #app, #r07) .passport-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 4px;
+  }
+
+  :is(.passport-page, #app, #r07) .passport-header:has(.passport-revision:not([hidden])) {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  :is(.passport-page, #app, #r07) .passport-return {
+    gap: 4px;
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+
+  :is(.passport-page, #app, #r07) .passport-return svg { inline-size: 14px; block-size: 14px; }
 }
 body, .library, .passport-page, #app, #r07, .pdf-reader, .model-detail,
 :is(.library, .passport-page, #app, #r07, .pdf-reader) :is(button, input, select, summary) {
   font-family: var(--eng-font);
+}
+
+:is(.library-brand, .passport-home) img {
+  display: block;
+  inline-size: var(--eng-brand-width);
+  block-size: auto;
 }
 
 .library :is(.library-intro h1, .library-section > h2, .library-card h3, .models-shelf-intro h3),
