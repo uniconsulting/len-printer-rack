@@ -173,6 +173,8 @@ for(const [title,entries] of groupsByTitle){
  entries.forEach(([text,value])=>group.append(new Option(text,value)));$("sheetSelect").append(group);
 }
 $("loadsToggle").hidden=!motion.length;
+$("sheetsToggle").hidden=S.product==="storage";
+$("storageDrawings").hidden=S.product!=="storage";
 }
 fillDocuments();
 const selectedMotion=()=>$("sheetSelect").value.startsWith("motion-")?motion[Number($("sheetSelect").value.slice(7))]:null;
@@ -186,7 +188,7 @@ function drawMotion(playing){
 function chooseSheet(){
  const selected=$("sheetSelect"),m=selectedMotion(),i=Number(selected.value);
  const pdf=selectedPDF();$("openPdf").hidden=$("downloadPdf").hidden=!pdf;
- if(pdf){$("downloadPdf").href=pdf.src;$("downloadPdf").download=pdf.file;}
+ if(pdf){$("openPdf").href=pdf.src+"#page="+book().index[i].page;$("downloadPdf").href=pdf.src;$("downloadPdf").download=pdf.file;}
  $("documentsHeading").textContent=m?"Расчётные нагрузки":pdf?.kind==="calculation"?"Инженерный расчёт":"Чертежи";
  $("thumb").alt=selected.selectedOptions[0].textContent;$("motionPlay").hidden=$("modalPlay").hidden=!m;
  $("sheetHint").textContent=m?"Расчётное поле · "+m.quantity.toLowerCase()+" "+m.range+" "+m.unit+". "+[m.note,m.scale].filter(Boolean).join(" "):"Размеры на листах указаны в миллиметрах.";
@@ -270,13 +272,6 @@ function showDocuments(wantMotion){
 }
 $("sheetsToggle").onclick=()=>showDocuments(false);$("loadsToggle").onclick=()=>showDocuments(true);
 $("sheetSelect").onchange=chooseSheet;chooseSheet();
-$("openPdf").onclick=()=>{
- const item=selectedPDF();if(!item)return;
- const page=book().index[Number($("sheetSelect").value)].page;
- $("pdfTitle").textContent=item.title;$("pdfFrame").src=item.src+"#page="+page;$("pdfDialog").showModal();
-};
-$("pdfClose").onclick=()=>$("pdfDialog").close();
-$("pdfDialog").onclose=()=>{$("pdfFrame").removeAttribute("src");};
 $("motionPlay").onclick=$("modalPlay").onclick=()=>drawMotion(!motionPlaying);
 dlg.onclose=()=>{if(motionPlaying)drawMotion(false);};
 $("openSheet").onclick=$("enlarge").onclick=()=>imageDialog($("thumb").src,$("thumb").alt);

@@ -245,3 +245,7 @@ strong{font-weight:400}
 
 .dimensions dd.transport-size{font-size:clamp(21px,1.9vw,28px);white-space:normal;line-height:1.25}
 .transport-note{margin-top:10px;color:var(--sub);font-size:13px;line-height:1.4}
+
+@media (max-width: 850px), (pointer: coarse) {
+  .camera button { min-width: 44px; }
+}
