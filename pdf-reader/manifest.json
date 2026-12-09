@@ -1,0 +1,52 @@
+{
+  "schema": "len.pdf-reader.frozen.v1",
+  "source": "npm pdfjs-dist@5.4.624 unchanged build/vendor distribution",
+  "license": "Apache-2.0 (PDF.js) and SIL Open Font License (Liberation Sans; vendor/standard_fonts/LICENSE_LIBERATION)",
+  "runtime_vendor_requests": [
+    "pdf-reader/vendor/pdf.min.mjs",
+    "pdf-reader/vendor/pdf.worker.min.mjs",
+    "pdf-reader/vendor/standard_fonts/LiberationSans-Regular.ttf"
+  ],
+  "files": [
+    {
+      "path": "pdf-reader/reader.css",
+      "bytes": 6327,
+      "sha256": "3b3b560d5ef6289ca70521e570c1b2b3ed0e9e5461b6b7b518f68c722df7194d"
+    },
+    {
+      "path": "pdf-reader/reader.js",
+      "bytes": 18543,
+      "sha256": "88099bff86646bd4023e7e9d9f02fe3f525bc594878ea1066e0d4c97c45d1315"
+    },
+    {
+      "path": "pdf-reader/README.txt",
+      "bytes": 481,
+      "sha256": "34cbf2cfb2e65ce680803f6926bd46263512eafc58478d6cc9afb6eb28923a8f"
+    },
+    {
+      "path": "pdf-reader/vendor/LICENSE",
+      "bytes": 10174,
+      "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    {
+      "path": "pdf-reader/vendor/pdf.min.mjs",
+      "bytes": 424135,
+      "sha256": "5f1177175790dcf5b5b0a888205f132bea690c35194e4613099d421a16423d0b"
+    },
+    {
+      "path": "pdf-reader/vendor/pdf.worker.min.mjs",
+      "bytes": 1078612,
+      "sha256": "f499515a0dc93d97787d693a75218a439675719283f56812067c036dcae1f8d5"
+    },
+    {
+      "path": "pdf-reader/vendor/standard_fonts/LiberationSans-Regular.ttf",
+      "bytes": 139512,
+      "sha256": "f8ace1f892b2bd9dc1792ba7f097fa7588f84fed48321480e04de5390828221f"
+    },
+    {
+      "path": "pdf-reader/vendor/standard_fonts/LICENSE_LIBERATION",
+      "bytes": 4414,
+      "sha256": "93fed46019c38bbe566b479d22148e2e8a1e85ada614accb0211c37b2c61c19b"
+    }
+  ]
+}

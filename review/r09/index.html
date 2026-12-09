@@ -7,6 +7,7 @@
   <title>Лён / Стеллаж R10</title>
   <link rel="icon" href="../../assets/4416e581725fcc55de.svg">
   <link rel="stylesheet" href="r09.css?v=R10-mobile44">
+<link rel="stylesheet" href="../../pdf-reader/reader.css?v=e1"><script type="module" src="../../pdf-reader/reader.js?v=e1"></script>
 </head>
 <body>
 <header class="top">
@@ -115,7 +116,7 @@
   <section class="section sheet" id="layout-sheet" aria-labelledby="layout-title">
     <div class="section-heading section-heading-action">
       <div><h2 id="layout-title">Компоновка</h2><p>Четыре съёмные полки, три портала, средний стык с верхней уплотняющей полосой EPDM.</p></div>
-      <a href="r10-layout.pdf" target="_blank" rel="noopener" class="action">Чертёж · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="r10-layout.pdf" class="action" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Компоновка и разрез · R10">Чертёж · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
     <div class="drawing-layout layout-content">
       <figure class="drawing layout-drawing">
@@ -147,7 +148,7 @@
           <p>240 кг на ярус. Из 1961 сочетания контакта решено 1696, ещё 265 не разрешены. Из решённых в 7 требуется коэффициент трения выше 0,30 (максимум 0,321). Это не итог полной огибающей; устойчивость проверяют на реальном полу.</p>
           <p>Модель верхней полосы EPDM: секущий модуль 56 кПа, без касательного сопротивления, условно 14 кПа при сжатии 25%. Фактический материал, преднатяг и монтаж требуют квалификации.</p>
         </div>
-        <div id="load-document"><a id="load-pdf" href="r10-load.pdf" target="_blank" rel="noopener" class="action">Расчётная нагрузка · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        <div id="load-document"><a id="load-pdf" href="r10-load.pdf" class="action" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Расчёт нагрузок · R10">Расчётная нагрузка · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </div>
       <figure class="motion">
         <div class="motion-heading"><h3>Колебания рамы</h3><button type="button" id="motion-toggle" aria-controls="motion-image"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="motion-symbol" d="M9 5v14l11-7-11-7z"/></svg><span id="motion-label">Воспроизвести</span></button></div>
@@ -167,7 +168,7 @@
     </div>
     <div class="first-article"><h3>Первый образец</h3><p id="calc-note">Проверить контакт обеих верхних рам со стальной поперечиной, фактическую свободную и установленную толщину EPDM, крепление полосы к левой раме, зазоры нижних рам, затяжку крепежа, опоры, расположение ножек и устойчивость при работе 8 принтеров.</p></div>
     <div class="sources" aria-label="Исходные материалы">
-      <a href="r10-layout.pdf" target="_blank" rel="noopener" class="text-link">Листы компоновки и разреза <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="r10-layout.pdf" class="text-link" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Компоновка и разрез · R10">Листы компоновки и разреза <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a href="r10-geometry.json?v=R10" download class="text-link">CAD-геометрия R10 (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
       <a href="r10-sources.json" download class="text-link">Условия и источники расчёта (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
     </div>

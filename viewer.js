@@ -59,7 +59,7 @@ function home(orient="iso"){
 function setSheet(open){
   S.sheets=open;$("workspace").classList.toggle("sheets-on",open);$("inspector").hidden=open;$("sheetPanel").hidden=!open;
   const isMotion=$("sheetSelect").value.startsWith("motion-");
-  $("sheetsToggle").setAttribute("aria-pressed",open&&!isMotion);$("loadsToggle").setAttribute("aria-pressed",open&&isMotion);
+  $("loadsToggle").setAttribute("aria-pressed",open&&isMotion);
   if(!open&&motionPlaying)drawMotion(false);
 }
 function checkLid(g){return !g.state||g.state==="both"||g.state===S.lid}
@@ -188,7 +188,7 @@ function drawMotion(playing){
 function chooseSheet(){
  const selected=$("sheetSelect"),m=selectedMotion(),i=Number(selected.value);
  const pdf=selectedPDF();$("openPdf").hidden=$("downloadPdf").hidden=!pdf;
- if(pdf){$("openPdf").href=pdf.src+"#page="+book().index[i].page;$("downloadPdf").href=pdf.src;$("downloadPdf").download=pdf.file;}
+ if(pdf){$("openPdf").dataset.pdfTitle=pdf.title;$("openPdf").href=pdf.src+"#page="+book().index[i].page;$("downloadPdf").href=pdf.src;$("downloadPdf").download=pdf.file;}
  $("documentsHeading").textContent=m?"Расчётные нагрузки":pdf?.kind==="calculation"?"Инженерный расчёт":"Чертежи";
  $("thumb").alt=selected.selectedOptions[0].textContent;$("motionPlay").hidden=$("modalPlay").hidden=!m;
  $("sheetHint").textContent=m?"Расчётное поле · "+m.quantity.toLowerCase()+" "+m.range+" "+m.unit+". "+[m.note,m.scale].filter(Boolean).join(" "):"Размеры на листах указаны в миллиметрах.";
@@ -196,7 +196,7 @@ function chooseSheet(){
  $("motionTabs").hidden=!m;
  buttons("[data-motion]","motion",m?String(motion.indexOf(m)):"");
  $("download").textContent=m?"Скачать GIF ↓":"Скачать PNG ↓";
- $("sheetsToggle").setAttribute("aria-pressed",S.sheets&&!m);$("loadsToggle").setAttribute("aria-pressed",S.sheets&&!!m);
+ $("loadsToggle").setAttribute("aria-pressed",S.sheets&&!!m);
  if(m){drawMotion(false);$("download").href=m.src;$("download").download=m.file;}
  else{motionPlaying=false;$("thumb").src=sheets[i];$("download").href=sheets[i];$("download").download=(S.product==="storage"?"LEN_ST_R1_":"LEN_R06_")+(i+1)+".png";}
 }
@@ -270,7 +270,7 @@ function showDocuments(wantMotion){
  if(open&&wantMotion){imageDialog($("thumb").src,$("thumb").alt);}
  else if(open&&matchMedia("(max-width:850px)").matches)$("side").scrollIntoView({block:"start",behavior:"smooth"});
 }
-$("sheetsToggle").onclick=()=>showDocuments(false);$("loadsToggle").onclick=()=>showDocuments(true);
+$("loadsToggle").onclick=()=>showDocuments(true);
 $("sheetSelect").onchange=chooseSheet;chooseSheet();
 $("motionPlay").onclick=$("modalPlay").onclick=()=>drawMotion(!motionPlaying);
 dlg.onclose=()=>{if(motionPlaying)drawMotion(false);};

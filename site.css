@@ -81,7 +81,7 @@ h2,h3{font-weight:400;letter-spacing:-.035em;-webkit-text-stroke:.012em currentC
   .top .brand { display: block; width: clamp(72px,19vw,90px); height: auto; }
 }
 
-#storageDrawings {
+.topActions a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
