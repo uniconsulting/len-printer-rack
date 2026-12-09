@@ -1,0 +1,386 @@
+{
+  "pages": [
+    {
+      "file": "LEN-R10-SB.pdf",
+      "page": 1,
+      "page_mm": [
+        594,
+        420
+      ],
+      "frame_mm": [
+        20,
+        5,
+        589,
+        415
+      ],
+      "stamp_mm": [
+        185,
+        55
+      ],
+      "vector_paths": 960,
+      "preview": "previews/SB-1.png"
+    },
+    {
+      "file": "LEN-R10-SB.pdf",
+      "page": 2,
+      "page_mm": [
+        420,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        415,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        15
+      ],
+      "vector_paths": 339,
+      "preview": "previews/SB-2.png"
+    },
+    {
+      "file": "LEN-R10-SB.pdf",
+      "page": 3,
+      "page_mm": [
+        420,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        415,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        15
+      ],
+      "vector_paths": 633,
+      "preview": "previews/SB-3.png"
+    },
+    {
+      "file": "LEN-R10-SB.pdf",
+      "page": 4,
+      "page_mm": [
+        420,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        415,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        15
+      ],
+      "vector_paths": 512,
+      "preview": "previews/SB-4.png"
+    },
+    {
+      "file": "LEN-R10-SB.pdf",
+      "page": 5,
+      "page_mm": [
+        420,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        415,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        15
+      ],
+      "vector_paths": 86,
+      "preview": "previews/SB-5.png"
+    },
+    {
+      "file": "LEN-R10-SB.pdf",
+      "page": 6,
+      "page_mm": [
+        420,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        415,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        15
+      ],
+      "vector_paths": 123,
+      "preview": "previews/SB-6.png"
+    },
+    {
+      "file": "LEN-R10-SP.pdf",
+      "page": 1,
+      "page_mm": [
+        210,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        205,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        40
+      ],
+      "vector_paths": 70,
+      "preview": "previews/SP-1.png"
+    },
+    {
+      "file": "LEN-R10-SP.pdf",
+      "page": 2,
+      "page_mm": [
+        210,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        205,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        15
+      ],
+      "vector_paths": 54,
+      "preview": "previews/SP-2.png"
+    },
+    {
+      "file": "LEN-R10-REVIEW.pdf",
+      "page": 1,
+      "page_mm": [
+        210,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        205,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        40
+      ],
+      "vector_paths": 35,
+      "preview": "previews/REVIEW-1.png"
+    },
+    {
+      "file": "LEN-R10-REVIEW.pdf",
+      "page": 2,
+      "page_mm": [
+        210,
+        297
+      ],
+      "frame_mm": [
+        20,
+        5,
+        205,
+        292
+      ],
+      "stamp_mm": [
+        185,
+        15
+      ],
+      "vector_paths": 22,
+      "preview": "previews/REVIEW-2.png"
+    }
+  ],
+  "physical_pdf_strokes": [
+    {
+      "page": 1,
+      "item": "Ширина сборки 2440, 1:10",
+      "pdf_stroke_mm": [
+        72.00001,
+        78.99992,
+        316.00003,
+        78.99992
+      ]
+    },
+    {
+      "page": 1,
+      "item": "Высота сборки 1331, 1:10",
+      "pdf_stroke_mm": [
+        52.00001,
+        86.89991,
+        52.00001,
+        219.99992
+      ]
+    },
+    {
+      "page": 1,
+      "item": "Глубина сборки 768, 1:10",
+      "pdf_stroke_mm": [
+        388.00005,
+        235.99991,
+        464.80005,
+        235.99991
+      ]
+    },
+    {
+      "page": 1,
+      "item": "Контроль печати 100",
+      "pdf_stroke_mm": [
+        72.00001,
+        373.99995,
+        172.00002,
+        373.99995
+      ]
+    },
+    {
+      "page": 2,
+      "item": "Ширина верхней кассеты 1219, 1:10",
+      "pdf_stroke_mm": [
+        40.00001,
+        149.99998,
+        161.90001,
+        149.99998
+      ]
+    },
+    {
+      "page": 2,
+      "item": "Ширина нижней кассеты 1200, 1:10",
+      "pdf_stroke_mm": [
+        233.00003,
+        149.99998,
+        353.00003,
+        149.99998
+      ]
+    },
+    {
+      "page": 3,
+      "item": "Ширина среднего ригеля 120, 1:1",
+      "pdf_stroke_mm": [
+        47.00001,
+        201.00001,
+        167.00002,
+        201.00001
+      ]
+    },
+    {
+      "page": 5,
+      "item": "Верхний настил 1205, 1:10",
+      "pdf_stroke_mm": [
+        40.00001,
+        55.99998,
+        160.50002,
+        55.99998
+      ]
+    },
+    {
+      "page": 5,
+      "item": "Нижний настил 1186, 1:10",
+      "pdf_stroke_mm": [
+        232.00003,
+        55.99998,
+        350.60005,
+        55.99998
+      ]
+    },
+    {
+      "page": 5,
+      "item": "Длина полосы 764, 1:5",
+      "pdf_stroke_mm": [
+        40.00001,
+        225.0,
+        192.80003,
+        225.0
+      ]
+    },
+    {
+      "page": 6,
+      "item": "Внутренняя труба 768, 1:4",
+      "pdf_stroke_mm": [
+        39.0,
+        111.99999,
+        231.00003,
+        111.99999
+      ]
+    }
+  ],
+  "bom": {
+    "positions": 49,
+    "pdf_quantity_cells": 49,
+    "unique_step_parts": 264,
+    "quantity_total": 264
+  },
+  "geometry": {
+    "step_sha256": "07546cef8c62547eed2645fd2f6f43ce32e15fda14b8f2ba98e98b01266ee509",
+    "assembly_mm": [
+      2440,
+      768,
+      1331
+    ],
+    "measurements_mm": {
+      "upper_MDF": [
+        1205.0,
+        756.0,
+        25.0
+      ],
+      "lower_MDF": [
+        1186.0,
+        714.0,
+        25.0
+      ],
+      "EPDM_installed": [
+        2.0,
+        764.0,
+        6.0
+      ],
+      "central_bearing": [
+        120.0,
+        768.0,
+        40.0
+      ],
+      "upper_frame_1": [
+        1219.0,
+        768.0,
+        40.0
+      ],
+      "upper_frame_2": [
+        1219.0,
+        768.0,
+        40.0
+      ],
+      "lower_frame_1": [
+        1200.0,
+        726.0,
+        40.0
+      ],
+      "lower_frame_2": [
+        1200.0,
+        726.0,
+        40.0
+      ]
+    },
+    "center_gap_mm": 2,
+    "lower_front_gap_mm": 1
+  },
+  "zip_pins": {
+    "LEN-R10-SB.pdf": "7245ef968354cec53256e5515e8326f19faa8c42627dc0ce09d84c6017040833",
+    "LEN-R10-SP.pdf": "999218cfc7076402f0ab1854949aca6944db8fdbdbdf90714bdfa71a7e096d70",
+    "LEN-R10-REVIEW.pdf": "d6799a8d31a9b894dafd251a4c0e3a8b3747e91bd85a9d130043f1fc72eed647",
+    "positions.csv": "ad53d18c150c12e0c87d7d7884f52e99cfe84808005ea6c1c3f8da3754999633",
+    "CAD/LEN_R10_Closed_Seam_Concept.step": "07546cef8c62547eed2645fd2f6f43ce32e15fda14b8f2ba98e98b01266ee509",
+    "CAD/SIDE10-inner-preparation.step": "1751b287f946ea210d7eae0e44925d7acfffd2ba4bbb577cc73f1a91571bcc9a",
+    "CAD/BOM.csv": "dc234e491cb3fb47263243a38bf86698c7296b79e27d64662ce2f8eb90dc01a7",
+    "CAD/assembly-index.json": "e1e024b28186e3724eaee7c9fe0a98a6cd43985c8898709a08bffab59e7f9c12",
+    "CAD/STEP-check.json": "656c05ac6a89ba50b1ff66f42c44ded2b87e6c21b7926dad733d5879a95be156",
+    "CAD/center-preparation-check.json": "2380e99d1e1783e08cf791642851b611d1dbc9392270d3bb0c9c11f5b609f224"
+  }
+}

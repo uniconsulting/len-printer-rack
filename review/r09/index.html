@@ -6,31 +6,34 @@
   <meta name="theme-color" content="#f4f2ee">
   <title>Лён Лаб / Стеллаж R10</title>
   <link rel="icon" href="../../assets/4416e581725fcc55de.svg">
-  <link rel="stylesheet" href="r09.css?v=R10-mobile44">
+  <link rel="stylesheet" href="r09.css?v=studio1">
   <link rel="stylesheet" href="../../legacy-catalog.css?v=passport1">
-  <script defer blocking="render" src="../../rack-motion.js"></script>
+  <script defer blocking="render" src="../../rack-motion.js?v=studio1"></script>
   <link rel="stylesheet" href="../../pdf-reader/reader.css?v=passport1">
   <link rel="stylesheet" href="../../engineering-ui.css">
+  <link rel="stylesheet" href="../../rack-passport.css">
+  <script defer src="../../rack-passport.js"></script>
   <script type="module" src="../../pdf-reader/reader.js?v=passport1"></script>
 </head>
-<body class="passport-page passport-r10">
+<body class="passport-page passport-r10 rack-passport">
 <header class="passport-header">
   <a class="passport-home" href="../../#catalog" aria-label="Лён Лаб"><img src="../../assets/e0f90b6738542d33c5.svg" width="582" height="202" alt=""><span>Лаб</span></a>
   <a class="passport-return" href="../../#rack-r10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>В каталог</a><span class="passport-revision">Ревизия R10</span>
 </header>
 
-<main class="main">
-  <div class="title passport-lead">
+<main class="main rack-passport-shell">
+  <div class="title passport-lead rack-passport-head">
     <h1>Стеллаж для 3D-принтеров</h1>
     <p>8&nbsp;мест по 60&nbsp;кг в расчёте. Устойчивость и нагрузку предстоит проверить на образце.</p>
   </div>
-  <nav class="passport-sections" aria-label="Разделы паспорта">
-    <a href="#model">3D-модель</a>
-    <a href="#layers">Разрез полки</a>
-    <a href="#layout-sheet">Чертежи</a>
-    <a href="#calculations">Расчёты</a>
+  <nav class="rack-passport-nav" aria-label="Разделы паспорта R10">
+    <a href="#model" data-rack-tab="model">3D-модель</a>
+    <a href="#drawings" data-rack-tab="drawings">Чертежи</a>
+    <a href="#spec" data-rack-tab="spec">Спецификация</a>
+    <a href="#checks" data-rack-tab="checks">Проверки</a>
   </nav>
 
+  <section class="r10-panel" data-rack-panel="model" aria-label="3D-модель R10">
   <div class="workspace">
     <section class="model" id="model" tabindex="-1" aria-label="Интерактивная CAD-модель">
       <div class="modebar" role="group" aria-label="Виды модели">
@@ -41,24 +44,26 @@
       </div>
       <div class="stage">
         <canvas id="canvas" tabindex="0" aria-label="CAD R10. Поворот перетаскиванием или стрелками, масштаб колесом или щипком."></canvas>
+        <img id="r10-stage-preview" class="r10-stage-preview" src="../../assets/racks/rack-r10-studio.webp" width="1560" height="1040" alt="Студийный вид сборки R10 в чёрной отделке с дубовыми настилами" decoding="async">
         <svg id="load-overlay" class="load-overlay" aria-hidden="true" focusable="false"></svg>
-        <p id="status" role="status">Загружаем геометрию R10…</p>
         <div class="camera" role="group" aria-label="Проекция"><button type="button" data-camera="iso" aria-pressed="true">3D</button><button type="button" data-camera="front" aria-pressed="false">Фасад</button><button type="button" data-camera="side" aria-pressed="false">Профиль</button></div>
-        <div class="stage-label"><span class="dot"></span><span id="stage-label">8 мест · расчёт по 60 кг</span></div>
+        <div class="stage-label"><span class="dot"></span><span id="stage-label">Каркас стеллажа</span></div>
         <div class="zoom" role="group" aria-label="Масштаб">
           <button type="button" id="out" aria-label="Отдалить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
           <button type="button" id="home" aria-label="Вписать модель"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M12 8v8M8 12h8"/></svg></button>
           <button type="button" id="in" aria-label="Приблизить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12"/></svg></button>
         </div>
       </div>
+      <p class="r10-model-status" id="status" role="status">Загружаем интерактивную модель…</p>
       <footer class="model-foot">
         <div class="model-options" role="group" aria-label="Видимость слоёв модели">
           <label><input type="checkbox" id="decks" checked> Настилы</label>
-          <label><input type="checkbox" id="printers" checked disabled> Принтеры</label>
-          <label><input type="checkbox" id="loads" checked disabled> Нагрузка</label>
+          <label><input type="checkbox" id="printers" disabled> Принтеры</label>
+          <label><input type="checkbox" id="loads" disabled> Нагрузка</label>
         </div>
-        <span>Вращайте модель мышью, пальцем или стрелками.</span>
+        <span id="r10-orbit-hint">Вращайте модель мышью, пальцем или стрелками.</span>
       </footer>
+      <p class="r10-finish-note">На модели показаны чёрная порошковая окраска каркаса и дубовая отделка МДФ.</p>
       <p id="load-summary" class="load-summary" hidden><strong>Проектная нагрузка: 480 кг</strong><span>В1–В4 и Н1–Н4 — по 60 кг на место, 240 кг на ярус. Стрелки обозначают суммарную массу на четырёх площадках каждого места, не фактический вес принтера и не подтверждённую грузоподъёмность.</span></p>
       <p id="joint-note" class="overlay-note" hidden><strong>Выделено: EPDM 2 мм.</strong> Только по верхним 6 мм торцов рам. Полоса закреплена на левой раме, свободная толщина 2,5 мм; ниже — свободная щель 2 мм. Опора обеих рам — общая стальная поперечина.</p>
       <p id="printer-error" class="overlay-note" role="status" hidden>Не удалось открыть модели принтеров. Каркас остаётся доступен; обновите страницу.</p>
@@ -85,16 +90,39 @@
       </div>
     </aside>
   </div>
-
-  <details class="placement passport-disclosure" id="placement" hidden>
-    <summary>Спецификация оборудования</summary>
-    <div class="placement-heading">
-      <h2 id="placement-title">Размещение на двух ярусах</h2>
-      <p>В списке указаны справочные массы моделей. В расчёте принято 8 × 60 кг.</p>
+    <div class="rack-actions r10-model-actions">
+      <a href="r10-assembly.step" download>Скачать STEP сборки</a>
+      <a href="#layers">Разрез полки</a>
+      <a href="#placement">Размещение принтеров</a>
     </div>
-    <div id="placement-groups" class="placement-groups"></div>
-    <p class="placement-note">Семь зарегистрированных принтеров — 252,26 кг. С резервным H2D-C — 290,96 кг. Массы и габариты предстоит проверить натурным обмером. По модели статический запас до края МДФ у H2D-C составляет 2 мм. При проверке нужно учесть движение крышек, доступ и посадку.</p>
-  </details>
+  </section>
+
+  <section class="r10-panel" id="drawings" data-rack-panel="drawings" aria-labelledby="r10-drawings-title" hidden>
+    <div class="rack-panel-head"><h2 id="r10-drawings-title">Чертежи R10</h2><p>Сборочный чертёж, комплект конструкторской документации и схемы съёмных полок и опор.</p></div>
+    <div class="rack-files">
+      <article class="rack-file rack-file--illustrated">
+        <h3>Сборочный чертёж</h3>
+        <p>PDF · 6 векторных листов А2 и А3. Габариты, кассеты, узлы и подготовка труб.</p>
+        <img class="rack-sheet-preview" src="../../drawings/r10/previews/SB-1.png" loading="lazy" decoding="async" alt="Первый лист сборочного чертежа R10">
+        <div class="rack-actions"><a class="rack-primary" href="../../drawings/r10/LEN-R10-SB.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Сборочный чертёж · R10">Открыть PDF</a><a href="../../drawings/r10/LEN-R10-SB.pdf" download>Скачать PDF</a></div>
+      </article>
+      <article class="rack-file">
+        <h3>Комплект для проверки</h3>
+        <p>ZIP · PDF, STEP сборки и подготовки труб, ведомость деталей и позиций.</p>
+        <div class="rack-actions"><a href="../../drawings/r10/LEN-R10-KD.zip" download>Скачать комплект ZIP</a></div>
+      </article>
+    </div>
+    <details class="passport-disclosure">
+      <summary>Открыть отдельный лист</summary>
+      <ol class="rack-sheet-list r10-sheet-list">
+        <li><a href="../../drawings/r10/LEN-R10-SB.pdf#page=1" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Виды сборки и габариты · R10">Виды сборки и габариты</a></li>
+        <li><a href="../../drawings/r10/LEN-R10-SB.pdf#page=2" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Верхняя и нижняя кассеты · R10">Верхняя и нижняя кассеты</a></li>
+        <li><a href="../../drawings/r10/LEN-R10-SB.pdf#page=3" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Средний узел верхних кассет · R10">Средний узел верхних кассет</a></li>
+        <li><a href="../../drawings/r10/LEN-R10-SB.pdf#page=4" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Краевые узлы кассет · R10">Краевые узлы кассет</a></li>
+        <li><a href="../../drawings/r10/LEN-R10-SB.pdf#page=5" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Настилы и полоса среднего стыка · R10">Настилы и полоса среднего стыка</a></li>
+        <li><a href="../../drawings/r10/LEN-R10-SB.pdf#page=6" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Подготовка внутренних труб и среднего ригеля · R10">Подготовка внутренних труб и среднего ригеля</a></li>
+      </ol>
+    </details>
 
   <section class="section layers" id="layers" tabindex="-1" aria-labelledby="layers-title">
     <div class="section-heading">
@@ -125,7 +153,6 @@
       <div><h2 id="layout-title">Компоновка</h2><p>Четыре съёмные полки, три портала, средний стык с верхней уплотняющей полосой EPDM.</p></div>
       <div class="passport-document-actions">
         <a href="r10-layout.pdf" class="action" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Компоновка и разрез · R10">Чертёж · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        <a href="r10-assembly.step" class="text-link" download aria-label="Скачать STEP сборки стеллажа R10">Скачать STEP сборки <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
       </div>
     </div>
     <div class="drawing-layout layout-content">
@@ -140,7 +167,95 @@
       </div>
     </div>
   </section>
+  </section>
 
+  <section class="r10-panel" id="spec" data-rack-panel="spec" aria-labelledby="r10-spec-title" hidden>
+    <div class="rack-panel-head"><h2 id="r10-spec-title">Спецификация R10</h2><p>49 строк ведомости по ярусам, всего 264 детали. Масса сборки по модели 188,52 кг. Спецификация PDF на двух листах А4.</p></div>
+    <div class="rack-actions r10-spec-actions">
+      <a class="rack-primary" href="../../drawings/r10/LEN-R10-SP.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Спецификация · R10">Открыть спецификацию PDF</a>
+      <a href="../../drawings/r10/LEN-R10-SP.pdf" download>Скачать PDF</a>
+    </div>
+    <details class="placement passport-disclosure" id="placement" hidden>
+      <summary>Спецификация оборудования</summary>
+      <div class="placement-heading">
+        <h3 id="placement-title">Размещение на двух ярусах</h3>
+        <p>В списке указаны справочные массы моделей. В расчёте принято 8 × 60 кг.</p>
+      </div>
+      <div id="placement-groups" class="placement-groups"></div>
+      <p class="placement-note">Семь зарегистрированных принтеров — 252,26 кг. С резервным H2D-C — 290,96 кг. Массы и габариты предстоит проверить натурным обмером. По модели статический запас до края МДФ у H2D-C составляет 2 мм. При проверке нужно учесть движение крышек, доступ и посадку.</p>
+    </details>
+    <p class="r10-bom-hint" id="r10-bom-hint">Таблица прокручивается по горизонтали.</p>
+    <div class="r10-bom-scroll" role="region" aria-labelledby="r10-bom-title" aria-describedby="r10-bom-hint" tabindex="0">
+      <table class="rack-table r10-bom">
+        <caption id="r10-bom-title">Ведомость деталей</caption>
+        <thead><tr><th scope="col">Код</th><th scope="col">Наименование</th><th scope="col">Материал</th><th scope="col">Ярус</th><th scope="col">Кол-во</th><th scope="col">Масса, кг</th><th scope="col">Модули</th></tr></thead>
+        <tbody>
+          <!-- Len_Racks_2x6/R10/cad/BOM.csv -->
+          <tr><th scope="row">B6-20-L9</th><td>Болт M6×20</td><td>8.8</td><td>верх</td><td>4</td><td>0,02863</td><td>fixers</td></tr>
+          <tr><th scope="row">B6-20-L9</th><td>Болт M6×20</td><td>8.8</td><td>низ</td><td>8</td><td>0,05727</td><td>fixers</td></tr>
+          <tr><th scope="row">B8-55-C9</th><td>Болт M8×55</td><td>8.8</td><td>верх</td><td>4</td><td>0,11117</td><td>fixers</td></tr>
+          <tr><th scope="row">CAP9</th><td>Торцевая крышка 40×20×10</td><td>S355JR</td><td>общая</td><td>4</td><td>0,2512</td><td>portal-0, portal-2</td></tr>
+          <tr><th scope="row">CB9</th><td>Закладная М6 в стойке 13,5×10×26</td><td>S355JR</td><td>общая</td><td>12</td><td>0,28152</td><td>portal-0, portal-1, portal-2</td></tr>
+          <tr><th scope="row">CG9</th><td>Средняя верхняя щека t4</td><td>S235JR</td><td>общая</td><td>4</td><td>0,25622</td><td>portal-1</td></tr>
+          <tr><th scope="row">CN9</th><td>Закладная 26×70×18 M8, две фиксирующие точки Ø6</td><td>S355JR</td><td>верх</td><td>4</td><td>0,9999</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">END9</th><td>Внутренняя заглушка торца t3</td><td>S355JR</td><td>верх</td><td>8</td><td>0,21633</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">END9</th><td>Внутренняя заглушка торца t3</td><td>S355JR</td><td>низ</td><td>8</td><td>0,21633</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">EP-L9</th><td>EPDM передний/задний 8×3</td><td>EPDM</td><td>верх</td><td>4</td><td>0,12575</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">EP-L9</th><td>EPDM передний/задний 8×3</td><td>EPDM</td><td>низ</td><td>4</td><td>0,12365</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">EP-S9</th><td>EPDM боковой 8×3</td><td>EPDM</td><td>верх</td><td>4</td><td>0,0817</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">EP-S9</th><td>EPDM боковой 8×3</td><td>EPDM</td><td>низ</td><td>4</td><td>0,07706</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">LAP9</th><td>Внутренняя лапка t6</td><td>S355JR</td><td>низ</td><td>8</td><td>0,30362</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">LAP9</th><td>Ступенчатая лапка t6, скрытое крепление</td><td>S355JR</td><td>верх</td><td>4</td><td>0,66426</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">LONG9</th><td>Передний/задний RHS40×20×3</td><td>S355J2H</td><td>верх</td><td>4</td><td>10,75881</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">LONG9</th><td>Передний/задний RHS40×20×3</td><td>S355J2H</td><td>низ</td><td>4</td><td>10,57934</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">MDF9</th><td>МДФ 1186×714×25</td><td>МДФ</td><td>низ</td><td>2</td><td>31,75515</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">MDF9</th><td>МДФ 1205×756×25</td><td>МДФ</td><td>верх</td><td>2</td><td>34,16175</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">PAD9</th><td>Эластомерная пята Ø80×8</td><td>NR</td><td>общая</td><td>6</td><td>0,28953</td><td>portal-0, portal-1, portal-2</td></tr>
+          <tr><th scope="row">PC9</th><td>Средний оголовок 120×40×10</td><td>S355JR</td><td>общая</td><td>2</td><td>0,7536</td><td>portal-1</td></tr>
+          <tr><th scope="row">PST9</th><td>Стойка RHS40×20×3</td><td>S355J2H</td><td>общая</td><td>6</td><td>17,2715</td><td>portal-0, portal-1, portal-2</td></tr>
+          <tr><th scope="row">REAR-BRIDGE9</th><td>Перемычка внутренняя между ушами t4</td><td>S355JR</td><td>общая</td><td>7</td><td>0,13188</td><td>portal-0, portal-1, portal-2</td></tr>
+          <tr><th scope="row">RIM9</th><td>Борт 2 мм, наружная грань заподлицо, вырез по плечу</td><td>S235JR</td><td>верх</td><td>8</td><td>3,83572</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">RIM9</th><td>Борт 2 мм, наружная грань заподлицо, вырез по плечу</td><td>S235JR</td><td>низ</td><td>8</td><td>3,71734</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">RX-B9</th><td>Болт M8×45</td><td>8.8</td><td>общая</td><td>8</td><td>0,19076</td><td>fixers</td></tr>
+          <tr><th scope="row">RX-E9</th><td>Общее нижнее ухо двух задних Х t4</td><td>S235JR</td><td>общая</td><td>2</td><td>0,27084</td><td>portal-1</td></tr>
+          <tr><th scope="row">RX-E9</th><td>Ухо заднего Х t4 внутри контура</td><td>S235JR</td><td>общая</td><td>12</td><td>0,99339</td><td>portal-0, portal-1, portal-2</td></tr>
+          <tr><th scope="row">RX-N9</th><td>Гайка M8</td><td>8</td><td>общая</td><td>8</td><td>0,04828</td><td>fixers</td></tr>
+          <tr><th scope="row">RX-SL9</th><td>Втулка заднего Х 12/8.5×20</td><td>S235JR</td><td>общая</td><td>8</td><td>0,07078</td><td>rear-0, rear-1</td></tr>
+          <tr><th scope="row">RX-W9</th><td>Шайба M8</td><td>Сталь</td><td>общая</td><td>16</td><td>0,02927</td><td>fixers</td></tr>
+          <tr><th scope="row">RX9</th><td>Задний съёмный Х 20×20×2</td><td>S235JRH</td><td>общая</td><td>6</td><td>5,98491</td><td>rear-0, rear-1</td></tr>
+          <tr><th scope="row">SEAM10</th><td>Мягкая полоса типа AS401 2,5×764×6 (свободно)</td><td>EPDM foam AS401-like</td><td>верх</td><td>1</td><td>0,00086</td><td>cassette-0-upper</td></tr>
+          <tr><th scope="row">SEAT9</th><td>Нижняя центральная площадка 120×60×6</td><td>S355JR</td><td>общая</td><td>2</td><td>0,67824</td><td>portal-1</td></tr>
+          <tr><th scope="row">SHOE9</th><td>Заводской башмак 80×80×12</td><td>S355JR</td><td>общая</td><td>6</td><td>3,61728</td><td>portal-0, portal-1, portal-2</td></tr>
+          <tr><th scope="row">SIDE9</th><td>Боковой RHS40×40×3</td><td>S355J2H</td><td>верх</td><td>4</td><td>10,14224</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">SIDE9</th><td>Боковой RHS40×40×3</td><td>S355J2H</td><td>низ</td><td>4</td><td>9,59325</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">SL9</th><td>Втулка Ø12/8.5×40</td><td>S235JR</td><td>верх</td><td>4</td><td>0,07078</td><td>portal-1</td></tr>
+          <tr><th scope="row">SX9</th><td>Торцевой Х RHS20×20×2</td><td>S235JRH</td><td>общая</td><td>6</td><td>5,65925</td><td>portal-0, portal-2</td></tr>
+          <tr><th scope="row">TD9</th><td>Внутренняя торцевая диафрагма t6</td><td>S355JR</td><td>общая</td><td>2</td><td>0,33632</td><td>portal-1</td></tr>
+          <tr><th scope="row">W6-L9</th><td>Шайба M6</td><td>Сталь</td><td>верх</td><td>4</td><td>0,00407</td><td>fixers</td></tr>
+          <tr><th scope="row">W6-L9</th><td>Шайба M6</td><td>Сталь</td><td>низ</td><td>8</td><td>0,00813</td><td>fixers</td></tr>
+          <tr><th scope="row">W8-C9</th><td>Шайба M8</td><td>Сталь</td><td>верх</td><td>4</td><td>0,00732</td><td>fixers</td></tr>
+          <tr><th scope="row">X9</th><td>Горизонтальный Х RHS40×20×3</td><td>S355J2H</td><td>верх</td><td>6</td><td>12,53543</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">X9</th><td>Горизонтальный Х RHS40×20×3</td><td>S355J2H</td><td>низ</td><td>6</td><td>12,1668</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">X9E</th><td>EPDM диагонали 8×3</td><td>EPDM</td><td>верх</td><td>6</td><td>0,14761</td><td>cassette-0-upper, cassette-1-upper</td></tr>
+          <tr><th scope="row">X9E</th><td>EPDM диагонали 8×3</td><td>EPDM</td><td>низ</td><td>6</td><td>0,14336</td><td>cassette-0-lower, cassette-1-lower</td></tr>
+          <tr><th scope="row">YBOT9</th><td>Средняя нижняя поперечина RHS40×20×3</td><td>S355J2H</td><td>общая</td><td>1</td><td>1,71914</td><td>portal-1</td></tr>
+          <tr><th scope="row">YTOP9</th><td>Средний ригель 120×40×4</td><td>S355J2H</td><td>общая</td><td>1</td><td>7,05325</td><td>portal-1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="r10-panel" id="checks" data-rack-panel="checks" aria-labelledby="r10-checks-title" hidden>
+    <div class="rack-panel-head"><h2 id="r10-checks-title">Проверки R10</h2><p>Номинальная геометрия проверена в CAD. Устойчивость, посадку и нагрузку предстоит подтвердить на первом образце.</p></div>
+    <article class="r10-release" aria-labelledby="r10-release-title">
+      <h3 id="r10-release-title">Передача в изготовление</h3>
+      <p>Передачу в изготовление ещё предстоит согласовать. Нужны независимый нормоконтроль и решение ответственного конструктора о первом образце.</p>
+      <p>Согласованию подлежат материалы, сварка, отделка и монтажные допуски. В ведомости выпуска девять открытых вопросов по позициям чертежей.</p>
+      <div class="rack-actions">
+        <a class="rack-primary" href="../../drawings/r10/LEN-R10-REVIEW.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Вопросы выпуска · R10">Открыть вопросы выпуска PDF</a>
+        <a href="#drawings">Чертежи и комплект КД</a><a href="#spec">Спецификация</a>
+      </div>
+    </article>
   <section class="section calc" id="calculations" tabindex="-1" aria-labelledby="calc-title">
     <div class="section-heading">
       <h2 id="calc-title">Проверка расчётом</h2>
@@ -176,18 +291,32 @@
       <div class="result-row"><div class="result-number"><div class="result-reading"><b>2,417</b> <small>мм</small></div><span>Длительный прогиб верхнего МДФ</span></div><p>При нагрузке 8 × 60 кг и мягкой горизонтальной подкладке: верх 2,417 мм при пределе 2,493 мм (малый запас), низ 1,991 мм при пределе 2,353 мм. При неблагоприятном сближении ножек расчёт дал 2,930 мм сверху и 2,699 мм снизу — выше обоих пределов. Произвольную расстановку не считать допустимой.</p></div>
       <div class="result-row"><div class="result-number"><div class="result-reading"><b>0,0967</b> <small>мм</small></div><span>Расчётное движение по Y</span></div><p>Условие: 1 Н на каждый принтер синфазно, частота 6,4743 Гц, демпфирование 4%, выбранная условная модель верхней полосы EPDM. Реальные силы, спектр и свойства контакта не измерены; это не подтверждённый рабочий допуск.</p></div>
     </div>
-    <div class="first-article"><h3>Первый образец</h3><p id="calc-note">Проверить контакт обеих верхних рам со стальной поперечиной, фактическую свободную и установленную толщину EPDM, крепление полосы к левой раме, зазоры нижних рам, затяжку крепежа, опоры, расположение ножек и устойчивость при работе 8 принтеров.</p></div>
+    <div class="first-article">
+      <h3>Контроль первого образца</h3>
+      <p id="calc-note">Согласовать схему и предельные нагрузки испытаний с ответственным инженером до нагружения.</p>
+      <table class="rack-table r10-checkpoints">
+        <caption>Что измерить и записать</caption>
+        <thead><tr><th scope="col">Узел</th><th scope="col">Контрольная точка</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Опора верхних рам</th><td>Проверить прямой контакт обеих рам с общей стальной поперечиной. В модели ширина каждой опорной площадки 28 мм. Измерить прилегание на собранном образце и записать зазоры.</td></tr>
+          <tr><th scope="row">Средний стык</th><td>Сверить полосу EPDM 764 × 6 мм на левой раме, толщину 2,5 мм в свободном состоянии и 2 мм в сборке. Под полосой измерить свободный шов 2 мм. Проверить клей и остаточное сжатие полосы после выдержки.</td></tr>
+          <tr><th scope="row">Съёмные модули</th><td>Сверить нижние рамы 1200 × 726 мм и зазор 1 мм с каждого торца. Проверить доступ к 12 болтам M6 и 4 болтам M8, затяжку по утверждённой карте и снятие разгруженных рам после снятия крепежа.</td></tr>
+          <tr><th scope="row">Пол и оборудование</th><td>Измерить контакт всех шести пят, состояние и трение пола, положение опор принтеров и зазоры при движении крышек. Сравнить статический прогиб и динамику с расчётом при согласованной схеме размещения.</td></tr>
+        </tbody>
+      </table>
+    </div>
     <div class="sources" aria-label="Исходные материалы">
       <a href="r10-layout.pdf" class="text-link" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Компоновка и разрез · R10">Листы компоновки и разреза <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       <a href="r10-geometry.json?v=R10" download class="text-link">CAD-геометрия R10 (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
       <a href="r10-sources.json" download class="text-link">Условия и источники расчёта (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
     </div>
   </section>
+  </section>
 </main>
 <footer class="passport-footer"><small>© 2026 Лён Лаб</small></footer>
-<script defer src="../../rack-material.js?v=20261209"></script>
+<script defer src="../../rack-material.js?v=studio1"></script>
 <script defer src="../../rack-sections.js?v=20261209-cpu"></script>
-<script defer src="r09.js?v=R10-cpu-sections"></script>
+<script defer src="r09.js?v=studio1"></script>
 </body>
 </html>
 

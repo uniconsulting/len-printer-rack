@@ -7,7 +7,7 @@ const desc={assembly:"Выберите метку на торце или два�
   printer:"Внешняя компоновочная модель в миллиметрах."};
 const labels={H2D:"Bambu Lab H2D Combo",K2Plus:"Creality K2 Plus Combo",K1C:"Creality K1C",Max4:"QIDI Max4",Max4Combo:"QIDI Max4 Combo",U1:"Snapmaker U1"};
 const lids=new Set(["H2D","K2Plus","Max4Combo"]),cameras={iso:[.41,.27],front:[0,0],rear:[Math.PI,0],left:[-Math.PI/2,0],right:[Math.PI/2,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2]};
-const S={product:"printers",mode:"assembly",lid:"open",side:"middle",end:"front",node:"normal",tier:1,bay:0,palette:"real",printer:"Bambu Lab H2D №1",pick:null,bearing:true,storageDeck:true,storageBoxes:true,storageRoof:false,
+const S={product:"printers",mode:"assembly",lid:"open",side:"middle",end:"front",node:"normal",tier:1,bay:0,palette:"real",printer:"Bambu Lab H2D №1",pick:null,bearing:true,storageDeck:true,storageBoxes:false,storageRoof:false,
          sheets:false,spread:.86,clip:.55,showPins:true,machines:true,boards:true,xboard:false,nodeBoard:false,zoom:1,yaw:cameras.iso[0],pitch:cameras.iso[1]};
 const canvas=$("canvas"),dlg=$("dialog"),stage=$("stage");let redraw=()=>{},refreshStill=()=>{},viewState=null,ready=false,pan=[0,0],cameraFrame=null;
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -247,7 +247,7 @@ function panel(){
     $("storageDeck").checked=S.storageDeck;$("storageBoxes").checked=S.storageBoxes;
     for(const id of ["assemblyControls","lidControls","nodeControls","tierControls","explodeControls","printerControls","sourceCard"])$(id).hidden=true;
     $("caption").textContent=m==="sframe"?"Трубы и накладки":m==="shardware"?"Разъёмные соединения":"Три секции · 13 настилов, включая 3 верхних";
-    $("description").textContent=m==="sframe"?"Несущие трубы и связи трёх секций.":m==="shardware"?"Зелёным выделены соединительные накладки и съёмные зацепы верхних настилов. Болты М6 и распорные втулки приведены в чертежах.":"В левой секции четыре полки по десять упаковок 71 × 206 × 208 мм. На существующей раме три дополнительных горизонтальных настила под скосом для мелочей. Привязка скоса принята по R0, не новый обмер. Нагрузка и доступ к верхним полкам требуют натурной проверки.";
+    $("description").textContent=m==="sframe"?"Несущие трубы и связи трёх секций.":m==="shardware"?"Зелёным выделены соединительные накладки и съёмные зацепы верхних настилов. Болты М6 и распорные втулки приведены в чертежах.":"Вариант укладки в левой секции — по 10 коробок 71 × 206 × 208 мм на каждой из четырёх полок. Три дополнительных настила расположены под скосом. Скос принят по прежней привязке R0. Доступ и нагрузку предстоит проверить на первой сборке.";
     [2500,500,1780].forEach((v,i)=>$("metric"+i).textContent=v);
   }
   showPartButtons();paletteKey();refreshStill();
@@ -287,9 +287,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&stage.classList.con
 $("home").onclick=()=>{pan=[0,0];S.zoom=1;cameraFrame=null;redraw()};$("isoQuick").onclick=()=>home();$("frontQuick").onclick=()=>home("front");$("in").onclick=()=>move(0,0,1.22);$("out").onclick=()=>move(0,0,1/1.22);
 panel();
 let meshStarted=false;
+const storageAssemblyStill="assets/racks/storage-r1-studio.webp";
+const storageStillFor=mode=>mode==="assembly"?storageAssemblyStill:stills[mode]||storageAssemblyStill;
 function prepareModel(){
  if(ready||document.body.dataset.error)return;
- const poster=S.product==="storage"?stills.storage:stills.assembly;
+ const poster=S.product==="storage"?storageStillFor(S.mode):stills.assembly;
  if(poster){$("still").src=poster;$("still").hidden=false;}
  if(meshStarted)return;
  meshStarted=true;
@@ -297,23 +299,55 @@ function prepareModel(){
 }
 function route(){
  expandStage(false);
- const slug=location.hash.slice(1),product=slug==="printers-r06"?"printers":slug==="storage"?"storage":null;
+ const slug=location.hash.slice(1);
+ const storageRoute=/^storage(?:\/(model|drawings|spec|checks))?$/.exec(slug);
+ const storage=!!storageRoute;
+ const product=slug==="printers-r06"?"printers":storage?"storage":null;
+ const app=$("app");
+ const modelRequested=storage&&(storageRoute[1]===undefined||storageRoute[1]==="model");
  if(slug==="printers"){location.replace("review/r09/");return;}
  const r07=slug==="printers-r07"||slug.startsWith("printers/");
  $("r07").hidden=!r07;
  $("r07-return").hidden=product!=="printers";
- if(r07){if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();$("catalog").hidden=true;$("app").hidden=true;document.title="Лён Лаб / Стеллаж R07";return;}
+ if(r07){if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();$("catalog").hidden=true;app.hidden=true;app.classList.remove("rack-passport");document.title="Лён Лаб / Стеллаж R07";return;}
  if(!product){
    if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();
-   $("catalog").hidden=false;$("app").hidden=true;document.title="Библиотека моделей · Лён Лаб";window.scrollTo(0,0);return;
+   $("catalog").hidden=false;app.hidden=true;app.classList.remove("rack-passport");document.title="Библиотека моделей · Лён Лаб";window.scrollTo(0,0);return;
  }
- S.product=product;const storage=product==="storage";
+ // The passport owns its tabs. Keep the existing CAD scene and camera alive inside R1-E1.
+ if(storage&&S.product==="storage"&&!app.hidden){
+   if(modelRequested)prepareModel();
+   return;
+ }
+ S.product=product;
+ app.classList.toggle("rack-passport",storage);
+ app.querySelector(".passport-return").href=storage?"#rack-r1":"#catalog";
+ $("storagePassportNav").hidden=!storage;
+ $("storageRevisionBadge").hidden=!storage;
+ $("storageFinishNote").hidden=!storage;
+ const modelViews=app.querySelector(".tabs");
+ if(storage)stage.before(modelViews);else $("workspace").before(modelViews);
+ const modelPanel=$("storageModelPanel");
+ modelPanel.hidden=storage&&!modelRequested;
+ for(const id of ["rackAppShell","storageModelPanel"]){
+   const style=$(id).style;
+   if(storage)style.removeProperty("display");else style.display="contents";
+ }
+ if(!storage){
+   modelPanel.removeAttribute("role");
+   modelPanel.removeAttribute("aria-labelledby");
+   delete app.dataset.rackSection;
+   for(const panel of app.querySelectorAll('[data-rack-panel]:not([data-rack-panel="model"])'))panel.hidden=true;
+ }
  groups=allGroups.filter(g=>storage?g.product==="storage":g.product!=="storage");sheets=storage?storageSheets:printerSheets;motion=storage?[]:printerMotions;
  S.pick=null;S.mode="assembly";S.palette="real";$("palette").value="real";motionPlaying=false;
- $("catalog").hidden=true;$("app").hidden=false;$("productTitle").textContent=storage?"Для деталей и катушек":"Для принтеров";$("productRevision").textContent=storage?"Складской стеллаж · проект R1":"Архив R06 · 7 принтеров";
+ $("catalog").hidden=true;app.hidden=false;
+ $("productTitle").textContent=storage?"Стеллаж для деталей и катушек":"Для принтеров";
+ $("productRevision").textContent=storage?"2500 × 500 × 1780 мм · три секции":"Архив R06 · 7 принтеров";
  document.title="Лён Лаб / Стеллажи / "+$("productTitle").textContent;
  document.querySelectorAll("[data-mode]").forEach(b=>b.hidden=!(storage?["assembly","sframe","shardware"]:["assembly","end","x","explode","printer"]).includes(b.dataset.mode));
- fillDocuments();chooseSheet();setSheet(false);panel();home();window.scrollTo(0,0);prepareModel();
+ fillDocuments();chooseSheet();setSheet(false);panel();home();window.scrollTo(0,0);
+ if(!storage||modelRequested)prepareModel();
 }
 window.addEventListener("hashchange",route);route();
 async function start(){
@@ -339,13 +373,18 @@ async function start(){
  varying highp vec3 world,materialPoint;
  uniform vec4 pigment;
  uniform vec3 eye,cmin,cmax;
- uniform float gloss,cut,side,cz,cutY,floorMode,markBearing,bearingZ,materialId,mmPerPixel;
+ uniform float gloss,cut,side,cz,cutY,floorMode,markBearing,bearingZ,materialId,mmPerPixel,studio;
  uniform vec4 bearingX;
  uniform vec2 bearingY;
  ${window.RackMaterial.surfaceGLSL}
+ ${window.RackMaterial.studioGLSL}
  void main(){
    if(any(lessThan(world,cmin))||any(greaterThan(world,cmax)))discard;
    if(cut>.5&&side*world.x>cz&&abs(world.y-cutY)<53.)discard;
+   if(floorMode>1.5){
+     gl_FragColor=rackGroundShadow(world,.20);
+     return;
+   }
    if(floorMode>.5){
      vec2 s=vec2((world.x-1240.)/1500.,(world.y-400.)/600.);
      float canopy=.13*exp(-dot(s,s)*2.1),foot=0.;
@@ -358,15 +397,19 @@ async function start(){
    }
    vec3 nn=normalize(norm);
    if(!gl_FrontFacing)nn=-nn;
-   vec3 key=normalize(vec3(-.5,-.7,1.2)),fill=normalize(vec3(.82,.36,.67)),halfv=normalize(key+eye),rim=normalize(fill+eye);
-   float h=.21*(nn.z*.5+.5)+.46+.36*max(dot(nn,key),0.)+.12*max(dot(nn,fill),0.);
-   float sp=pow(max(0.,dot(nn,halfv)),mix(20.,70.,gloss))*.38*gloss+pow(max(0.,dot(nn,rim)),18.)*.12*gloss;
-   float fres=pow(1.-abs(dot(nn,eye)),4.)*.07*gloss;
    vec3 base=pigment.rgb;
    if(materialId>.5){
      float surfacePixel=mmPerPixel/max(.10,abs(dot(eye,nn)));
      base=rackSurface(base,materialPoint,nn,materialId,surfacePixel);
    }
+   if(studio>.5){
+     gl_FragColor=vec4(rackStudioLight(base,nn,eye,world,abs(materialId-5.0)<.1),pigment.a);
+     return;
+   }
+   vec3 key=normalize(vec3(-.5,-.7,1.2)),fill=normalize(vec3(.82,.36,.67)),halfv=normalize(key+eye),rim=normalize(fill+eye);
+   float h=.21*(nn.z*.5+.5)+.46+.36*max(dot(nn,key),0.)+.12*max(dot(nn,fill),0.);
+   float sp=pow(max(0.,dot(nn,halfv)),mix(20.,70.,gloss))*.38*gloss+pow(max(0.,dot(nn,rim)),18.)*.12*gloss;
+   float fres=pow(1.-abs(dot(nn,eye)),4.)*.07*gloss;
    if(markBearing>.5&&abs(norm.z)>.94&&abs(world.z-bearingZ)<.16&&world.y>=bearingY.x&&world.y<=bearingY.y&&((world.x>=bearingX.x&&world.x<=bearingX.y)||(world.x>=bearingX.z&&world.x<=bearingX.w)))base=vec3(.11,.76,.44);
    vec3 rgb=base*h+vec3(sp+fres);
    gl_FragColor=vec4(clamp(rgb,0.,1.),pigment.a);
@@ -420,7 +463,15 @@ async function start(){
  const fv=new ArrayBuffer(60),fi=new Int16Array(fv),fb=new Int8Array(fv);
  [[-700,-650],[3190,-650],[3190,1450],[-700,-650],[3190,1450],[-700,1450]].forEach(([x,y],i)=>{fi[5*i]=x*10;fi[5*i+1]=y*10;fi[5*i+2]=-12;fb[i*10+8]=127});
  gl.bufferData(gl.ARRAY_BUFFER,fv,gl.STATIC_DRAW);
- const un=Object.fromEntries(["ex","ey","eye","center","offset","scale","pan","pigment","gloss","cmin","cmax","cut","side","cz","cutY","floorMode","markBearing","bearingZ","bearingX","bearingY","materialId","materialOrigin","mmPerPixel"].map(s=>[s,gl.getUniformLocation(program,s)]));
+ const un=Object.fromEntries(["ex","ey","eye","center","offset","scale","pan","pigment","gloss","cmin","cmax","cut","side","cz","cutY","floorMode","markBearing","bearingZ","bearingX","bearingY","materialId","materialOrigin","mmPerPixel","studio"].map(s=>[s,gl.getUniformLocation(program,s)]));
+ const studioMaterials=window.RackMaterial;
+ const shadow=studioMaterials.createShadowStage(gl,.1),shadowUniforms=studioMaterials.shadowUniforms(gl,program);
+ const furnished=allGroups.filter(g=>g.product==="storage"&&g.a>=.99);
+ const storageLo=[0,1,2].map(axis=>Math.min(...furnished.map(g=>g.lo[axis])));
+ const storageHi=[0,1,2].map(axis=>Math.max(...furnished.map(g=>g.hi[axis])));
+ const ground=gl.createBuffer();
+ gl.bindBuffer(gl.ARRAY_BUFFER,ground);
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(studioMaterials.groundCorners(storageLo,storageHi).flat().map(x=>x*10)),gl.STATIC_DRAW);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  const ns="http://www.w3.org/2000/svg";
  const axes=[["X","#946353"],["Y","#417359"],["Z","#567a91"]].map(([label,color])=>{
@@ -433,7 +484,6 @@ async function start(){
    pending=0;
    const dpr=Math.min(2,window.devicePixelRatio||1),w=Math.max(1,Math.round(canvas.clientWidth*dpr)),h=Math.max(1,Math.round(canvas.clientHeight*dpr));
    if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
-   gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    const ca=Math.cos(S.yaw),sa=Math.sin(S.yaw),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch);
    const ex=[ca,sa,0],ey=[-sa*sp,ca*sp,cp],eye=[sa*cp,-ca*cp,sp];
    const bb=[Infinity,Infinity,-Infinity,-Infinity];let zmin=Infinity,zmax=-Infinity;
@@ -485,12 +535,38 @@ async function start(){
    }
    const {center,spanX,spanY}=cameraFrame;
    const fit=2*S.zoom*Math.min(w/spanX,h/spanY)*(S.mode==="end"?.73:.82);
+   const studio=S.product==="storage"&&S.mode!=="shardware"&&S.palette==="real";
+   const hasShadows=studio&&shadow.render([S.mode,S.storageDeck,S.storageBoxes].join("/"),storageLo,storageHi,(position,place)=>{
+     gl.bindBuffer(gl.ARRAY_BUFFER,mainBuffer);
+     gl.enableVertexAttribArray(position);
+     gl.vertexAttribPointer(position,3,gl.SHORT,false,10,0);
+     for(const [g,offset,,alpha] of items){
+       if(alpha<.99)continue;
+       place(offset);
+       gl.drawArrays(gl.TRIANGLES,g.start,g.count);
+     }
+   });
+   gl.useProgram(program);
+   gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniform1f(un.studio,studio?1:0);
+   shadow.bind(shadowUniforms,hasShadows);
    gl.uniform3fv(un.center,center);gl.uniform3fv(un.ex,ex);gl.uniform3fv(un.ey,ey);gl.uniform3fv(un.eye,eye);gl.uniform2f(un.scale,fit/w,fit/h);gl.uniform2fv(un.pan,pan);
    gl.uniform1f(un.mmPerPixel,2/fit);
    gl.uniform3fv(un.cmin,lo);gl.uniform3fv(un.cmax,hi);
    const sign=S.side==="left"?-1:1,depth=hi[0]-lo[0];gl.uniform1f(un.cutY,S.end==="rear"?670:130);gl.uniform1f(un.side,sign);gl.uniform1f(un.cz,sign*(sign<0?lo[0]+depth*S.clip:hi[0]-depth*S.clip));
    if(S.product==="printers"&&S.mode==="assembly"&&S.pitch>-.025){
      bind(floor);gl.uniform1f(un.materialId,0);gl.uniform3fv(un.offset,[0,0,0]);gl.uniform1f(un.cut,0);gl.uniform1f(un.floorMode,1);gl.enable(gl.BLEND);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,6);gl.depthMask(true);gl.disable(gl.BLEND);
+   }
+   if(hasShadows&&eye[2]>.025){
+     gl.bindBuffer(gl.ARRAY_BUFFER,ground);
+     gl.enableVertexAttribArray(attr[0]);
+     gl.vertexAttribPointer(attr[0],3,gl.FLOAT,false,12,0);
+     gl.disableVertexAttribArray(attr[1]);
+     gl.vertexAttrib3f(attr[1],0,0,1);
+     gl.uniform3f(un.offset,0,0,0);gl.uniform1f(un.cut,0);gl.uniform1f(un.floorMode,2);gl.uniform1f(un.materialId,0);
+     gl.enable(gl.BLEND);gl.depthMask(false);
+     gl.drawArrays(gl.TRIANGLES,0,6);
+     gl.depthMask(true);gl.disable(gl.BLEND);
    }
    gl.uniform1f(un.floorMode,0);bind(mainBuffer);
    const tracks=S.mode==="end"&&S.tier&&S.bearing?groups.filter(g=>g.g==="rail"&&g.t===1&&g.hi[0]-g.lo[0]<50&&g.hi[1]-g.lo[1]>500&&Math.abs(g.c[0]-nodeX())<85):[];
@@ -501,11 +577,12 @@ async function start(){
    function render([g,off,rgb,alpha,gloss,cut,,section]){
      gl.uniform1f(un.markBearing,tracks.length&&(tracks.includes(g)||g.type==="portal")?1:0);
      gl.uniform1f(un.bearingZ,1263+off[2]);
-     const material=S.palette==="real"?g.deckMaterial:0;
+     const powder=studio&&["post","rail","brace","hardware","topclip"].includes(g.g);
+     const material=powder?5:studio&&g.deckMaterial===2?6:S.palette==="real"?g.deckMaterial:0;
      gl.uniform1f(un.materialId,material);
      if(material){
        const [x,y,z]=g.o||[0,0,0];
-       gl.uniform3f(un.materialOrigin,x,y,material===2?z-g.lo[2]:z);
+       gl.uniform3f(un.materialOrigin,x,y,g.deckMaterial===2?z-g.lo[2]:z);
      }
      gl.uniform4f(un.pigment,rgb[0]/255,rgb[1]/255,rgb[2]/255,alpha);gl.uniform1f(un.gloss,gloss);gl.uniform1f(un.cut,cut?1:0);gl.uniform3fv(un.offset,off);
      if(section)drawDeckSection(...section);
@@ -574,7 +651,7 @@ function fallback(reason){
  $("pinFront").hidden=$("pinRear").hidden=$("pinMiddle").hidden=true;$("gesture").textContent="Статичный вид · Вращение требует WebGL.";
  refreshStill=()=>{
    const key=selectedKey(),soloKey=key+(S.lid==="closed"&&lids.has(key)?"-closed":"");
-   const src=S.product==="storage"?(stills[S.mode==="assembly"?"storage":S.mode]||stills.storage):S.mode==="printer"?(stills[soloKey]||stills.printer):(stills[S.mode]||stills.assembly);
+   const src=S.product==="storage"?storageStillFor(S.mode):S.mode==="printer"?(stills[soloKey]||stills.printer):(stills[S.mode]||stills.assembly);
    $("still").hidden=!src;if(src)$("still").src=src;
    for(const id of ["assemblyControls","nodeControls","tierControls","materialControls","explodeControls","storageControls"])$(id).hidden=true;
    if(S.mode!=="printer")$("lidControls").hidden=true;

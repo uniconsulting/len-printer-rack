@@ -99,7 +99,7 @@ const fullTurn = Math.PI * 2;
 const minZoom = 0.64;
 const maxZoom = 2.55;
 
-export function createModelViewer(canvas, onContextLost) {
+export function createModelViewer(canvas, onContextLost, { wheelRequiresFocus = false } = {}) {
   const gl = canvas.getContext("webgl", { alpha: true, antialias: true });
   if (!gl) return null;
 
@@ -236,7 +236,7 @@ export function createModelViewer(canvas, onContextLost) {
     canvas.addEventListener(kind, (event) => pointers.delete(event.pointerId), listener);
   }
   canvas.addEventListener("wheel", (event) => {
-    if (event.ctrlKey || event.metaKey) return;
+    if (event.ctrlKey || event.metaKey || (wheelRequiresFocus && document.activeElement !== canvas)) return;
     event.preventDefault();
     const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? canvas.clientHeight : 1);
     changeZoom(Math.exp(-pixels * 0.0015));

@@ -8,20 +8,31 @@
     middle:["Средний верхний узел","Разъёмный стык двух рам","Обе рамы опираются на общую стальную поперечину. Полоса EPDM занимает верхние 6 мм стыка. Её толщина 2,5 мм до сборки и 2 мм после установки. Ниже остаётся щель 2 мм. Подсветка показывает полосу в масштабе модели.","EPDM 2 × 6 мм · общая опора"],
     explode:["Разнесено","Переносимые модули","Здесь четыре полки раздвинуты, чтобы показать их крепления. Полоса EPDM остаётся с левой верхней рамой. При подъёме пустых верхних рам до 120 мм в проверенных положениях детали не пересекались при обоих порядках снятия. Склеивание, сжатие и безопасную разборку предстоит проверить на образце.","Разнос CAD-модулей"]
   };
-  let gl,program,sourceBuffer,groups=[],allLo=[Infinity,Infinity,Infinity],allHi=[-Infinity,-Infinity,-Infinity],mid=[0,0,0],ext=[1,1,1],radius=1,yaw=.55,pitch=.32,zoom=1,ready=false,printerData=null,mode="all";
+  const assemblyPreview=["../../assets/racks/rack-r10-studio.webp","Студийный вид сборки R10 в чёрной отделке с дубовыми настилами"];
+  const layoutPreview=["r10-rack-layout.svg?v=R10","Компоновка R10 с разрезом среднего стыка"];
+  const previewByMode={
+    all:assemblyPreview,
+    edge:["r10-shelf-section.svg?v=R10","Разрез наружного края верхней полки через стойку"],
+    middle:layoutPreview,
+    explode:assemblyPreview,
+  };
+  let gl,program,sourceBuffer,groundBuffer,shadow,shadowUniforms,groups=[],allLo=[Infinity,Infinity,Infinity],allHi=[-Infinity,-Infinity,-Infinity],mid=[0,0,0],ext=[1,1,1],radius=1,yaw=.55,pitch=.32,zoom=1,ready=false,printerData=null,mode="all";
   const pm=new Map(),u={},attributes=[],cutBuffers={};
   let pendingFrame=0;
+  let interactiveUnavailable=false;
   const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)},sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const materials=window.RackMaterial;
   const vertex=`
     attribute vec3 p,n,c;
     uniform vec3 right,up,eye,mid,off;
     uniform vec2 s;
-    uniform float radius,depthHalf;
+    uniform float radius,depthHalf,materialBaseZ;
     varying vec3 color,normal;
-    varying highp vec3 materialPoint;
+    varying highp vec3 materialPoint,world;
     void main(){
-      materialPoint=p;
-      vec3 delta=p+off-mid;
+      materialPoint=vec3(p.xy,p.z-materialBaseZ);
+      world=p+off;
+      vec3 delta=world-mid;
       gl_Position=vec4(dot(delta,right)*s.x/radius,dot(delta,up)*s.y/radius,-dot(delta,eye)/depthHalf,1.);
       color=c;
       normal=n;
@@ -29,15 +40,25 @@
   const fragment=`
     precision highp float;
     varying vec3 color,normal;
-    varying highp vec3 materialPoint;
+    varying highp vec3 materialPoint,world;
     uniform vec3 eye;
-    uniform float alpha,seamGlow,materialId,mmPerPixel;
-    ${window.RackMaterial?.surfaceGLSL || "vec3 rackSurface(vec3 base,vec3 pointMM,vec3 geometricNormal,float materialId,float mmPerPixel){return base;}"}
+    uniform float alpha,seamGlow,materialId,mmPerPixel,studio,ground;
+    ${materials?.surfaceGLSL || "vec3 rackSurface(vec3 base,vec3 pointMM,vec3 geometricNormal,float materialId,float mmPerPixel){return base;}"}
+    ${materials?.studioGLSL || "vec4 rackGroundShadow(vec3 p,float strength){return vec4(0.0);} vec3 rackStudioLight(vec3 c,vec3 n,vec3 eye,vec3 p,bool powder){return c;}"}
     void main(){
+      if(ground>.5){
+        gl_FragColor=rackGroundShadow(world,.16);
+        return;
+      }
       vec3 geometricNormal=normalize(normal);
       float surfaceMMPerPixel=mmPerPixel/max(.10,abs(dot(eye,geometricNormal)));
       vec3 base=rackSurface(color,materialPoint,geometricNormal,materialId,surfaceMMPerPixel);
       vec3 n=gl_FrontFacing?geometricNormal:-geometricNormal;
+      if(studio>.5){
+        vec3 lit=rackStudioLight(base,n,eye,world,abs(materialId-5.0)<.1);
+        gl_FragColor=vec4(mix(lit,vec3(.12,.77,.43),seamGlow),alpha);
+        return;
+      }
       float d=.53+.48*max(0.,dot(n,normalize(vec3(-.45,-.65,1.2))))+.12*max(0.,dot(n,normalize(vec3(.6,.3,.5))));
       gl_FragColor=vec4(mix(clamp(base*d,0.,1.),vec3(.12,.77,.43),seamGlow),alpha);
     }`;
@@ -54,14 +75,14 @@
     if(m.includes("fixer")||m.includes("bolt"))return [0,-210,105];
     return [0,0,0];
   }
-  const showPrinters=()=>mode==="all"&&printerData&&el("printers").checked;
-  const showLoads=()=>mode==="all"&&printerData&&el("loads").checked;
+  const showPrinters=()=>!interactiveUnavailable&&mode==="all"&&printerData&&el("printers").checked;
+  const showLoads=()=>!interactiveUnavailable&&mode==="all"&&printerData&&el("loads").checked;
   function updateLayerControls(){
     const enabled=mode==="all"&&!!printerData;
     el("model").dataset.printerMode=String(enabled);
     for (const id of ["printers", "loads"]) {
       const input = el(id);
-      input.disabled = !enabled;
+      input.disabled = !enabled||interactiveUnavailable;
       input.closest("label").hidden = !enabled;
     }
     el("load-summary").hidden=!showLoads();
@@ -86,6 +107,10 @@
       group.append(list);parent.append(group);
     }
     el("placement").hidden=false;
+    const target=placementAnchor();
+    if(target)requestAnimationFrame(()=>{
+      if(target===placementAnchor()&&target.getClientRects().length)target.scrollIntoView({block:"start"});
+    });
   }
   function sectionBounds(view){
     const center=(allLo[0]+allHi[0])/2,vertical=allHi[2]-allLo[2],edge=view==="edge";
@@ -137,14 +162,16 @@
             for(const p of [poly[0],poly[k],poly[k+1]])verts.push(...p,...normal,...group.colorRGB);
           }
         }
+        const capStart=verts.length/9;
         const caps=sections(mesh,group,lo,hi);
+        const coreColor=group.powder?[.50,.52,.52]:group.colorRGB;
         for(const {positions,normal} of caps){
           for(let j=0;j<positions.length;j+=3){
-            verts.push(positions[j],positions[j+1],positions[j+2],...normal,...group.colorRGB);
+            verts.push(positions[j],positions[j+1],positions[j+2],...normal,...coreColor);
           }
         }
         const count=verts.length/9-vertexOffset;
-        if(count)parts.push({...group,vertexOffset,count,hasCap:caps.length>0});
+        if(count)parts.push({...group,vertexOffset,count,capStart,hasCap:caps.length>0});
       });
       cutBuffers[view]={buffer:upload(new Float32Array(verts)),parts,lo,hi};
     }
@@ -225,7 +252,6 @@
     if(pendingFrame){cancelAnimationFrame(pendingFrame);pendingFrame=0}
     if(!ready)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
     const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-    gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const [r,up,eye]=camera(),aspect=w/h,projected=v=>ext.reduce((s,x,i)=>s+x*Math.abs(v[i]),0)/radius;
     const cut=cutBuffers[mode];
     const fit=cut
@@ -247,21 +273,54 @@
       renderMid=mid.map((x,i)=>x+rx*r[i]+uy*up[i]);
       scale=.94*zoom/Math.max(rhalf/aspect,uhalf);
     }
+    const showDecks=el("decks").checked,printersVisible=showPrinters();
+    const visible=(cut?cut.parts:groups).filter(g=>(!g.printer||printersVisible)&&(!g.deck||showDecks));
+    const studio=Boolean(shadow);
+    const meshBuffer=cut?cut.buffer:sourceBuffer;
+    const lo=mid.map((x,i)=>x-ext[i]),hi=mid.map((x,i)=>x+ext[i]);
+    const hasShadows=studio&&shadow.render([mode,showDecks,Boolean(printersVisible)].join("/"),lo,hi,(position,place)=>{
+      gl.bindBuffer(gl.ARRAY_BUFFER,meshBuffer);
+      gl.enableVertexAttribArray(position);
+      gl.vertexAttribPointer(position,3,gl.FLOAT,false,36,0);
+      place([0,0,0]);
+      for(const part of visible){
+        if(part.alpha<.999)continue;
+        if(mode==="explode")place(offset(part));
+        gl.drawArrays(gl.TRIANGLES,part.vertexOffset,part.count);
+      }
+    });
+    gl.useProgram(program);
+    gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform1f(u.studio,studio?1:0);
+    shadow?.bind(shadowUniforms,hasShadows);
     gl.uniform3fv(u.right,r);gl.uniform3fv(u.up,up);gl.uniform3fv(u.eye,eye);gl.uniform2f(u.s,scale/aspect,scale);
     // Fit the orthographic depth range to the visible volume at this angle.
-    gl.uniform1f(u.depthHalf,Math.max(1,projected(eye)*radius*1.01));
+    const drawFloor=mode==="all"&&hasShadows&&eye[2]>.025;
+    gl.uniform1f(u.depthHalf,Math.max(1,projected(eye)*radius*1.01)+(drawFloor?1700:0));
     gl.uniform3fv(u.mid,renderMid);gl.uniform1f(u.radius,radius);
     gl.uniform1f(u.mmPerPixel,2*radius/(h*scale));
     let shown=0,parts=0,cutParts=0,printers=new Set(),printerBodies=[],transparent=[];
     const draw=g=>{
       gl.uniform3fv(u.off,offset(g));gl.uniform1f(u.alpha,g.alpha);gl.uniform1f(u.seamGlow,mode==="middle"&&isSeam(g)?1:0);
-      gl.uniform1f(u.materialId,g.deck?1:0);
-      gl.drawArrays(gl.TRIANGLES,g.vertexOffset,g.count);
+      gl.uniform1f(u.materialBaseZ,g.deck?g.lo[2]:0);
+      gl.uniform1f(u.materialId,g.deck?(studio?7:1):studio&&g.powder?5:0);
+      if(studio&&g.powder&&g.hasCap){
+        gl.drawArrays(gl.TRIANGLES,g.vertexOffset,g.capStart-g.vertexOffset);
+        gl.uniform1f(u.materialId,0);
+        gl.drawArrays(gl.TRIANGLES,g.capStart,g.count-(g.capStart-g.vertexOffset));
+      }else gl.drawArrays(gl.TRIANGLES,g.vertexOffset,g.count);
     };
+    if(drawFloor){
+      gl.disable(gl.CULL_FACE);
+      bindVertices(groundBuffer);
+      gl.uniform3f(u.off,0,0,0);gl.uniform1f(u.ground,1);
+      gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+      gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,6);gl.depthMask(true);
+    }
+    gl.uniform1f(u.ground,0);
     gl.disable(gl.BLEND);gl.depthMask(true);
-    gl.enable(gl.CULL_FACE);bindVertices(cut?cut.buffer:sourceBuffer);
-    for(const g of cut?cut.parts:groups){
-      if((g.printer&&!showPrinters())||(!el("decks").checked&&g.deck))continue;
+    gl.enable(gl.CULL_FACE);bindVertices(meshBuffer);
+    for(const g of visible){
       if(g.printer){printers.add(g.slot);parts++}else shown++;
       if(g.hasCap)cutParts++;
       if(g.alpha<.999)transparent.push(g);else if(g.printer)printerBodies.push(g);else draw(g);
@@ -288,15 +347,38 @@
     if(dx||dy)camButtons(null);
     requestRedraw();
   }
-  function select(v,{writeHash=true,scroll=false}={}){
+  function updateStaticPreview(){
+    const preview=el("r10-stage-preview");
+    preview.hidden=ready;
+    if(ready)return;
+    const [source,alt]=previewByMode[mode];
+    if(preview.getAttribute("src")!==source)preview.src=source;
+    preview.alt=alt;
+  }
+  function showStaticModel(){
+    interactiveUnavailable=true;
+    ready=false;
+    delete cv.dataset.ready;
+    cv.tabIndex=-1;
+    cv.setAttribute("aria-hidden","true");
+    el("r10-orbit-hint").hidden=true;
+    status.hidden=false;
+    status.textContent="Интерактивный просмотр недоступен. Показан статичный вид.";
+    for(const control of [...cameraButtons,el("out"),el("home"),el("in"),el("decks")])control.disabled=true;
+    el("load-overlay").replaceChildren();
+    if(document.activeElement===cv)controls.find(button=>button.dataset.view===mode)?.focus({preventScroll:true});
+    updateLayerControls();
+    updateStaticPreview();
+  }
+  function select(v,{writeHash=true}={}){
     if(!Object.hasOwn(modeCopy,v))return;
     mode=v;cv.dataset.mode=v;controls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
     const [,title,copy,label]=modeCopy[v];
     el("mode-title").textContent=title;el("mode-copy").textContent=copy;el("stage-label").textContent=label;
     const sheet=el("edge-sheet");if(sheet)sheet.hidden=v!=="edge";el("joint-note").hidden=v!=="middle";updateLayerControls();
+    updateStaticPreview();
     if(ready){bounds();pose("iso")}
-    if(writeHash)history.replaceState(null,"",v==="all"?"#model":"#"+v);
-    if(scroll)el("model").scrollIntoView({block:"start"});
+    if(writeHash)history.replaceState(history.state,"",v==="all"?"#model":"#"+v);
   }
   function setupMotion(){
     const image=el("motion-image"),button=el("motion-toggle"),label=el("motion-label"),symbol=el("motion-symbol");
@@ -360,16 +442,29 @@
         const vertexOffset=at/9,v=g.v,f=g.f,hex=String(g.color||"#4f5f57").replace("#",""),clr=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
         for(let j=0;j<v.length;j+=3)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],v[j+k]);hi[k]=Math.max(hi[k],v[j+k]);if(g.g!=="printer"){allLo[k]=Math.min(allLo[k],v[j+k]);allHi[k]=Math.max(allHi[k],v[j+k]);}}
         for(let j=0;j<f.length;j+=3){const p=triangleAt(g,j),n=triangleNormal(p);for(const a of p){array.set(a,at);array.set(n,at+3);array.set(clr,at+6);at+=9}}
-        groups.push({...g,v:undefined,f:undefined,lo,hi,vertexOffset,count:f.length,colorRGB:clr,deck:g.g==="mdf"||g.g==="deck",printer:g.g==="printer",alpha:Number.isFinite(g.alpha)?Math.max(.01,Math.min(1,g.alpha)):1});
+        groups.push({...g,v:undefined,f:undefined,lo,hi,vertexOffset,count:f.length,colorRGB:clr,deck:g.g==="mdf"||g.g==="deck",printer:g.g==="printer",powder:g.g==="steel"&&!/(?:washer|bolt|nut|sleeve)/.test(g.role||""),alpha:Number.isFinite(g.alpha)?Math.max(.01,Math.min(1,g.alpha)):1});
       }
       gl=cv.getContext("webgl",{alpha:true,antialias:true,depth:true,preserveDrawingBuffer:true});if(!gl)throw Error("WebGL недоступен");
       program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
       sourceBuffer=upload(array);buildCuts(rack);
       for(const name of ["p","n","c"]){const location=gl.getAttribLocation(program,name);attributes.push(location);gl.enableVertexAttribArray(location)}
-      for(const k of ["right","up","eye","mid","off","s","radius","depthHalf","alpha","seamGlow","materialId","mmPerPixel"])u[k]=gl.getUniformLocation(program,k);
-      gl.enable(gl.DEPTH_TEST);ready=true;cv.dataset.ready="true";cv.dataset.bodies=String(rack.length);cv.dataset.modules=String(new Set(groups.filter(g=>!g.printer).map(g=>g.module).filter(Boolean)).size);status.hidden=true;bounds();pose("iso");
-    }catch(e){status.hidden=false;status.textContent="Не удалось открыть 3D R10. Обновите страницу.";console.error(e)}
+      for(const k of ["right","up","eye","mid","off","s","radius","depthHalf","alpha","seamGlow","materialId","mmPerPixel","materialBaseZ","studio","ground"])u[k]=gl.getUniformLocation(program,k);
+      if(materials?.createShadowStage){
+        shadow=materials.createShadowStage(gl,1);
+        shadowUniforms=materials.shadowUniforms(gl,program);
+        groundBuffer=upload(new Float32Array(materials.groundCorners(allLo,allHi).flatMap(p=>[...p,0,0,1,0,0,0])));
+      }
+      gl.enable(gl.DEPTH_TEST);ready=true;cv.dataset.ready="true";cv.dataset.bodies=String(rack.length);cv.dataset.modules=String(new Set(groups.filter(g=>!g.printer).map(g=>g.module).filter(Boolean)).size);status.hidden=true;bounds();pose("iso");updateStaticPreview();
+    }catch(e){
+      showStaticModel();
+      console.error(e);
+    }
   }
+  el("r10-stage-preview").addEventListener("error",event=>{
+    const preview=event.currentTarget;
+    if(preview.getAttribute("src")!==assemblyPreview[0])return;
+    [preview.src,preview.alt]=layoutPreview;
+  });
   controls.forEach(b=>b.addEventListener("click",()=>select(b.dataset.view)));
   cameraButtons.forEach(b=>b.onclick=()=>pose(b.dataset.camera));
   el("out").onclick=()=>move(0,0,.8);
@@ -384,9 +479,26 @@
   ["pointerup","pointercancel","lostpointercapture"].forEach(k=>cv.addEventListener(k,e=>pm.delete(e.pointerId)));
   cv.addEventListener("wheel",e=>{e.preventDefault();move(0,0,Math.exp(-e.deltaY*.0015))},{passive:false});
   cv.addEventListener("keydown",e=>{let k=e.key;if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","+","-","="].includes(k))return;e.preventDefault();move(k==="ArrowLeft"?-.15:k==="ArrowRight"?.15:0,k==="ArrowUp"?.12:k==="ArrowDown"?-.12:0,k==="-"?.8:k==="+"||k==="="?1.25:1)});
+  cv.addEventListener("webglcontextlost",showStaticModel);
   new ResizeObserver(redraw).observe(cv);
-  function route(){let h=location.hash.slice(1);if(Object.hasOwn(modeCopy,h))select(h,{writeHash:false,scroll:true});else if(h==="model"||!h)select("all",{writeHash:false})}
-  window.addEventListener("hashchange",route);route();setupMotion();start();
+  function placementAnchor(){
+    const target=el(location.hash.slice(1));
+    return target&&el("placement").contains(target)?target:null;
+  }
+  function route(initial=false){
+    const hash=location.hash.slice(1);
+    const layer=["printers","loads","decks"].includes(hash)?hash:null;
+    const assemblyAlias=layer||hash==="assembly"||hash==="model/default";
+    const explicitMode=assemblyAlias?"all":Object.hasOwn(modeCopy,hash)?hash:null;
+    if(layer)el(layer).checked=true;
+    if(initial||(explicitMode&&explicitMode!==mode))select(explicitMode||"all",{writeHash:false});
+    else if(layer){
+      updateLayerControls();
+      if(ready){bounds();redraw()}
+    }
+    if(placementAnchor())el("placement").open=true;
+  }
+  window.addEventListener("hashchange",()=>route());route(true);setupMotion();start();
 })();
 
 

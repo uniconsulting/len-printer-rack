@@ -4,3 +4,4 @@
 *.glb binary
 *.zip binary
 *.webp binary
+drawings/r10/positions.csv -text

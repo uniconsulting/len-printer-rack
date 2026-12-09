@@ -9,66 +9,41 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = [...catalog.querySelectorAll(".library-section")];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const views = hero.querySelector(".library-hero-views");
-  const exterior = hero.querySelector(".library-hero-image");
+  const sectionToggle = hero.querySelector(".library-hero-section-toggle");
+  const sectionToggleLabel = sectionToggle.querySelector(".library-hero-section-toggle-label");
+  const exterior = hero.querySelector(".library-hero-image:not(.library-cutaway-image)");
   const cutaway = hero.querySelector(".library-cutaway-image");
   const passport = hero.querySelector(".library-hero-model");
-  const slider = views.querySelector('input[type="range"]');
   const values = hero.querySelectorAll('[data-reading="value"]');
   const labels = hero.querySelectorAll('[data-reading="name"]');
-  const endpoints = [...views.querySelectorAll("button")];
   const searchToggle = catalog.querySelector(".library-search-toggle");
   const narrowHeader = matchMedia("(max-width: 800px)");
-  let animation = 0;
-  let lastReading = null;
 
-  function showHeroViews() {
-    if (cutaway.naturalWidth) views.hidden = false;
+  function showSectionToggle() {
+    if (cutaway.naturalWidth) sectionToggle.hidden = false;
   }
-  cutaway.addEventListener("load", showHeroViews, { once: true });
-  showHeroViews();
-  function showCut(position, section = position >= 50) {
-    const view = position === 0 ? "outside" : position === 100 ? "section" : "compare";
-    slider.value = String(position);
-    slider.setAttribute("aria-valuetext", position === 0 ? "Вид снаружи" :
-      position === 100 ? "Полный разрез" : `Открыто ${position}% разреза`);
-    hero.style.setProperty("--cut", `${position}%`);
-    hero.dataset.view = view;
-    for (const button of endpoints) {
-      button.setAttribute("aria-pressed", String(button.dataset.heroView === view));
-    }
-    if (section !== lastReading) {
-      lastReading = section;
-      const readings = section ? [["0,66", "Толщина ребра"], ["6", "Диаметр слива"]] :
-        [["60", "Высота горшка"], ["60", "Диаметр чаши"]];
-      readings.forEach(([value, name], i) => { values[i].textContent = value; labels[i].textContent = name; });
-      exterior.setAttribute("aria-hidden", String(section));
-      cutaway.setAttribute("aria-hidden", String(!section));
-      passport.dataset.build = section ? "ribs" : "graded";
-      const url = new URL(passport.href);
-      url.searchParams.set("build", passport.dataset.build);
-      passport.href = url.href;
-    }
-  }
-  slider.addEventListener("input", () => { cancelAnimationFrame(animation); showCut(slider.valueAsNumber); });
-  views.addEventListener("click", (event) => {
-    const button = event.target.closest("button[data-hero-view]");
-    if (!button) return;
-    cancelAnimationFrame(animation);
-    const end = button.dataset.heroView === "section" ? 100 : 0;
-    const start = slider.valueAsNumber;
-    if (reduceMotion.matches || end === start) { showCut(end); return; }
-    showCut(start, end === 100);
-    const began = performance.now();
-    const duration = 180 + Math.abs(end - start) * 2.8;
-    function advance(now) {
-      const t = Math.min(1, (now - began) / duration);
-      showCut(Math.round(start + (end - start) * (1 - (1 - t) ** 3)), end === 100);
-      if (t < 1) animation = requestAnimationFrame(advance);
-    }
-    animation = requestAnimationFrame(advance);
+  cutaway.addEventListener("load", showSectionToggle, { once: true });
+  showSectionToggle();
+  sectionToggle.addEventListener("click", () => {
+    const section = hero.dataset.view !== "section";
+    hero.dataset.view = section ? "section" : "outside";
+    sectionToggle.setAttribute("aria-expanded", String(section));
+    sectionToggleLabel.textContent = section ? "Закрыть разрез" : "Показать разрез";
+    exterior.setAttribute("aria-hidden", String(section));
+    cutaway.setAttribute("aria-hidden", String(!section));
+
+    const readings = section ? [["0,66", "Толщина ребра"], ["6", "Диаметр слива"]] :
+      [["60", "Высота горшка"], ["60", "Диаметр чаши"]];
+    readings.forEach(([value, name], i) => {
+      values[i].textContent = value;
+      labels[i].textContent = name;
+    });
+
+    passport.dataset.build = section ? "ribs" : "graded";
+    const url = new URL(passport.href);
+    url.searchParams.set("build", passport.dataset.build);
+    passport.href = url.href;
   });
-  showCut(0);
 
   const normalize = (text) => text.toLocaleLowerCase("ru").replaceAll("ё", "е");
   const entries = [...catalog.querySelectorAll("[data-search]")].map((card) => ({

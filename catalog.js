@@ -140,7 +140,7 @@
 
     try {
       if (!viewer) {
-        const { createModelViewer } = await import("./model-viewer.js");
+        const { createModelViewer } = await import("./model-viewer.js?v=studio1");
         if (request.signal.aborted) return;
         viewer = createModelViewer(canvas, () => {
           viewer?.dispose();

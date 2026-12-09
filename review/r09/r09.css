@@ -47,12 +47,14 @@ strong{font-weight:400}
 .modebar button svg{width:22px;height:22px}
 .stage{height:clamp(360px,37vw,510px);position:relative;background:#f0f4ef;border-radius:10px;overflow:hidden}
 .stage canvas{position:absolute;left:0;top:54px;display:block;width:100%;height:calc(100% - 108px);touch-action:none}
-.stage #status{position:absolute;top:45%;left:12px;right:12px;text-align:center;color:var(--sub);pointer-events:none}
+.r10-stage-preview{position:absolute;inset:54px 0;width:100%;height:calc(100% - 108px);object-fit:contain;pointer-events:none}
+.r10-model-status{margin:8px 4px 0;color:var(--sub);font-size:13px;line-height:1.45}
 .camera,.zoom{position:absolute;display:flex;gap:5px;z-index:2}
 .camera{top:10px;left:10px}
 .camera button{min-height:44px;padding:8px 13px;font-size:13px;line-height:1.2}
 .zoom{right:10px;bottom:10px}
 .zoom button{display:grid;place-items:center;width:44px;height:44px;padding:0}
+.camera button:disabled,.zoom button:disabled{opacity:.55;cursor:default}
 .stage-label{display:flex;align-items:center;gap:8px;position:absolute;left:10px;bottom:14px;font-size:12px;color:#34493b;line-height:1.3;padding:6px;max-width:calc(100% - 164px)}
 .dot{width:7px;height:7px;border-radius:50%;background:#27834f;flex:none}
 .model-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 4px 0;color:var(--sub);font-size:12px;line-height:1.4}
@@ -251,4 +253,114 @@ strong{font-weight:400}
 
 @media (max-width: 850px), (pointer: coarse) {
   .camera button { min-width: 44px; }
+}
+
+.r10-panel {
+  min-inline-size: 0;
+}
+
+.r10-panel .section {
+  margin-block-start: clamp(26px, 4vw, 48px);
+  padding-block-start: clamp(20px, 3vw, 34px);
+}
+
+.r10-model-actions,
+.r10-spec-actions {
+  margin-block-start: 16px;
+}
+
+.r10-sheet-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.r10-sheet-list a {
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.r10-finish-note {
+  margin: 3px 4px 8px;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.r10-panel .placement-heading h3 {
+  margin-block-end: 6px;
+}
+
+.r10-bom-scroll {
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin-block-start: 20px;
+  padding-block-end: 4px;
+}
+
+.r10-bom-scroll:focus-visible {
+  outline: 2px solid var(--eng-focus, #167744);
+  outline-offset: 3px;
+}
+
+.passport-r10 .rack-table.r10-bom {
+  min-inline-size: 900px;
+  margin-block: 0;
+}
+
+.passport-r10 .r10-bom :is(th, td):is(:nth-child(5), :nth-child(6)) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.r10-bom td:last-child {
+  max-inline-size: 19ch;
+  overflow-wrap: anywhere;
+}
+
+.r10-bom-hint {
+  display: none;
+  margin-block-start: 18px;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.r10-release {
+  padding: clamp(16px, 2.4vw, 22px);
+  border: 1px solid var(--eng-line, var(--line));
+  border-radius: 12px;
+  background: var(--eng-surface, var(--surface));
+}
+
+.r10-release p {
+  margin-block-start: 8px;
+  color: var(--sub);
+}
+
+.r10-release .rack-actions {
+  margin-block-start: 12px;
+}
+
+.rack-table.r10-checkpoints {
+  table-layout: fixed;
+  margin-block-end: 0;
+}
+
+.r10-checkpoints th:first-child {
+  inline-size: 29%;
+}
+
+.r10-checkpoints :is(td, th) {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 980px) {
+  .r10-bom-hint { display: block; }
+  .r10-bom-scroll { margin-block-start: 6px; }
+}
+
+@media (max-width: 640px) {
+  .r10-sheet-list { grid-template-columns: minmax(0, 1fr); }
 }

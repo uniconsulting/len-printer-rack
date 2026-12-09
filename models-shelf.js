@@ -3,13 +3,18 @@
   const spec = window.lenDionkModel;
   if (!article || !spec) return;
 
-  const { variants, builds, defaultBuild, modelProject } = spec;
+  const { assetPath, variants, builds, defaultBuild, modelProject } = spec;
   const lettering = article.querySelector(".models-shelf-variants");
   const construction = article.querySelector(".models-shelf-builds");
   const photo = article.querySelector("#shelf-photo");
-  const photoFrame = article.querySelector(".models-shelf-frame");
+  const stage = article.querySelector(".models-shelf-stage");
   const angles = article.querySelector(".models-shelf-angle");
   const angleButtons = [...angles.querySelectorAll("button")];
+  const interactiveButton = angles.querySelector('[data-shelf-view="interactive"]');
+  const viewport = article.querySelector("#shelf-viewport");
+  const viewStatus = article.querySelector(".models-shelf-view-status");
+  const catalog = article.closest("#catalog");
+  const passport = document.querySelector("#catalog-model");
   const rows = [...construction.querySelectorAll("[data-shelf-build]")].map((row) => ({
     key: row.dataset.shelfBuild,
     radio: row.querySelector("input"),
@@ -37,24 +42,117 @@
     new Intl.NumberFormat("ru", { style: "unit", unit, unitDisplay: "long" }),
   );
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  let canvas = viewport.querySelector("canvas");
   let view = "cover";
+  let still = "cover";
   let photoTransition;
+  let viewer;
+  let request;
+  let requestedVariant;
+  let loadedVariant;
+  let onScreen = !("IntersectionObserver" in window);
 
   function renderPhoto(variant) {
-    const hasTop = variant === "flush";
-    angles.hidden = !hasTop;
-    if (!hasTop) view = "cover";
-    for (const button of angleButtons) {
-      button.setAttribute("aria-pressed", String(button.dataset.shelfView === view));
-    }
-
-    const top = view === "top";
-    const source = `assets/models/len-dionk/${variant}/${view}.webp`;
-    photo.alt = top ? "Вид сверху. Белая надпись по краю горшка и слив на дне чаши." : variants[variant].alt;
-    photoFrame.dataset.view = view;
+    const source = `${assetPath}/preview/${variant}-${still}.webp`;
+    photo.alt = still === "top" ? `Вид горшка сверху. ${variants[variant].note} В центре чаши слив.` : variants[variant].alt;
     if (photo.getAttribute("src") !== source) {
       photoTransition?.cancel();
       photo.src = source;
+    }
+  }
+
+  function showViewer(ready) {
+    viewport.hidden = !ready;
+    photo.hidden = ready;
+    viewer?.setVisible(ready);
+  }
+
+  function cancelRequest() {
+    request?.abort();
+    request = undefined;
+    requestedVariant = undefined;
+  }
+
+  function syncViewButtons() {
+    for (const button of angleButtons) {
+      button.setAttribute("aria-pressed", String(button.dataset.shelfView === view));
+    }
+  }
+
+  function restoreStill(message) {
+    const returnFocus = viewport.contains(document.activeElement);
+    cancelRequest();
+    view = still;
+    syncViewButtons();
+    showViewer(false);
+    viewStatus.textContent = message;
+    if (returnFocus) interactiveButton.focus({ preventScroll: true });
+  }
+
+  function resetViewer() {
+    viewer?.dispose();
+    viewer = undefined;
+    loadedVariant = undefined;
+    const replacement = canvas.cloneNode(true);
+    canvas.replaceWith(replacement);
+    canvas = replacement;
+  }
+
+  async function syncViewer() {
+    const obscured = passport?.open || catalog?.hidden || article.hidden;
+    if (view !== "interactive" || obscured || document.hidden || !onScreen) {
+      if (request) viewStatus.textContent = "";
+      cancelRequest();
+      if (view !== "interactive" || obscured) showViewer(false);
+      else viewer?.setVisible(false);
+      return;
+    }
+
+    const variant = lettering.querySelector("input:checked").value;
+    if (requestedVariant === variant) return;
+    cancelRequest();
+    if (viewer && loadedVariant === variant) {
+      showViewer(true);
+      viewStatus.textContent = "";
+      return;
+    }
+
+    showViewer(false);
+    if (location.protocol === "file:") {
+      restoreStill("Для 3D-просмотра откройте каталог как сайт. Изображения доступны здесь.");
+      return;
+    }
+    viewStatus.textContent = "Загружаем 3D-модель…";
+    const load = new AbortController();
+    const { signal } = load;
+    request = load;
+    requestedVariant = variant;
+
+    try {
+      if (!viewer) {
+        const { createModelViewer } = await import("./model-viewer.js?v=studio1");
+        if (signal.aborted) return;
+        viewer = createModelViewer(canvas, () => {
+          if (view === "interactive") restoreStill("3D-просмотр прерван. Можно попробовать ещё раз.");
+          resetViewer();
+        }, { wheelRequiresFocus: true });
+      }
+      if (!viewer) {
+        restoreStill("3D-просмотр недоступен в этом браузере. Можно выбрать ракурс.");
+        return;
+      }
+      await viewer.setMesh(`${assetPath}/preview/${variant}.glb`, signal);
+      if (signal.aborted) return;
+      loadedVariant = variant;
+      showViewer(true);
+      viewStatus.textContent = "";
+    } catch {
+      if (!signal.aborted) restoreStill("Не удалось загрузить 3D-модель. Попробуйте ещё раз.");
+    } finally {
+      if (request === load) {
+        request = undefined;
+        requestedVariant = undefined;
+      }
     }
   }
 
@@ -112,10 +210,11 @@
     download.href = project.href;
     download.download = project.filename;
     renderPhoto(variant);
+    syncViewer();
   }
 
   photo.addEventListener("load", () => {
-    if (!motion.matches) return;
+    if (!motion.matches || photo.hidden) return;
     photoTransition?.cancel();
     photoTransition = photo.animate([{ opacity: 0.64 }, { opacity: 1 }], { duration: 150, easing: "ease-out" });
   });
@@ -125,15 +224,35 @@
   for (const button of angleButtons) {
     button.addEventListener("click", () => {
       view = button.dataset.shelfView;
+      if (view !== "interactive") still = view;
+      viewStatus.textContent = "";
+      syncViewButtons();
       renderPhoto(lettering.querySelector("input:checked").value);
+      syncViewer();
     });
   }
+  for (const button of viewport.querySelectorAll("[data-shelf-camera]")) {
+    button.addEventListener("click", () => viewer?.camera(button.dataset.shelfCamera));
+  }
+  if ("IntersectionObserver" in window) {
+    const screenObserver = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      syncViewer();
+    });
+    screenObserver.observe(stage);
+  }
+  const layerObserver = new MutationObserver(syncViewer);
+  for (const element of [article, catalog, passport]) {
+    if (element) layerObserver.observe(element, { attributeFilter: ["hidden", "open"] });
+  }
+  document.addEventListener("visibilitychange", syncViewer);
 
   for (const row of rows) row.name.textContent = builds[row.key].label;
   ribsNote.textContent = builds.ribs.restriction;
   render();
   estimates.hidden = false;
   estimateSource.hidden = false;
+  angles.hidden = false;
   lettering.hidden = false;
   construction.hidden = false;
 })();

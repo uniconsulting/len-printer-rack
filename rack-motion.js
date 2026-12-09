@@ -4,6 +4,7 @@
   const catalogURL = new URL(onPassport ? "../../" : "./", location.href);
   const catalogPath = catalogURL.pathname;
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const isStorage = hash => /^#storage(?:\/|$)/.test(hash);
 
   function isCatalog(url) {
     return url && url.origin === location.origin &&
@@ -18,8 +19,8 @@
     if (!activation?.from?.url || !activation.entry?.url || motion.matches) return false;
     const from = new URL(activation.from.url);
     const to = new URL(activation.entry.url);
-    return (isCatalog(from) && from.hash !== "#storage" && isPassport(to)) ||
-      (isPassport(from) && isCatalog(to) && to.hash !== "#storage");
+    return (isCatalog(from) && !isStorage(from.hash) && isPassport(to)) ||
+      (isPassport(from) && isCatalog(to) && !isStorage(to.hash));
   }
 
   window.addEventListener("pageswap", (event) => {
@@ -60,11 +61,11 @@
     const before = new URL(event.oldURL).hash;
     const after = new URL(event.newURL).hash;
     if (after === "#rack-r10") focusCard("rack-r10");
-    if (before === "#storage" && ["", "#catalog", "#racks"].includes(after)) focusCard("rack-r1");
-    if (after !== "#storage") return;
+    if (after === "#rack-r1" || (isStorage(before) && ["", "#catalog", "#racks"].includes(after))) focusCard("rack-r1");
+    if (!isStorage(after) || isStorage(before)) return;
     const title = document.getElementById("productTitle");
     requestAnimationFrame(() => {
-      if (location.hash !== "#storage" || !title?.getClientRects().length ||
+      if (!isStorage(location.hash) || !title?.getClientRects().length ||
         document.getElementById("app").contains(document.activeElement)) return;
       title.tabIndex = -1;
       title.focus({ preventScroll: true });

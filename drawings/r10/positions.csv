@@ -1,0 +1,50 @@
+﻿position,code,name,material,tier,quantity,mass_kg,modules,part_ids
+1,B6-20-L9,Болт M6×20,8.8,верх,4,0.02863,fixers,B6-20-L9-002 B6-20-L9-004 B6-20-L9-010 B6-20-L9-012
+2,B6-20-L9,Болт M6×20,8.8,низ,8,0.05727,fixers,B6-20-L9-001 B6-20-L9-003 B6-20-L9-005 B6-20-L9-006 B6-20-L9-007 B6-20-L9-008 B6-20-L9-009 B6-20-L9-011
+3,B8-55-C9,Болт M8×55,8.8,верх,4,0.11117,fixers,B8-55-C9-001 B8-55-C9-002 B8-55-C9-003 B8-55-C9-004
+4,CAP9,Торцевая крышка 40×20×10,S355JR,общая,4,0.2512,"portal-0,portal-2",CAP9-001 CAP9-002 CAP9-003 CAP9-004
+5,CB9,"Закладная М6 в стойке 13,5×10×26",S355JR,общая,12,0.28152,"portal-0,portal-1,portal-2",CB9-001 CB9-002 CB9-003 CB9-004 CB9-005 CB9-006 CB9-007 CB9-008 CB9-009 CB9-010 CB9-011 CB9-012
+6,CG9,Средняя верхняя щека t4,S235JR,общая,4,0.25622,portal-1,CG9-001 CG9-002 CG9-003 CG9-004
+7,CN9,"Закладная 26×70×18 M8, две фиксирующие точки Ø6",S355JR,верх,4,0.9999,"cassette-0-upper,cassette-1-upper",CN9-001 CN9-002 CN9-003 CN9-004
+8,END9,Внутренняя заглушка торца t3,S355JR,верх,8,0.21633,"cassette-0-upper,cassette-1-upper",END9-009 END9-010 END9-011 END9-012 END9-013 END9-014 END9-015 END9-016
+9,END9,Внутренняя заглушка торца t3,S355JR,низ,8,0.21633,"cassette-0-lower,cassette-1-lower",END9-001 END9-002 END9-003 END9-004 END9-005 END9-006 END9-007 END9-008
+10,EP-L9,EPDM передний/задний 8×3,EPDM,верх,4,0.12575,"cassette-0-upper,cassette-1-upper",EP-L9-005 EP-L9-006 EP-L9-007 EP-L9-008
+11,EP-L9,EPDM передний/задний 8×3,EPDM,низ,4,0.12365,"cassette-0-lower,cassette-1-lower",EP-L9-001 EP-L9-002 EP-L9-003 EP-L9-004
+12,EP-S9,EPDM боковой 8×3,EPDM,верх,4,0.0817,"cassette-0-upper,cassette-1-upper",EP-S9-005 EP-S9-006 EP-S9-007 EP-S9-008
+13,EP-S9,EPDM боковой 8×3,EPDM,низ,4,0.07706,"cassette-0-lower,cassette-1-lower",EP-S9-001 EP-S9-002 EP-S9-003 EP-S9-004
+14,LAP9,Внутренняя лапка t6,S355JR,низ,8,0.30362,"cassette-0-lower,cassette-1-lower",LAP9-001 LAP9-003 LAP9-005 LAP9-006 LAP9-007 LAP9-008 LAP9-009 LAP9-011
+15,LAP9,"Ступенчатая лапка t6, скрытое крепление",S355JR,верх,4,0.66426,"cassette-0-upper,cassette-1-upper",LAP9-002 LAP9-004 LAP9-010 LAP9-012
+16,LONG9,Передний/задний RHS40×20×3,S355J2H,верх,4,10.75881,"cassette-0-upper,cassette-1-upper",LONG9-005 LONG9-006 LONG9-007 LONG9-008
+17,LONG9,Передний/задний RHS40×20×3,S355J2H,низ,4,10.57934,"cassette-0-lower,cassette-1-lower",LONG9-001 LONG9-002 LONG9-003 LONG9-004
+18,MDF9,МДФ 1186×714×25,МДФ,низ,2,31.75515,"cassette-0-lower,cassette-1-lower",MDF9-001 MDF9-002
+19,MDF9,МДФ 1205×756×25,МДФ,верх,2,34.16175,"cassette-0-upper,cassette-1-upper",MDF9-003 MDF9-004
+20,PAD9,Эластомерная пята Ø80×8,NR,общая,6,0.28953,"portal-0,portal-1,portal-2",PAD9-001 PAD9-002 PAD9-003 PAD9-004 PAD9-005 PAD9-006
+21,PC9,Средний оголовок 120×40×10,S355JR,общая,2,0.7536,portal-1,PC9-001 PC9-002
+22,PST9,Стойка RHS40×20×3,S355J2H,общая,6,17.2715,"portal-0,portal-1,portal-2",PST9-001 PST9-002 PST9-003 PST9-004 PST9-005 PST9-006
+23,REAR-BRIDGE9,Перемычка внутренняя между ушами t4,S355JR,общая,7,0.13188,"portal-0,portal-1,portal-2",REAR-BRIDGE9-001 REAR-BRIDGE9-002 REAR-BRIDGE9-003 REAR-BRIDGE9-004 REAR-BRIDGE9-005 REAR-BRIDGE9-006 REAR-BRIDGE9-007
+24,RIM9,"Борт 2 мм, наружная грань заподлицо, вырез по плечу",S235JR,верх,8,3.83572,"cassette-0-upper,cassette-1-upper",RIM9-009 RIM9-010 RIM9-011 RIM9-012 RIM9-013 RIM9-014 RIM9-015 RIM9-016
+25,RIM9,"Борт 2 мм, наружная грань заподлицо, вырез по плечу",S235JR,низ,8,3.71734,"cassette-0-lower,cassette-1-lower",RIM9-001 RIM9-002 RIM9-003 RIM9-004 RIM9-005 RIM9-006 RIM9-007 RIM9-008
+26,RX-B9,Болт M8×45,8.8,общая,8,0.19076,fixers,RX-B9-001 RX-B9-002 RX-B9-003 RX-B9-004 RX-B9-005 RX-B9-006 RX-B9-007 RX-B9-008
+27,RX-E9,Общее нижнее ухо двух задних Х t4,S235JR,общая,2,0.27084,portal-1,RX-E9-007 RX-E9-008
+28,RX-E9,Ухо заднего Х t4 внутри контура,S235JR,общая,12,0.99339,"portal-0,portal-1,portal-2",RX-E9-001 RX-E9-002 RX-E9-003 RX-E9-004 RX-E9-005 RX-E9-006 RX-E9-009 RX-E9-010 RX-E9-011 RX-E9-012 RX-E9-013 RX-E9-014
+29,RX-N9,Гайка M8,8,общая,8,0.04828,fixers,RX-N9-001 RX-N9-002 RX-N9-003 RX-N9-004 RX-N9-005 RX-N9-006 RX-N9-007 RX-N9-008
+30,RX-SL9,Втулка заднего Х 12/8.5×20,S235JR,общая,8,0.07078,"rear-0,rear-1",RX-SL9-001 RX-SL9-002 RX-SL9-003 RX-SL9-004 RX-SL9-005 RX-SL9-006 RX-SL9-007 RX-SL9-008
+31,RX-W9,Шайба M8,Сталь,общая,16,0.02927,fixers,RX-W9-001 RX-W9-002 RX-W9-003 RX-W9-004 RX-W9-005 RX-W9-006 RX-W9-007 RX-W9-008 RX-W9-009 RX-W9-010 RX-W9-011 RX-W9-012 RX-W9-013 RX-W9-014 RX-W9-015 RX-W9-016
+32,RX9,Задний съёмный Х 20×20×2,S235JRH,общая,6,5.98491,"rear-0,rear-1",RX9-001 RX9-002 RX9-003 RX9-004 RX9-005 RX9-006
+33,SEAM10,"Мягкая полоса типа AS401 2,5×764×6 (свободно)",EPDM foam AS401-like,верх,1,0.00086,cassette-0-upper,SEAM10-001
+34,SEAT9,Нижняя центральная площадка 120×60×6,S355JR,общая,2,0.67824,portal-1,SEAT9-001 SEAT9-002
+35,SHOE9,Заводской башмак 80×80×12,S355JR,общая,6,3.61728,"portal-0,portal-1,portal-2",SHOE9-001 SHOE9-002 SHOE9-003 SHOE9-004 SHOE9-005 SHOE9-006
+36,SIDE9,Боковой RHS40×40×3,S355J2H,верх,4,10.14224,"cassette-0-upper,cassette-1-upper",SIDE9-005 SIDE9-006 SIDE9-007 SIDE9-008
+37,SIDE9,Боковой RHS40×40×3,S355J2H,низ,4,9.59325,"cassette-0-lower,cassette-1-lower",SIDE9-001 SIDE9-002 SIDE9-003 SIDE9-004
+38,SL9,Втулка Ø12/8.5×40,S235JR,верх,4,0.07078,portal-1,SL9-001 SL9-002 SL9-003 SL9-004
+39,SX9,Торцевой Х RHS20×20×2,S235JRH,общая,6,5.65925,"portal-0,portal-2",SX9-001 SX9-002 SX9-003 SX9-004 SX9-005 SX9-006
+40,TD9,Внутренняя торцевая диафрагма t6,S355JR,общая,2,0.33632,portal-1,TD9-001 TD9-002
+41,W6-L9,Шайба M6,Сталь,верх,4,0.00407,fixers,W6-L9-002 W6-L9-004 W6-L9-010 W6-L9-012
+42,W6-L9,Шайба M6,Сталь,низ,8,0.00813,fixers,W6-L9-001 W6-L9-003 W6-L9-005 W6-L9-006 W6-L9-007 W6-L9-008 W6-L9-009 W6-L9-011
+43,W8-C9,Шайба M8,Сталь,верх,4,0.00732,fixers,W8-C9-001 W8-C9-002 W8-C9-003 W8-C9-004
+44,X9,Горизонтальный Х RHS40×20×3,S355J2H,верх,6,12.53543,"cassette-0-upper,cassette-1-upper",X9-007 X9-008 X9-009 X9-010 X9-011 X9-012
+45,X9,Горизонтальный Х RHS40×20×3,S355J2H,низ,6,12.1668,"cassette-0-lower,cassette-1-lower",X9-001 X9-002 X9-003 X9-004 X9-005 X9-006
+46,X9E,EPDM диагонали 8×3,EPDM,верх,6,0.14761,"cassette-0-upper,cassette-1-upper",X9E-007 X9E-008 X9E-009 X9E-010 X9E-011 X9E-012
+47,X9E,EPDM диагонали 8×3,EPDM,низ,6,0.14336,"cassette-0-lower,cassette-1-lower",X9E-001 X9E-002 X9E-003 X9E-004 X9E-005 X9E-006
+48,YBOT9,Средняя нижняя поперечина RHS40×20×3,S355J2H,общая,1,1.71914,portal-1,YBOT9-001
+49,YTOP9,Средний ригель 120×40×4,S355J2H,общая,1,7.05325,portal-1,YTOP9-001
