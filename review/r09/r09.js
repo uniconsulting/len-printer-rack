@@ -3,15 +3,16 @@
   const el=id=>document.getElementById(id),cv=el("canvas"),status=el("status");
   const controls=[...document.querySelectorAll(".modebar [data-view]")],cameraButtons=[...document.querySelectorAll("[data-camera]")];
   const modeCopy={
-    all:["Сборка","Прямой край рам","Верхние рамы идут заподлицо с наружными плоскостями боковых стоек. Средний стык сборный.","CAD-каркас без принтеров"],
+    all:["Сборка","Прямой край рам","Верхние рамы идут заподлицо с наружными плоскостями боковых стоек и опираются на общую поперечину. По верхним 6 мм среднего стыка проходит полоса EPDM 2 мм; ниже щель свободна.","CAD-каркас без принтеров"],
     edge:["Верхний наружный узел","Верхняя рама и стойка","Рассмотрите край в 3D, на фасаде или по профилю. Наружный контур верхней рамы совпадает с плоскостью боковой стойки.","0 мм вылет · верхний край"],
-    middle:["Средний верхний узел","Разъёмный стык двух рам","Две верхние съёмные рамы соединяются в середине. Здесь показана настоящая геометрия стыка, крепежа и опоры.","Средний верхний стык"],
-    explode:["Разнесено","Переносимые модули","Четыре полки снимаются отдельно. Боковые и средний порталы остаются сварными модулями; задние связи и крепёж снимаются. Показан условный разнос, не инструкция по монтажу.","Разнос CAD-модулей"]
+    middle:["Средний верхний узел","Разъёмный стык двух рам","Две верхние рамы опираются на общую стальную поперечину. Только по верхним 6 мм торцов — полоса EPDM: свободно 2,5 мм, в сборке 2 мм. Ниже остаётся свободная щель 2 мм. Подсвечена её фактическая CAD-геометрия, без увеличения размеров.","EPDM 2 × 6 мм · общая опора"],
+    explode:["Разнесено","Переносимые модули","Четыре съёмные полки показаны разнесённо; EPDM следует за левой верхней рамой. В расчётных дискретных позах оба порядка разгруженного подъёма верхних рам до 120 мм не дают пересечений. Склеивание, сжатие и безопасную разборку проверяют на образце.","Разнос CAD-модулей"]
   };
   let gl,program,groups=[],allLo=[Infinity,Infinity,Infinity],allHi=[-Infinity,-Infinity,-Infinity],mid=[0,0,0],ext=[1,1,1],radius=1,yaw=.55,pitch=.32,zoom=1,ready=false,printerData=null,mode="all",clipLo=[-1e7,-1e7,-1e7],clipHi=[1e7,1e7,1e7];
   const pm=new Map(),u={},dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)},sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
   const vertex='attribute vec3 p,n,c;uniform vec3 right,up,eye,mid,off;uniform vec2 s;uniform float radius;varying vec3 color,normal;varying highp vec3 world;void main(){world=p+off;vec3 q=(world-mid)/radius;gl_Position=vec4(dot(q,right)*s.x,dot(q,up)*s.y,-dot(q,eye)/4.,1.);color=c;normal=n;}';
-  const fragment='precision highp float;varying vec3 color,normal;varying highp vec3 world;uniform vec3 clipLo,clipHi;uniform float alpha;void main(){if(any(lessThan(world,clipLo))||any(greaterThan(world,clipHi)))discard;vec3 n=normalize(normal);if(!gl_FrontFacing)n=-n;float d=.53+.48*max(0.,dot(n,normalize(vec3(-.45,-.65,1.2))))+.12*max(0.,dot(n,normalize(vec3(.6,.3,.5))));gl_FragColor=vec4(clamp(color*d,0.,1.),alpha);}';
+  const fragment='precision highp float;varying vec3 color,normal;varying highp vec3 world;uniform vec3 clipLo,clipHi;uniform float alpha,seamGlow;void main(){if(any(lessThan(world,clipLo))||any(greaterThan(world,clipHi)))discard;vec3 n=normalize(normal);if(!gl_FrontFacing)n=-n;float d=.53+.48*max(0.,dot(n,normalize(vec3(-.45,-.65,1.2))))+.12*max(0.,dot(n,normalize(vec3(.6,.3,.5))));gl_FragColor=vec4(mix(clamp(color*d,0.,1.),vec3(.12,.77,.43),seamGlow),alpha);}';
+  const isSeam=g=>g.role==="center-vertical-EPDM"||g.id==="SEAM10-001";
   function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
   function camera(){let r=[Math.cos(yaw),Math.sin(yaw),0],up=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(yaw)*Math.sin(pitch),Math.cos(pitch)];return [r,up,cross(r,up)];}
   function offset(g){
@@ -58,8 +59,8 @@
       const span=allHi[0]-allLo[0],center=(allLo[0]+allHi[0])/2,
         vertical=allHi[2]-allLo[2],border=allLo[0];
       // An honest clipped region of CAD; geometry itself never changes.
-      clipLo=[mode==="edge"?border-14:center-190,allLo[1]-16,allHi[2]-Math.min(mode==="edge"?228:250,vertical*.22)];
-      clipHi=[mode==="edge"?border+210:center+190,allLo[1]+(mode==="edge"?215:260),allHi[2]+16];
+      clipLo=[mode==="edge"?border-14:center-130,allLo[1]-16,allHi[2]-Math.min(mode==="edge"?228:185,vertical*.22)];
+      clipHi=[mode==="edge"?border+210:center+130,allLo[1]+(mode==="edge"?215:200),allHi[2]+16];
       mid=clipLo.map((x,i)=>(x+clipHi[i])/2);ext=clipLo.map((x,i)=>(clipHi[i]-x)/2);radius=Math.max(...ext);
       return;
     }
@@ -122,6 +123,25 @@
     cv.dataset.loadPatches=String(patches);
     cv.dataset.loadVisuals=String(visuals);
   }
+  function paintJoint(r,up,scale,W,H,aspect,renderMid){
+    const seam=groups.find(isSeam),active=mode==="middle"&&!!seam&&intersect(seam);
+    cv.dataset.seamDrawn=active?"1":"0";
+    if(!active)return;
+    const project=p=>{
+      const q=p.map((x,i)=>(x-renderMid[i])/radius);
+      return [(dot(q,r)*scale/aspect+1)*W/2,(1-dot(q,up)*scale)*H/2];
+    };
+    const pos=[(seam.lo[0]+seam.hi[0])/2,Math.min(seam.hi[1],clipHi[1]-35),seam.hi[2]];
+    const [tx,ty]=project(pos);if(tx<0||tx>W||ty<0||ty>H)return;
+    const overlay=el("load-overlay"),ns="http://www.w3.org/2000/svg";
+    const make=(name,attrs,cls)=>{const e=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(cls)e.setAttribute("class",cls);return e};
+    const width=126,height=28,anchorX=tx<W*.52?W-10-width/2:10+width/2,anchorY=18;
+    const tag=make("g",{"data-joint":"epdm-2mm"});
+    tag.append(make("line",{x1:anchorX,y1:anchorY+height/2,x2:tx,y2:ty},"joint-stem"));
+    tag.append(make("circle",{cx:tx,cy:ty,r:3.1},"joint-target"));
+    tag.append(make("rect",{x:anchorX-width/2,y:anchorY-height/2,width,height,rx:6},"joint-tag"));
+    const label=make("text",{x:anchorX,y:anchorY},"joint-text");label.textContent="EPDM · 2 × 6 мм";tag.append(label);overlay.append(tag);
+  }
   function redraw(){
     if(!ready)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
     const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
@@ -147,7 +167,7 @@
     gl.uniform3fv(u.mid,renderMid);gl.uniform1f(u.radius,radius);gl.uniform3fv(u.clipLo,clipLo);gl.uniform3fv(u.clipHi,clipHi);
     let shown=0,parts=0,printers=new Set(),transparent=[];
     const draw=g=>{
-      gl.uniform3fv(u.off,offset(g));gl.uniform1f(u.alpha,g.alpha);gl.drawArrays(gl.TRIANGLES,g.vertexOffset,g.count);
+      gl.uniform3fv(u.off,offset(g));gl.uniform1f(u.alpha,g.alpha);gl.uniform1f(u.seamGlow,mode==="middle"&&isSeam(g)?1:0);gl.drawArrays(gl.TRIANGLES,g.vertexOffset,g.count);
     };
     gl.disable(gl.BLEND);gl.depthMask(true);
     for(const g of groups){
@@ -162,7 +182,7 @@
       transparent.forEach(draw);gl.depthMask(true);gl.disable(gl.BLEND);
     }
     cv.dataset.drawn=String(shown);cv.dataset.printersDrawn=String(printers.size);cv.dataset.printerPartsDrawn=String(parts);
-    paintLoads(r,up,scale,W,H,aspect,renderMid);
+    paintLoads(r,up,scale,W,H,aspect,renderMid);paintJoint(r,up,scale,W,H,aspect,renderMid);
   }
   function camButtons(v){for(const b of cameraButtons)b.setAttribute("aria-pressed",String(b.dataset.camera===v))}
   function pose(v){yaw=v==="front"?0:v==="side"?Math.PI/2:.55;pitch=v==="iso"?.32:0;zoom=1;camButtons(v);redraw()}
@@ -172,14 +192,15 @@
     mode=v;cv.dataset.mode=v;controls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
     const [,title,copy,label]=modeCopy[v];
     el("mode-title").textContent=title;el("mode-copy").textContent=copy;el("stage-label").textContent=label;
-    const sheet=el("edge-sheet");if(sheet)sheet.hidden=v!=="edge";updateLayerControls();
+    const sheet=el("edge-sheet");if(sheet)sheet.hidden=v!=="edge";el("joint-note").hidden=v!=="middle";updateLayerControls();
     if(ready){bounds();pose("iso")}
     if(writeHash)history.replaceState(null,"",v==="all"?"#model":"#"+v);
     if(scroll)el("model").scrollIntoView({block:"start"});
   }
   function setupMotion(){
     const image=el("motion-image"),button=el("motion-toggle"),label=el("motion-label"),symbol=el("motion-symbol");
-    const stage=el("motion-stage"),reduce=matchMedia("(prefers-reduced-motion: reduce)"),key="len-r09-motion";
+    if(!image||!button||!label||!symbol)return;
+    const stage=el("motion-stage"),reduce=matchMedia("(prefers-reduced-motion: reduce)"),key="len-r10-motion";
     let preference;try{preference=sessionStorage.getItem(key)}catch(_){}
     let explicitPlay=false,visible=false,playing=false;
     const wantsMotion=()=>preference!=="pause"&&(!reduce.matches||explicitPlay);
@@ -187,7 +208,7 @@
       const want=wantsMotion(),run=want&&visible&&!document.hidden;
       if(run!==playing){
         playing=run;
-        image.src=playing?"r09-motion.gif":"r09-motion-poster.png";
+        image.src=playing?"r10-motion.gif":"r10-motion-poster.png";
       }
       stage.dataset.playing=String(playing);
       label.textContent=want?"Пауза":"Воспроизвести";
@@ -211,16 +232,23 @@
   }
   async function start(){
     try{
-      const res=await fetch("geometry.json");if(!res.ok)throw Error("Файл R09 недоступен");
-      const rack=await res.json();if(!Array.isArray(rack)||!rack.length)throw Error("Нет CAD-тел R09");
+      const res=await fetch("r10-geometry.json?v=R10");if(!res.ok)throw Error("Файл R10 недоступен");
+      const rack=await res.json();if(!Array.isArray(rack)||!rack.length)throw Error("Нет CAD-тел R10");
+      const seam=rack.find(isSeam);
+      if(!seam||!Array.isArray(seam.v)||!seam.v.length)throw Error("Не найдена прокладка EPDM R10");
+      const axisRange=i=>{const vals=seam.v.filter((_,j)=>j%3===i);return [Math.min(...vals),Math.max(...vals)]};
+      const seamX=axisRange(0),seamY=axisRange(1),seamZ=axisRange(2);
+      const thickness=seamX[1]-seamX[0],length=seamY[1]-seamY[0],height=seamZ[1]-seamZ[0];
+      if(Math.abs(thickness-2)>0.001||Math.abs(length-764)>0.001||Math.abs(height-6)>0.001||Math.abs(seamZ[0]-1325)>0.001||Math.abs(seamZ[1]-1331)>0.001)throw Error("Неверная геометрия верхней полосы EPDM R10");
+      cv.dataset.seamThickness=String(thickness);cv.dataset.seamHeight=String(height);cv.dataset.seamLength=String(length);
       let data=rack;
       try{
-        const printerResponse=await fetch("r09-printers.json");if(!printerResponse.ok)throw Error("Файл принтеров R09 недоступен");
+        const printerResponse=await fetch("r10-printers.json?v=R10");if(!printerResponse.ok)throw Error("Файл принтеров R10 недоступен");
         const payload=await printerResponse.json();
         const expectedIds=["В1","В2","В3","В4","Н1","Н2","Н3","Н4"];
-        if(!Array.isArray(payload.slots)||payload.slots.length!==8||!Array.isArray(payload.groups)||!payload.groups.length)throw Error("Нет восьми мест R09");
+        if(!Array.isArray(payload.slots)||payload.slots.length!==8||!Array.isArray(payload.groups)||!payload.groups.length)throw Error("Нет восьми мест R10");
         const validSlots=new Set(payload.slots.map(x=>x.id));
-        if(!expectedIds.every(id=>validSlots.has(id))||payload.slots.some(x=>!Array.isArray(x.center)||x.center.length!==3||!x.center.every(Number.isFinite)||!Array.isArray(x.foot_patches_mm)||x.foot_patches_mm.length!==4))throw Error("Неполная карта мест R09");
+        if(!expectedIds.every(id=>validSlots.has(id))||payload.slots.some(x=>!Array.isArray(x.center)||x.center.length!==3||!x.center.every(Number.isFinite)||!Array.isArray(x.foot_patches_mm)||x.foot_patches_mm.length!==4))throw Error("Неполная карта мест R10");
         const visibleGroups=payload.groups.filter(g=>g.state!=="closed"),meshIds=new Set(visibleGroups.map(g=>g.slot));
         if(meshIds.size!==8||!expectedIds.every(id=>meshIds.has(id))||visibleGroups.some(g=>g.g!=="printer"||!Array.isArray(g.v)||g.v.length%3||!g.v.length||!Array.isArray(g.f)||g.f.length%3||!g.f.length))throw Error("Неполный комплект моделей");
         printerData=payload;data=rack.concat(visibleGroups);populatePlacement();
@@ -237,9 +265,9 @@
       program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
       const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
       for(const [i,k] of ["p","n","c"].entries()){let p=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,3,gl.FLOAT,false,36,i*12)}
-      for(const k of ["right","up","eye","mid","off","s","radius","clipLo","clipHi","alpha"])u[k]=gl.getUniformLocation(program,k);
+      for(const k of ["right","up","eye","mid","off","s","radius","clipLo","clipHi","alpha","seamGlow"])u[k]=gl.getUniformLocation(program,k);
       gl.enable(gl.DEPTH_TEST);ready=true;cv.dataset.ready="true";cv.dataset.bodies=String(rack.length);cv.dataset.modules=String(new Set(groups.filter(g=>!g.printer).map(g=>g.module).filter(Boolean)).size);status.hidden=true;bounds();pose("iso");
-    }catch(e){status.hidden=false;status.textContent="Не удалось открыть 3D R09. Обновите страницу.";console.error(e)}
+    }catch(e){status.hidden=false;status.textContent="Не удалось открыть 3D R10. Обновите страницу.";console.error(e)}
   }
   controls.forEach(b=>b.addEventListener("click",()=>select(b.dataset.view)));
   cameraButtons.forEach(b=>b.onclick=()=>pose(b.dataset.camera));el("out").onclick=()=>move(0,0,.8);el("in").onclick=()=>move(0,0,1.25);el("home").onclick=()=>{zoom=1;redraw()};el("decks").onchange=redraw;for(const key of ["printers","loads"])el(key).onchange=()=>{updateLayerControls();if(ready){bounds();redraw()}};

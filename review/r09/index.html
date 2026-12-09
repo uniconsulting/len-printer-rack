@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e8e9e6">
-  <title>Лён / Стеллаж R09</title>
+  <title>Лён / Стеллаж R10</title>
   <link rel="icon" href="../../assets/4416e581725fcc55de.svg">
-  <link rel="stylesheet" href="r09.css">
+  <link rel="stylesheet" href="r09.css?v=R10">
 </head>
 <body>
 <header class="top">
   <div class="top-inner">
     <a href="../../#catalog" class="logo"><img src="../../assets/e0f90b6738542d33c5.svg" alt="Лён"></a>
     <a class="back" href="../../#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Стеллажи</a>
-    <span class="revision">R09</span>
+    <span class="revision">R10</span>
   </div>
 </header>
 
 <main class="main">
   <div class="title">
     <h1>Стеллаж для принтеров</h1>
-    <p>8&nbsp;×&nbsp;60 кг · опытная конструкция, нужна натурная проверка</p>
+    <p>8&nbsp;×&nbsp;60 кг · проектный сценарий, нужна натурная проверка</p>
   </div>
 
   <div class="workspace">
@@ -32,9 +32,9 @@
         <button type="button" data-view="explode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 9-4 9 4-9 4-9-4zm0 6 9 4 9-4M3 18l9 4 9-4"/></svg><span>Модули</span></button>
       </div>
       <div class="stage">
-        <canvas id="canvas" tabindex="0" aria-label="CAD R09. Поворот перетаскиванием или стрелками, масштаб колесом или щипком."></canvas>
+        <canvas id="canvas" tabindex="0" aria-label="CAD R10. Поворот перетаскиванием или стрелками, масштаб колесом или щипком."></canvas>
         <svg id="load-overlay" class="load-overlay" aria-hidden="true" focusable="false"></svg>
-        <p id="status" role="status">Загружаем геометрию R09…</p>
+        <p id="status" role="status">Загружаем геометрию R10…</p>
         <div class="camera" role="group" aria-label="Проекция"><button type="button" data-camera="iso" aria-pressed="true">3D</button><button type="button" data-camera="front" aria-pressed="false">Фасад</button><button type="button" data-camera="side" aria-pressed="false">Профиль</button></div>
         <div class="stage-label"><span class="dot"></span><span id="stage-label">8 мест · расчёт по 60 кг</span></div>
         <div class="zoom" role="group" aria-label="Масштаб">
@@ -52,24 +52,29 @@
         <span>Перетаскивание · масштаб колесом или щипком</span>
       </footer>
       <p id="overlay-note" class="overlay-note" hidden>Принтеры и нагрузка доступны в общем виде стеллажа.</p>
-      <p id="load-summary" class="load-summary" hidden><strong>Расчётная нагрузка: 480 кг</strong><span>В1–В4 и Н1–Н4 — по 60 кг на место, 240 кг на ярус. Стрелки обозначают суммарную массу на четырёх площадках каждого места, не фактический вес принтера.</span></p>
+      <p id="load-summary" class="load-summary" hidden><strong>Проектная нагрузка: 480 кг</strong><span>В1–В4 и Н1–Н4 — по 60 кг на место, 240 кг на ярус. Стрелки обозначают суммарную массу на четырёх площадках каждого места, не фактический вес принтера и не подтверждённую грузоподъёмность.</span></p>
+      <p id="joint-note" class="overlay-note" hidden><strong>Выделено: EPDM 2 мм.</strong> Только по верхним 6 мм торцов рам. Полоса закреплена на левой раме, свободная толщина 2,5 мм; ниже — свободная щель 2 мм. Опора обеих рам — общая стальная поперечина.</p>
       <p id="printer-error" class="overlay-note" role="status" hidden>Не удалось открыть модели принтеров. Каркас остаётся доступен; обновите страницу.</p>
     </section>
 
     <aside class="info" aria-label="Конструкция">
       <div class="explain" aria-live="polite">
         <h2 id="mode-title">Прямой край рам</h2>
-        <p id="mode-copy">Верхние рамы идут заподлицо с наружными плоскостями боковых стоек. Средний стык сборный.</p>
+        <p id="mode-copy">Верхние рамы идут заподлицо с наружными плоскостями боковых стоек. Обе верхние рамы опираются на общую стальную поперечину. По верхнему участку их торцов — полоса EPDM; ниже остаётся свободная щель 2 мм.</p>
         <a id="edge-sheet" class="text-link" href="#layers" hidden>Разрез через стойку <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-6-6 6 6 6-6"/></svg></a>
       </div>
       <div class="dimensions">
         <h2>Габариты съёмной полки</h2>
         <dl>
-          <div><dt>Верхняя</dt><dd>1200 × 768 <small>мм</small></dd></div>
+          <div><dt>Верхняя рама <span>Без полосы EPDM</span></dt><dd>1219 × 768 <small>мм</small></dd></div>
           <div><dt>Нижняя рама <span>Зазор 1 мм с каждого торца</span></dt><dd>1200 × 726 <small>мм</small></dd></div>
-          <div><dt>Нижний модуль с лапками <span>Габарит переноса</span></dt><dd>1200 × 768 <small>мм</small></dd></div>
+          <div><dt>Нижний модуль с лапками <span>Габарит переноса</span></dt><dd class="transport-size">1200 × 768 × 68 <small>мм</small></dd></div>
           <div><dt>Наружный вылет верхней рамы</dt><dd>0 <small>мм</small></dd></div>
+          <div><dt>Верхняя полоса EPDM <span>2,5 мм свободно · высота 6 мм</span></dt><dd>2 <small>мм</small></dd></div>
+          <div><dt>Левый верхний модуль <span>С полосой EPDM · сборочный габарит переноса</span></dt><dd class="transport-size">1221 × 768 × 116 <small>мм</small></dd></div>
+          <div><dt>Правый верхний модуль <span>Габарит переноса</span></dt><dd class="transport-size">1219 × 768 × 116 <small>мм</small></dd></div>
         </dl>
+        <p class="transport-note">Левый модуль в сборочном номинале — 1221 мм; со свободной полосой номинальной толщины 2,5 мм — 1221,5 мм. Фактический габарит после снятия проверить.</p>
       </div>
     </aside>
   </div>
@@ -80,7 +85,7 @@
       <p>Справочные массы моделей, отдельно от расчёта 8 × 60 кг.</p>
     </div>
     <div id="placement-groups" class="placement-groups"></div>
-    <p class="placement-note">Семь зарегистрированных принтеров — 252,26 кг. С резервным H2D-C — 290,96 кг. Массы справочные, без натурного обмера. Габариты принтеров модельные: открытые крышки и доступ требуют натурной проверки.</p>
+    <p class="placement-note">Семь зарегистрированных принтеров — 252,26 кг. С резервным H2D-C — 290,96 кг. Массы справочные, без натурного обмера. Габариты принтеров модельные: у резервного H2D-C статический запас до края МДФ 2 мм. Движение крышек, доступ и фактические посадки требуют натурной проверки.</p>
   </section>
 
   <section class="section layers" id="layers" aria-labelledby="layers-title">
@@ -90,37 +95,37 @@
     </div>
     <div class="drawing-layout">
       <figure class="drawing">
-        <img src="shelf-section.svg" alt="Разрез полки на стойке: бортик, МДФ, слой EPDM, несущая труба, оголовок и стойка. Номера деталей соответствуют легенде.">
+        <img src="r10-shelf-section.svg?v=R10" width="600" height="450" alt="Разрез полки на стойке: бортик, МДФ, слой EPDM, несущая труба, оголовок и стойка. Номера деталей соответствуют легенде.">
         <figcaption>Наружные плоскости совпадают, вылет — 0 мм. Верх бортика на уровне МДФ.</figcaption>
       </figure>
       <div class="drawing-notes">
         <ol class="legend" id="layer-cards">
           <li><span class="legend-number">1</span><div><strong>Бортик</strong><p>2 мм · стенка сбоку</p></div></li>
           <li><span class="legend-number">2</span><div><strong>МДФ</strong><p>25 мм · вкладыш настила</p></div></li>
-          <li><span class="legend-number">3</span><div><strong>EPDM</strong><p>3 мм · под настилом</p></div></li>
+          <li><span class="legend-number">3</span><div><strong>EPDM</strong><p>3 мм · горизонтально под настилом</p></div></li>
           <li><span class="legend-number">4</span><div><strong>Несущая труба</strong><p>40 × 40 × 3 мм</p></div></li>
           <li><span class="legend-number">5</span><div><strong>Оголовок стойки</strong><p>10 мм · опора верхней рамы</p></div></li>
           <li><span class="legend-number">6</span><div><strong>Стойка</strong><p>40 × 20 × 3 мм · заподлицо с рамой</p></div></li>
         </ol>
-        <p class="note">Верх МДФ от пола: +1331 мм (верхняя полка), +88 мм (нижняя).</p>
+        <p class="note">Верх МДФ от пола: +1331 мм (верхняя полка), +88 мм (нижняя). По верхним 6 мм среднего стыка предусмотрена отдельная полоса EPDM, установленная толщина 2 мм.</p>
       </div>
     </div>
   </section>
 
   <section class="section sheet" id="layout-sheet" aria-labelledby="layout-title">
     <div class="section-heading section-heading-action">
-      <div><h2 id="layout-title">Компоновка</h2><p>Четыре съёмные полки, три портала, сборный средний стык.</p></div>
-      <a href="r09-layout.pdf" target="_blank" rel="noopener" class="action">Чертёж · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div><h2 id="layout-title">Компоновка</h2><p>Четыре съёмные полки, три портала, средний стык с верхней уплотняющей полосой EPDM.</p></div>
+      <a href="r10-layout.pdf" target="_blank" rel="noopener" class="action">Чертёж · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
     </div>
     <div class="drawing-layout layout-content">
       <figure class="drawing layout-drawing">
-        <img src="rack-layout.svg" alt="Фасад R09, план верхней и нижней съёмных рам и разрез среднего стыка.">
+        <img src="r10-rack-layout.svg?v=R10" width="720" height="700" alt="Фасад R10, план верхней и нижней съёмных рам и разрез среднего стыка.">
         <figcaption>Проектная схема; размеры в миллиметрах.</figcaption>
       </figure>
       <div class="layout-notes">
         <div><h3>Фасад</h3><p><b>2440 × 1331</b> мм · два пролёта, в каждом по две съёмные полки. Задние связи видны в проекции.</p></div>
-        <div><h3>План рам</h3><p>Верхняя — 1200 × 768 мм, нижняя — 1200 × 726 мм. Нижние рамы входят между стойками с зазорами по 1 мм.</p></div>
-        <div><h3>Средний стык</h3><p>40 мм между рамами. Обе рамы опираются на общий портал.</p></div>
+        <div><h3>План рам</h3><p>Верхняя — 1219 × 768 мм, нижняя — 1200 × 726 мм. Нижние рамы входят между стойками с зазорами по 1 мм.</p></div>
+        <div><h3>Средний стык</h3><p>Полоса EPDM длиной 764 мм и высотой 6 мм закрывает только верхний участок 2-мм стыка. Свободная толщина полосы 2,5 мм; ниже остаётся свободная щель. Обе рамы опираются непосредственно на общую стальную поперечину.</p></div>
       </div>
     </div>
   </section>
@@ -128,47 +133,47 @@
   <section class="section calc" id="calculations" aria-labelledby="calc-title">
     <div class="section-heading">
       <h2 id="calc-title">Проверка расчётом</h2>
-      <p>Предварительные расчётные результаты. Не заменяют натурную приёмку.</p>
+      <p>Предварительные расчётные результаты R10. Не заменяют натурную приёмку.</p>
     </div>
     <div class="calculation-layout">
       <div class="load-detail">
         <h3>Масса и устойчивость</h3>
         <dl class="load-metric">
           <div class="load-total"><dt>Оборудование · 8 × 60 кг</dt><dd><strong>480</strong> <small>кг</small></dd></div>
-          <div><dt>Стеллаж</dt><dd>187,61 кг</dd></div>
-          <div><dt>Вместе</dt><dd>667,61 кг</dd></div>
+          <div><dt>Стеллаж (модель)</dt><dd>188,52 кг</dd></div>
+          <div><dt>Вместе</dt><dd>668,52 кг</dd></div>
         </dl>
         <div class="friction-check" id="friction-check">
-          <p><strong>1961</strong> сочетание равновесия проверено. В <strong>9</strong> из них требуется коэффициент трения до <strong>0,324</strong> при принятом <strong>0,30</strong>.</p>
-          <p>Проверить реальный пол, контакт всех пят и устойчивость с 8 работающими принтерами.</p>
+          <p>240 кг на ярус. Из 1961 сочетания контакта решено 1696, ещё 265 не разрешены. Из решённых в 7 требуется коэффициент трения выше 0,30 (максимум 0,321). Это не итог полной огибающей; устойчивость проверяют на реальном полу.</p>
+          <p>Модель верхней полосы EPDM: секущий модуль 56 кПа, без касательного сопротивления, условно 14 кПа при сжатии 25%. Фактический материал, преднатяг и монтаж требуют квалификации.</p>
         </div>
-        <a id="load-pdf" href="r09-load.pdf" target="_blank" rel="noopener" class="action">Расчётная нагрузка · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <div id="load-document"><a id="load-pdf" href="r10-load.pdf" target="_blank" rel="noopener" class="action">Расчётная нагрузка · PDF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </div>
       <figure class="motion">
         <div class="motion-heading"><h3>Колебания рамы</h3><button type="button" id="motion-toggle" aria-controls="motion-image"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="motion-symbol" d="M9 5v14l11-7-11-7z"/></svg><span id="motion-label">Воспроизвести</span></button></div>
         <div class="motion-stage" id="motion-stage">
-          <img id="motion-image" src="r09-motion-poster.png" alt="Расчётное поле перемещений каркаса; форма деформации условно увеличена." decoding="async">
+          <img id="motion-image" src="r10-motion-poster.png" alt="Условное расчётное поле перемещений каркаса R10; форма деформации увеличена." decoding="async">
         </div>
-        <figcaption>Расчётное поле при условно замкнутых контактах, не натурная съёмка. Амплитуда по Y: ±0,0369 мм. Деформация ×3000, замедление ×15,6.</figcaption>
-        <div class="motion-links"><a id="motion-gif" class="text-link" href="r09-motion.gif" target="_blank" rel="noopener">GIF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a id="motion-poster" class="text-link" href="r09-motion-poster.png" target="_blank" rel="noopener">Статичный кадр <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+        <figcaption>Условное расчётное поле R10, не натурная съёмка. Амплитуда по Y: ±0,0967 мм. Деформация ×3000, замедление ×15,54.</figcaption>
+        <div class="motion-links"><a id="motion-gif" class="text-link" href="r10-motion.gif" target="_blank" rel="noopener">GIF <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a id="motion-poster" class="text-link" href="r10-motion-poster.png" target="_blank" rel="noopener">Статичный кадр <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
       </figure>
     </div>
     <div class="results" id="calc-metrics">
       <h3>Расчётные показатели</h3>
-      <div class="result-row"><div class="result-number"><b>1,738 <small>кН</small></b><span>Наиболее нагруженная пята</span></div><p>Рабочие реакции шести пят: 0,918–1,738 кН. Максимум при сочетании 1,35G + 1,5Q — 2,537 кН. Измерить контакт, осадку и устойчивость реальных пят.</p></div>
-      <div class="result-row"><div class="result-number"><b>0 <small>Н</small></b><span>Вертикальный вес на верхней лапке</span></div><p>Все четыре верхние лапки: нулевая вертикальная нагрузка от веса 8 × 60 кг. Наружные трубы опираются на четыре оголовка по 560 мм².</p></div>
-      <div class="result-row"><div class="result-number"><b>2,29 <small>мм</small></b><span>Длительный прогиб МДФ</span></div><p>Верхняя полка, 8 × 60 кг, мягкая резина. Принятый предел 2,493 мм. Для неизвестной схемы сближенных ножек — до 2,85 мм; места новой модели надо проверить.</p></div>
-      <div class="result-row"><div class="result-number"><b>0,0369 <small>мм</small></b><span>Расчётное движение</span></div><p>Условие: 0,382 Н на принтер синфазно, частота 6,5 Гц, демпфирование 4%. Измерить реальные силы и спектр; это не подтверждённый рабочий допуск.</p></div>
+      <div class="result-row"><div class="result-number"><b>1,728 <small>кН</small></b><span>Наиболее нагруженная пята</span></div><p>Рабочие реакции шести пят: 0,926–1,728 кН; предельное сочетание 1,35G + 1,5Q — 1,356–2,523 кН. Проверить контакт, осадку и устойчивость реальных пят.</p></div>
+      <div class="result-row"><div class="result-number"><b>0,251 <small>мм</small></b><span>Минимальное остаточное сжатие полосы</span></div><p>В расчётной модели верхней кромки Z = 1331 мм: пустой стеллаж — 0,435–0,465 мм, рабочее сочетание — 0,251–0,340 мм, предельное — 0,140–0,268 мм. Замкнуты все 11 условных дискретных ячеек контакта полосы. Фактическое сжатие при монтаже не измерено.</p></div>
+      <div class="result-row"><div class="result-number"><b>2,417 <small>мм</small></b><span>Длительный прогиб верхнего МДФ</span></div><p>При нагрузке 8 × 60 кг и мягкой горизонтальной подкладке: верх 2,417 мм при пределе 2,493 мм (малый запас), низ 1,991 мм при пределе 2,353 мм. При неблагоприятном сближении ножек расчёт дал 2,930 мм сверху и 2,699 мм снизу — выше обоих пределов. Произвольную расстановку не считать допустимой.</p></div>
+      <div class="result-row"><div class="result-number"><b>0,0967 <small>мм</small></b><span>Расчётное движение по Y</span></div><p>Условие: 1 Н на каждый принтер синфазно, частота 6,4743 Гц, демпфирование 4%, выбранная условная модель верхней полосы EPDM. Реальные силы, спектр и свойства контакта не измерены; это не подтверждённый рабочий допуск.</p></div>
     </div>
-    <div class="first-article"><h3>Первый образец</h3><p id="calc-note">Проверить зазоры нижних рам, контакт опор, устойчивость, затяжку крепежа, реальное расположение ножек принтеров и отклик при работе.</p></div>
+    <div class="first-article"><h3>Первый образец</h3><p id="calc-note">Проверить контакт обеих верхних рам со стальной поперечиной, фактическую свободную и установленную толщину EPDM, крепление полосы к левой раме, зазоры нижних рам, затяжку крепежа, опоры, расположение ножек и устойчивость при работе 8 принтеров.</p></div>
     <div class="sources" aria-label="Исходные материалы">
-      <a href="r09-layout.pdf" target="_blank" rel="noopener" class="text-link">Листы компоновки и разреза <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      <a href="geometry.json" download class="text-link">CAD-геометрия R09 (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
-      <a href="r09-sources.json" download class="text-link">Условия и источники расчёта (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
+      <a href="r10-layout.pdf" target="_blank" rel="noopener" class="text-link">Листы компоновки и разреза <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <a href="r10-geometry.json?v=R10" download class="text-link">CAD-геометрия R10 (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
+      <a href="r10-sources.json" download class="text-link">Условия и источники расчёта (JSON) <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 18v3h14v-3"/></svg></a>
     </div>
   </section>
 </main>
-<script defer src="r09.js"></script>
+<script defer src="r09.js?v=R10"></script>
 </body>
 </html>
 

@@ -1,0 +1,352 @@
+{
+  "schema": "len.rack.r10.public-source.v1",
+  "revision": "R10",
+  "status": "Project CAD and conditional numerical model verified. Incomplete fit envelope; no manufacturing or operating release.",
+  "cad_sha256": "07546cef8c62547eed2645fd2f6f43ce32e15fda14b8f2ba98e98b01266ee509",
+  "index_sha256": "e1e024b28186e3724eaee7c9fe0a98a6cd43985c8898709a08bffab59e7f9c12",
+  "source_pins": [
+    {
+      "source": "cad/BOM.csv",
+      "sha256": "dc234e491cb3fb47263243a38bf86698c7296b79e27d64662ce2f8eb90dc01a7"
+    },
+    {
+      "source": "cad/LEN_R10_Closed_Seam_Concept.step",
+      "sha256": "07546cef8c62547eed2645fd2f6f43ce32e15fda14b8f2ba98e98b01266ee509"
+    },
+    {
+      "source": "cad/STEP-check.json",
+      "sha256": "656c05ac6a89ba50b1ff66f42c44ded2b87e6c21b7926dad733d5879a95be156"
+    },
+    {
+      "source": "cad/assembly-index.json",
+      "sha256": "e1e024b28186e3724eaee7c9fe0a98a6cd43985c8898709a08bffab59e7f9c12"
+    },
+    {
+      "source": "cad/delta-check.json",
+      "sha256": "036e7bf0d1067de7c461e4298e6ace9e77f7667c21c8308826c2b26da7eb5824"
+    },
+    {
+      "source": "cad/disassembly-check.json",
+      "sha256": "a443894cd31ce533d6879592ffd7f69e5649c0bc02be4b17dbd46cd41eecb2e8"
+    },
+    {
+      "source": "cad/geometry.json",
+      "sha256": "fe2149ee139380dbd41d4e76a4733856fc4964164e2cbd3d478b6f857951043a"
+    },
+    {
+      "source": "cad/manifest.json",
+      "sha256": "6e63fb66db3506d099c512366d3104391abc13fd7165668eaef9b6bb1a289c79"
+    },
+    {
+      "source": "media/printers-layout-receipt.json",
+      "sha256": "31ef4c7330b4551137933fabde7bac13fdd29c7bc06a03c5f13251007666797d"
+    },
+    {
+      "source": "media/r10-layout.pdf",
+      "sha256": "c7c1e6644474319fbca02354d67b13add21bee84e97d4550a1053c31c61ab17b"
+    },
+    {
+      "source": "media/r10-printers.json",
+      "sha256": "f9c92596ebeb161d7d163c9b543462834bdcabf988632d361bc4b7f81889c325"
+    },
+    {
+      "source": "media/rack-layout.svg",
+      "sha256": "192fdcc12c88ad75ae3a7048c17b3cd75d2761c656b18e58273f4557fd7fc5de"
+    },
+    {
+      "source": "media/render_drawings.py",
+      "sha256": "ba7674458f3b88e0d56cc3c4e149f81a0d42b85709b3c404423decbeebc72add"
+    },
+    {
+      "source": "media/shelf-section.svg",
+      "sha256": "ded62d77f051a2ecbf92db5660f3a41a66dce681bba9b48e68d317f2806bcbd5"
+    },
+    {
+      "source": "media/update-printer-fit.py",
+      "sha256": "690e8c691cf4a32cbc04d36e6edfe06cebfa4a938ee9330a522f6f80540ee475"
+    },
+    {
+      "source": "validation/cluster-check.json",
+      "sha256": "c400ee673829a4f58e924eb630d178d506da913fdb7a34de1ed7e1265d4994fe"
+    },
+    {
+      "source": "validation/cluster_r10.py",
+      "sha256": "05f9686a3934fef730a4d85db85186a308618ceb238b2d593fab6071b3cfe40e"
+    },
+    {
+      "source": "validation/final-dynamic.json",
+      "sha256": "28b598b7c03936745b8e3c55d897bd149fecbbcbde36b40dd8239f931aef1718"
+    },
+    {
+      "source": "validation/final-motion-field.json",
+      "sha256": "e605d7d6d8be522e2870431af24e48f12fe63ff1374e4a5522f7d1fa664af78e"
+    },
+    {
+      "source": "validation/final-static.json",
+      "sha256": "53d62ddcd410151042f68d6069a551a51e3e06f2d22cb20cbbc5babc33818e0c"
+    },
+    {
+      "source": "validation/final-strict-refinement.json",
+      "sha256": "dd52bf3f117c6103f558ea8960b132be617a46113beeefb56cadf05edae967a5"
+    },
+    {
+      "source": "validation/final_only_strip_r10.py",
+      "sha256": "bda3577f6b29cd43a8381efdaa54eaf6e8b9ad70d26c538354d17ac71da7b1e7"
+    },
+    {
+      "source": "validation/fine_soft_long_56.json",
+      "sha256": "e76e30c38fbf1358750813f32478beff35e772721e5d88c1bb8ad9c9afa10302"
+    },
+    {
+      "source": "validation/geometry-local.json",
+      "sha256": "ae18e71d59f4b99f017e752bc9ed9d9b80dfebafcdffc985e4ae634beac86847"
+    },
+    {
+      "source": "validation/joint-screen.json",
+      "sha256": "de6b4009be113f5b0d3834b3ce07df8eeee4241f3a249bdd7eab532f53feab1e"
+    },
+    {
+      "source": "validation/joint_screen_r10.py",
+      "sha256": "9ddc8fa5fb9962279740c06123eada1d1e9b7d82c6c1481c0d229b8174e514f8"
+    },
+    {
+      "source": "validation/mass-input.json",
+      "sha256": "c23f7818858f30bd2d4be1d1943028b407770817b42299cb89be8d80b84f969d"
+    },
+    {
+      "source": "validation/motion-animation-receipt.json",
+      "sha256": "10b66d75d4ee5564b8adf3fdde8aa38e0d38348a18e2220a62f5eff199c561ab"
+    },
+    {
+      "source": "validation/r10-load-receipt.json",
+      "sha256": "e1efb6d835bd140c21a9e7add29177fc50bc8a56fc63b3e5e76138b9eb4e7b26"
+    },
+    {
+      "source": "validation/seam-top-strip-screen.json",
+      "sha256": "f7000d5715fab0878b23fbce9f7c6df94ec130815082a6faa74ab7ac9c50a5f8"
+    }
+  ],
+  "geometry": {
+    "outer_mm": [
+      2440,
+      768,
+      1331
+    ],
+    "upper_frames_mm": [
+      1219,
+      768
+    ],
+    "lower_frames_mm": [
+      1200,
+      726
+    ],
+    "center_seam_geometry_mm": [
+      2,
+      764,
+      6
+    ],
+    "seal_free_thickness_mm": 2.5,
+    "seal_installed_mm": 2,
+    "seal_fastening": "one side only, Z1325..1331; void beneath; no credited shear/friction. Nominal CAD, material/adhesive durability unverified.",
+    "bodies": 264,
+    "no_positive_overlap": "282 candidate pairs checked",
+    "printer_slots": 8,
+    "nominal_foot_patches": 32,
+    "future8_min_patch_margin_mm": 35.5
+  },
+  "published_values": {
+    "equipment_kg": 480,
+    "equipment_count": 8,
+    "rated_per_machine_kg": 60,
+    "rated_per_tier_kg": 240,
+    "structure_kg": 188.52078418599822,
+    "total_kg": 668.5207841859982,
+    "fit_combinations": 1961,
+    "fit_solved": 1696,
+    "fit_unresolved": 265,
+    "fit_friction_over_030": 7,
+    "max_friction_required_solved": 0.32103274764953293,
+    "mdf_upper_peak_mm": 2.417,
+    "mdf_upper_limit_mm": 2.493,
+    "mdf_lower_peak_mm": 1.991,
+    "mdf_lower_limit_mm": 2.353,
+    "clustered_feet_counterexample_upper_mm": 2.93,
+    "clustered_feet_counterexample_lower_mm": 2.699,
+    "motion_frequency_Hz": 6.4743100785721515,
+    "motion_force_N_per_machine": 1.0,
+    "motion_amplitude_mm": 0.09669813397697516,
+    "motion_damping": 0.04
+  },
+  "selected_static": {
+    "rack_only": {
+      "floor_sum_N": 1848.7573484020413,
+      "floor_min_max_N": [
+        228.7161980404459,
+        426.5167936098724
+      ],
+      "top_edge_residual_compression_mm": [
+        0.43463088253536863,
+        0.46480156448201226
+      ],
+      "top_edge_positive_count": 11,
+      "total_contact_cells": 11,
+      "strip_normal_force_N": 45.7355830467967
+    },
+    "GQ": {
+      "floor_sum_N": 6555.949348821214,
+      "floor_min_max_N": [
+        925.5991120650958,
+        1728.125823593357
+      ],
+      "top_edge_residual_compression_mm": [
+        0.2505035126776938,
+        0.34005461788970903
+      ],
+      "top_edge_positive_count": 11,
+      "total_contact_cells": 11,
+      "strip_normal_force_N": 28.836409681080557
+    },
+    "ULS": {
+      "floor_sum_N": 9556.610421062545,
+      "floor_min_max_N": [
+        1355.9293112441212,
+        2523.3062775948774
+      ],
+      "top_edge_residual_compression_mm": [
+        0.14024405391640826,
+        0.2680884652384279
+      ],
+      "top_edge_positive_count": 11,
+      "total_contact_cells": 11,
+      "strip_normal_force_N": 18.76951611309866
+    }
+  },
+  "motion": {
+    "meaning": "R10 final CAD; conditional incrementally engaged tangent, single 6mm cellular upper strip with assumed secant normal stiffness 56kPa, one-sided adhesive no shear, physical forces and damping unmeasured. Numerical screen, not physical qualification.",
+    "frequencies": {
+      "frequency_Hz": 6.4743100785721515,
+      "damping": 0.04,
+      "force_N_per_machine": 1.0,
+      "real_period_s": 0.15445661203495226,
+      "display_period_s": 2.4,
+      "slowdown": 15.538344188573163
+    },
+    "displacement_scale": 3000,
+    "gif_check": {
+      "frames": 24,
+      "decoded": true,
+      "width_px": 900,
+      "height_px": 740,
+      "duration_ms": 2400
+    }
+  },
+  "limitations": [
+    "Fit numerical envelope incomplete: 265 combinations unresolved; seven solved cases require μ above 0.30.",
+    "Strip model uses a secant stiffness assumed from one compression datum; actual material, adhesive, seating and closure under physical load must be tested. No shear or friction credited.",
+    "Nominal printer placement seven registered and one conditional reserve H2D-C does not establish the actual installed equipment. 8×60 kg is a separate modeled payload.",
+    "Real floor, machine forces, damping, resonance, feet layouts, clearances and access must be verified."
+  ],
+  "public_documents": {
+    "index.html": {
+      "sha256": "eb2dde09853e31afe3b5761031173c12cf2549bf65894e53796bf22219f9ea73",
+      "bytes": 19676
+    },
+    "r09.css": {
+      "sha256": "6398a23f46eda3ed586208957b7aeeed39f46c5943c901bf4ca90b8111dc83c9",
+      "bytes": 16987
+    },
+    "r09.js": {
+      "sha256": "b53ee17eb239d45de821b7353e001396d952c84195293cedf2b42435e429ac69",
+      "bytes": 24164
+    },
+    "r10-geometry.json": {
+      "sha256": "fe2149ee139380dbd41d4e76a4733856fc4964164e2cbd3d478b6f857951043a",
+      "bytes": 1520591,
+      "source_receipt": "6e63fb66db3506d099c512366d3104391abc13fd7165668eaef9b6bb1a289c79"
+    },
+    "r10-rack-layout.svg": {
+      "sha256": "192fdcc12c88ad75ae3a7048c17b3cd75d2761c656b18e58273f4557fd7fc5de",
+      "bytes": 75893
+    },
+    "r10-shelf-section.svg": {
+      "sha256": "ded62d77f051a2ecbf92db5660f3a41a66dce681bba9b48e68d317f2806bcbd5",
+      "bytes": 72406
+    },
+    "r10-layout.pdf": {
+      "sha256": "c7c1e6644474319fbca02354d67b13add21bee84e97d4550a1053c31c61ab17b",
+      "bytes": 110544,
+      "pages": 2,
+      "source_pins_at_render": {
+        "cad/assembly-index.json": "e1e024b28186e3724eaee7c9fe0a98a6cd43985c8898709a08bffab59e7f9c12",
+        "cad/LEN_R10_Closed_Seam_Concept.step": "07546cef8c62547eed2645fd2f6f43ce32e15fda14b8f2ba98e98b01266ee509",
+        "media/render_drawings.py": "ba7674458f3b88e0d56cc3c4e149f81a0d42b85709b3c404423decbeebc72add"
+      }
+    },
+    "r10-load.pdf": {
+      "sha256": "c721528f2716452c825dfdc7227b1e5163eb4bf6dd2cc8bff2e69f0423464302",
+      "bytes": 51844,
+      "pages": 1,
+      "source_pins_at_render": {
+        "validation/final-static.json": "53d62ddcd410151042f68d6069a551a51e3e06f2d22cb20cbbc5babc33818e0c",
+        "validation/final-dynamic.json": "28b598b7c03936745b8e3c55d897bd149fecbbcbde36b40dd8239f931aef1718",
+        "validation/joint-screen.json": "de6b4009be113f5b0d3834b3ce07df8eeee4241f3a249bdd7eab532f53feab1e",
+        "validation/fine_soft_long_56.json": "e76e30c38fbf1358750813f32478beff35e772721e5d88c1bb8ad9c9afa10302",
+        "validation/cluster-check.json": "c400ee673829a4f58e924eb630d178d506da913fdb7a34de1ed7e1265d4994fe",
+        "validation/final-motion-field.json": "e605d7d6d8be522e2870431af24e48f12fe63ff1374e4a5522f7d1fa664af78e",
+        "validation/final-strict-refinement.json": "dd52bf3f117c6103f558ea8960b132be617a46113beeefb56cadf05edae967a5"
+      }
+    },
+    "r10-motion.gif": {
+      "sha256": "9ab2f9503e7e2ff00bae0f63ea1cb25102bffa4ba19cee5cfe985a637403b84a",
+      "bytes": 533663,
+      "image_px": [
+        900,
+        740
+      ],
+      "frames": 24,
+      "field_sha256": "e605d7d6d8be522e2870431af24e48f12fe63ff1374e4a5522f7d1fa664af78e"
+    },
+    "r10-motion-poster.png": {
+      "sha256": "4ac0c53af04682c57a6b6ea42bfbf62a54674404b7db95be013a378038404b63",
+      "bytes": 33763,
+      "image_px": [
+        900,
+        740
+      ],
+      "frames": 1,
+      "field_sha256": "e605d7d6d8be522e2870431af24e48f12fe63ff1374e4a5522f7d1fa664af78e"
+    },
+    "r10-printers.json": {
+      "sha256": "f9c92596ebeb161d7d163c9b543462834bdcabf988632d361bc4b7f81889c325",
+      "bytes": 4954070,
+      "source_receipt": "31ef4c7330b4551137933fabde7bac13fdd29c7bc06a03c5f13251007666797d"
+    },
+    "rack-cover.png": {
+      "sha256": "8516b4d21190f2382fcc60df325c18ae7c2f7fe5f31e1ce028ac592175f047fd",
+      "bytes": 157199,
+      "image_px": [
+        1448,
+        904
+      ],
+      "frames": 1
+    }
+  },
+  "brand_assets": {
+    "assets/e0f90b6738542d33c5.svg": {
+      "sha256": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
+      "bytes": 16480
+    },
+    "assets/5ed2fd6bbef9e7d6d5.woff2": {
+      "sha256": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
+      "bytes": 50408
+    },
+    "assets/9cad67c1dfff23836c.woff2": {
+      "sha256": "9cad67c1dfff23836c002a7f0631df741e003cfb7474a4d4f40bd6815ad537b8",
+      "bytes": 3960
+    },
+    "assets/4416e581725fcc55de.svg": {
+      "sha256": "4416e581725fcc55de902d0c245ddaf72f7025397e1c750dd450d17a9f844114",
+      "bytes": 7362
+    }
+  }
+}
