@@ -2,6 +2,20 @@
 (() => {
   const tabsByRoot = new WeakMap();
   const storageRoute = /^#storage(?:\/|$)/;
+  const descriptionAliases = new Set(["spec", "checks", "calculations", "placement", "setup"]);
+  const modelAliases = new Set(["assembly", "printers", "loads", "decks", "default"]);
+  const modelViews = new Set(["all", "edge", "middle", "explode"]);
+
+  function canonicalHash(hash, storage) {
+    const [section, nested] = (storage ? hash.slice(9) : hash.slice(1)).split("/");
+    if (descriptionAliases.has(section)) return storage ? "#storage/description" : "#description";
+    if (modelAliases.has(section) || (section === "model" && nested)) {
+      if (!storage && section === "model" && modelViews.has(nested)) return `#${nested}`;
+      return storage ? "#storage" : "#model";
+    }
+    if (nested && section === "drawings") return storage ? "#storage/drawings" : "#drawings";
+    return hash;
+  }
 
   function getTabs(root) {
     if (tabsByRoot.has(root)) return tabsByRoot.get(root);
@@ -27,6 +41,8 @@
     const root = document.querySelector(storage ? "#app.rack-passport" : "body.rack-passport");
     if (!root || root.hidden) return;
     const tabs = getTabs(root);
+    const canonical = canonicalHash(location.hash, storage);
+    if (canonical !== location.hash) history.replaceState(history.state, "", canonical);
     const fragment = location.hash.slice(1);
     const target = document.getElementById(fragment);
     const key = storage ? fragment.split("/")[1] : fragment;

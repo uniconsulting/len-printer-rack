@@ -242,12 +242,11 @@ function panel(){
   }
   const storage=S.product==="storage";$("storageControls").hidden=!storage||m!=="assembly";$("storageR1Info").hidden=!storage;
   $("storageBoxLabel").hidden=!storage||!groups.some(g=>g.g==="box");
-  $("storageRoofLabel").hidden=!storage||!groups.some(g=>g.g==="roof");
   if(storage){
     $("storageDeck").checked=S.storageDeck;$("storageBoxes").checked=S.storageBoxes;
     for(const id of ["assemblyControls","lidControls","nodeControls","tierControls","explodeControls","printerControls","sourceCard"])$(id).hidden=true;
     $("caption").textContent=m==="sframe"?"Трубы и накладки":m==="shardware"?"Разъёмные соединения":"Три секции · 13 настилов, включая 3 верхних";
-    $("description").textContent=m==="sframe"?"Несущие трубы и связи трёх секций.":m==="shardware"?"Зелёным выделены соединительные накладки и съёмные зацепы верхних настилов. Болты М6 и распорные втулки приведены в чертежах.":"Вариант укладки в левой секции — по 10 коробок 71 × 206 × 208 мм на каждой из четырёх полок. Три дополнительных настила расположены под скосом. Скос принят по прежней привязке R0. Доступ и нагрузку предстоит проверить на первой сборке.";
+    $("description").textContent=m==="sframe"?"Несущие трубы и связи трёх секций.":m==="shardware"?"Зелёным выделены соединительные накладки и съёмные зацепы верхних настилов. Болты М6 и распорные втулки приведены в чертежах.":"В левой секции четыре полки для коробок. Три съёмных верхних настила повторяют ступени каркаса.";
     [2500,500,1780].forEach((v,i)=>$("metric"+i).textContent=v);
   }
   showPartButtons();paletteKey();refreshStill();
@@ -260,7 +259,7 @@ machineNames.forEach(n=>$("printerSelect").add(new Option(n,n)));
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>changeMode(b.dataset.mode));
 document.querySelectorAll("[data-node]").forEach(b=>b.onclick=()=>{S.node=b.dataset.node;if(S.end==="full"&&S.node!=="normal")S.end="front";panel();home()});
 document.querySelectorAll("[data-lid]").forEach(b=>b.onclick=()=>{S.lid=b.dataset.lid;panel();redraw()});
-for(const [id,k] of [["machines","machines"],["boards","boards"],["pins","showPins"],["xBoard","xboard"],["nodeBoard","nodeBoard"],["bearing","bearing"],["storageDeck","storageDeck"],["storageBoxes","storageBoxes"],["storageRoof","storageRoof"]])$(id).onchange=e=>{S[k]=e.target.checked;panel();redraw()};
+for(const [id,k] of [["machines","machines"],["boards","boards"],["pins","showPins"],["xBoard","xboard"],["nodeBoard","nodeBoard"],["bearing","bearing"],["storageDeck","storageDeck"],["storageBoxes","storageBoxes"]])$(id).onchange=e=>{S[k]=e.target.checked;panel();redraw()};
 for(const [id,k] of [["printerSelect","printer"],["sideChoice","side"],["endChoice","end"],["tier","tier"],["bay","bay"]])$(id).onchange=e=>{
   S[k]=["tier","bay"].includes(k)?Number(e.target.value):e.target.value;if(k==="end"&&S.end==="full")S.node="normal";panel();home();
 };
@@ -287,24 +286,32 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&stage.classList.con
 $("home").onclick=()=>{pan=[0,0];S.zoom=1;cameraFrame=null;redraw()};$("isoQuick").onclick=()=>home();$("frontQuick").onclick=()=>home("front");$("in").onclick=()=>move(0,0,1.22);$("out").onclick=()=>move(0,0,1/1.22);
 panel();
 let meshStarted=false;
+const storageLoading=window.lenLoadIndicator?.(stage);
+let finishStorageLoading;
 const storageAssemblyStill="assets/racks/storage-r1-studio.webp";
 const storageStillFor=mode=>mode==="assembly"?storageAssemblyStill:stills[mode]||storageAssemblyStill;
 function prepareModel(){
  if(ready||document.body.dataset.error)return;
  const poster=S.product==="storage"?storageStillFor(S.mode):stills.assembly;
  if(poster){$("still").src=poster;$("still").hidden=false;}
+ if(S.product==="storage"&&!finishStorageLoading)finishStorageLoading=storageLoading?.start("Загружаем 3D-модель…");
  if(meshStarted)return;
  meshStarted=true;
- start().then(()=>{$("still").hidden=true;}).catch(fallback);
+ start().then(()=>{
+   $("still").hidden=true;
+   finishStorageLoading?.(canvas);
+   finishStorageLoading=undefined;
+ }).catch(fallback);
 }
 function route(){
  expandStage(false);
  const slug=location.hash.slice(1);
- const storageRoute=/^storage(?:\/(model|drawings|spec|checks))?$/.exec(slug);
+ const storageRoute=/^storage(?:\/([^/]+)(?:\/.*)?)?$/.exec(slug);
  const storage=!!storageRoute;
+ if(!storage&&finishStorageLoading){storageLoading?.cancel();finishStorageLoading=undefined;}
  const product=slug==="printers-r06"?"printers":storage?"storage":null;
  const app=$("app");
- const modelRequested=storage&&(storageRoute[1]===undefined||storageRoute[1]==="model");
+ const modelRequested=storage&&!["description","drawings","spec","checks","calculations","placement","setup"].includes(storageRoute[1]);
  if(slug==="printers"){location.replace("review/r09/");return;}
  const r07=slug==="printers-r07"||slug.startsWith("printers/");
  $("r07").hidden=!r07;
@@ -647,8 +654,11 @@ async function start(){
  canvas.addEventListener("webglcontextlost",e=>{e.preventDefault();fallback("Потерян контекст WebGL")});canvas.addEventListener("webglcontextrestored",()=>location.reload());
 }
 function fallback(reason){
+ storageLoading?.cancel();finishStorageLoading=undefined;
  document.body.dataset.error=String(reason);ready=false;$("canvas").hidden=true;document.querySelector(".camera").hidden=true;document.querySelector(".zoom").hidden=true;document.querySelector(".axis").hidden=true;
- $("pinFront").hidden=$("pinRear").hidden=$("pinMiddle").hidden=true;$("gesture").textContent="Статичный вид · Вращение требует WebGL.";
+ $("pinFront").hidden=$("pinRear").hidden=$("pinMiddle").hidden=true;
+ const gesture=$("gesture");
+ gesture.setAttribute("role","status");gesture.textContent="Статичный вид · Вращение требует WebGL.";
  refreshStill=()=>{
    const key=selectedKey(),soloKey=key+(S.lid==="closed"&&lids.has(key)?"-closed":"");
    const src=S.product==="storage"?storageStillFor(S.mode):S.mode==="printer"?(stills[soloKey]||stills.printer):(stills[S.mode]||stills.assembly);

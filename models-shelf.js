@@ -8,6 +8,7 @@
   const construction = article.querySelector(".models-shelf-builds");
   const photo = article.querySelector("#shelf-photo");
   const stage = article.querySelector(".models-shelf-stage");
+  const sceneLoading = window.lenLoadIndicator?.(stage);
   const angles = article.querySelector(".models-shelf-angle");
   const angleButtons = [...angles.querySelectorAll("button")];
   const interactiveButton = angles.querySelector('[data-shelf-view="interactive"]');
@@ -69,6 +70,7 @@
 
   function cancelRequest() {
     request?.abort();
+    sceneLoading?.cancel();
     request = undefined;
     requestedVariant = undefined;
   }
@@ -122,7 +124,8 @@
       restoreStill("Для 3D-просмотра откройте каталог как сайт. Изображения доступны здесь.");
       return;
     }
-    viewStatus.textContent = "Загружаем 3D-модель…";
+    viewStatus.textContent = "";
+    const finishLoading = sceneLoading?.start("Загружаем 3D-модель…");
     const load = new AbortController();
     const { signal } = load;
     request = load;
@@ -145,6 +148,7 @@
       if (signal.aborted) return;
       loadedVariant = variant;
       showViewer(true);
+      finishLoading?.(viewport);
       viewStatus.textContent = "";
     } catch {
       if (!signal.aborted) restoreStill("Не удалось загрузить 3D-модель. Попробуйте ещё раз.");

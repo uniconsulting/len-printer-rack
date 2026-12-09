@@ -2,17 +2,19 @@
 <title>Библиотека моделей · Лён Лаб</title><link rel="icon" href="assets/4416e581725fcc55de.svg">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/5ed2fd6bbef9e7d6d5.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/9cad67c1dfff23836c.woff2">
-<link rel="stylesheet" href="site.css?v=drawings-reader"><link rel="stylesheet" href="r07.css"><link rel="stylesheet" href="legacy-catalog.css?v=passport1"><noscript><style>#canvas,.camera,.tabs,.zoom,#inspector,.pin{display:none!important}#still{display:block!important}#sheetPanel[hidden]{display:block!important}</style></noscript><script>if(location.hash==="#printers")location.replace("review/r09/");</script><link rel="stylesheet" href="pdf-reader/reader.css?v=passport1"><script type="module" src="pdf-reader/reader.js?v=passport1"></script>
-<link rel="stylesheet" href="catalog.css?v=studio1">
-<link rel="stylesheet" href="models-shelf.css?v=studio1">
-<link rel="stylesheet" href="model-detail.css">
-<link rel="stylesheet" href="engineering-ui.css">
-<link rel="stylesheet" href="rack-passport.css">
-<script defer src="rack-passport.js"></script>
+<link rel="stylesheet" href="load-indicator.css?v=showcase2">
+<script defer src="load-indicator.js?v=showcase2"></script>
+<link rel="stylesheet" href="site.css?v=drawings-reader"><link rel="stylesheet" href="r07.css"><link rel="stylesheet" href="legacy-catalog.css?v=passport1"><noscript><style>#canvas,.camera,.tabs,.zoom,#inspector,.pin{display:none!important}#still{display:block!important}#sheetPanel[hidden]{display:block!important}</style></noscript><script>if(location.hash==="#printers")location.replace("review/r09/");</script><link rel="stylesheet" href="pdf-reader/reader.css?v=passport1"><script type="module" src="pdf-reader/reader.js?v=showcase2"></script>
+<link rel="stylesheet" href="catalog.css?v=showcase2">
+<link rel="stylesheet" href="models-shelf.css?v=showcase2">
+<link rel="stylesheet" href="model-detail.css?v=showcase2">
+<link rel="stylesheet" href="engineering-ui.css?v=showcase2">
+<link rel="stylesheet" href="rack-passport.css?v=showcase2">
+<script defer src="rack-passport.js?v=showcase2"></script>
 <script defer src="model-spec.js"></script>
 <script defer blocking="render" src="rack-motion.js?v=studio1"></script>
-<script defer src="catalog-shell.js?v=studio1"></script>
-<script defer src="models-shelf.js?v=studio1"></script>
+<script defer src="catalog-shell.js?v=showcase2"></script>
+<script defer src="models-shelf.js?v=showcase2"></script>
 </head>
 <body>
 <div class="library" id="catalog">
@@ -60,6 +62,7 @@
             <img class="library-hero-image" src="assets/models/len-dionk/hero.webp" width="1000" height="850" alt="Горшок из зелёного PETG с белой надписью по краю" fetchpriority="high">
             <img class="library-hero-image library-cutaway-image" src="assets/models/len-dionk/hero-cutaway.webp" width="1000" height="850" alt="Вертикальный разрез корпуса. Видны чаша и рёбра, поддерживающие верхний борт." aria-hidden="true" decoding="async">
           </div>
+          <p class="library-hero-image-status" role="status" hidden></p>
           <svg class="library-hero-dimensions library-exterior-dimensions" viewBox="0 0 1000 850" aria-hidden="true">
             <path d="M-94 146H101L357 282 M1032 474V727 M1020 474h24 M1020 727h24"/>
             <path class="library-dimension-extension" d="M909 474h123 M867 727h165"/>
@@ -338,8 +341,6 @@
             <div><dt>Расход PETG</dt><dd id="catalog-model-mass"><span class="model-detail-number">201,96</span> <span class="model-detail-unit">г</span></dd></div>
             <div><dt>Время печати</dt><dd><time id="catalog-model-time" class="model-detail-number" datetime="PT11H29M13S" aria-hidden="true">11:29:13</time><span id="catalog-model-duration" class="model-detail-visually-hidden">11 часов 29 минут 13 секунд</span></dd></div>
           </dl>
-          <p class="model-detail-test-status" id="catalog-model-test-status" role="status">Пробная печать ещё предстоит</p>
-          <p class="model-detail-note" id="catalog-model-test-followup" hidden>У первого образца была прежняя подпись на дне.</p>
         </section>
 
         <section class="model-detail-files" aria-label="Файлы для скачивания">
@@ -444,9 +445,8 @@
 <header class="top passport-lead rack-passport-head"><div class="titles"><a class="backTo" id="r07-return" href="#printers-r07" hidden>К архиву R07</a><h1 id="productTitle">Стеллаж для 3D-принтеров</h1><small id="productRevision">Сборочная модель · R06</small></div><div class="topActions"><button id="loadsToggle" aria-pressed="false" hidden>Нагрузки</button><a id="sheetsToggle" href="drawings/d52ade4dc04abc80e6.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R06">Чертежи</a></div></header>
 <nav class="rack-passport-nav" id="storagePassportNav" aria-label="Разделы паспорта складского стеллажа" hidden>
   <a href="#storage" data-rack-tab="model">3D-модель</a>
+  <a href="#storage/description" data-rack-tab="description">Описание</a>
   <a href="#storage/drawings" data-rack-tab="drawings">Чертежи</a>
-  <a href="#storage/spec" data-rack-tab="spec">Спецификация</a>
-  <a href="#storage/checks" data-rack-tab="checks">Проверки</a>
 </nav>
 <div class="rack-model-panel" id="storageModelPanel" data-rack-panel="model" style="display:contents">
 <nav class="tabs" aria-label="Виды модели"><button data-mode="assembly" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v15H3zM3 11h18M10 4v15M3 21v-2m18 2v-2"/></svg>В сборе</button><button data-mode="end" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 13 4-4 3 3-4 4zM10 12l5-5m0-4 6 6-2 2-6-6zM16 12l3 3-4 4-3-3"/></svg><span class="full-nav">Порталы и крепёж</span><span class="compact-nav">Узлы</span></button><button data-mode="x" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5zm0 6 10 5 10-5M6 6l12 5M6 11l12-5"/></svg>Полка и Х</button><button data-mode="explode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 9-4 9 4-9 4-9-4zm0 6 9 4 9-4m-18 6 9 4 9-4"/></svg>Разнести</button><button data-mode="printer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM6 8h12v9H6zM8 6h3m8 12h1"/></svg>Принтеры</button><button data-mode="sframe" hidden>Каркас</button><button data-mode="shardware" hidden>Соединения</button></nav>
@@ -460,7 +460,7 @@
 <p class="rack-finish-note" id="storageFinishNote" hidden>На модели показаны чёрная порошковая окраска каркаса и отделка под дуб на фанерных полках толщиной 18 мм.</p></section>
 <aside class="panel" id="side"><h2 class="library-visually-hidden">Параметры стеллажа</h2><div id="inspector"><section class="dimension-card" aria-label="Габариты стеллажа"><h3><b id="metricHeading">Габариты стеллажа</b><span>мм</span></h3><dl><div><dd id="metric0">2480</dd><dt>Ширина</dt></div><div><dd id="metric1">800</dd><dt>Глубина</dt></div><div><dd id="metric2">1331</dd><dt>Высота</dt></div></dl></section>
 <section><h2 id="heading">Компоновка</h2><p id="description" class="lede"></p></section>
-<section id="storageR1Info" class="stack" hidden><h3>Верхние настилы</h3><p class="hint">Три съёмных настила повторяют ступени каркаса. Передний край открыт для доступа.</p><a class="btnlink" href="#storage/spec">Размеры и состав</a></section><section id="storageControls" class="stack" hidden><label class="row"><span class="lab">Настилы</span><input id="storageDeck" type="checkbox" checked></label><label class="row" id="storageRoofLabel"><span class="lab">Принятый скос крыши</span><input id="storageRoof" type="checkbox"></label><label class="row" id="storageBoxLabel"><span class="lab">Коробки катушек</span><input id="storageBoxes" type="checkbox"></label></section><section id="assemblyControls" class="stack"><h3>Слои модели</h3>
+<section id="storageR1Info" class="stack" hidden><h3>Верхние настилы</h3><p class="hint">Три съёмных настила повторяют ступени каркаса. Передний край открыт для доступа.</p><a class="btnlink" href="#storage/description">Размеры и устройство</a></section><section id="storageControls" class="stack" hidden><label class="row"><span class="lab">Настилы</span><input id="storageDeck" type="checkbox" checked></label><label class="row" id="storageBoxLabel"><span class="lab">Коробки катушек</span><input id="storageBoxes" type="checkbox"></label></section><section id="assemblyControls" class="stack"><h3>Слои модели</h3>
 <label class="row"><span class="lab">Принтеры</span><input id="machines" type="checkbox" checked></label>
 <label class="row"><span class="lab">Вкладыши МДФ</span><input id="boards" type="checkbox" checked></label>
 <label class="row"><span class="lab">Метки узлов А, Б и С</span><input id="pins" type="checkbox" checked></label></section>
@@ -482,11 +482,21 @@
 </div><div class="sheetPanel" id="sheetPanel" hidden><section class="stack"><h2 id="documentsHeading">Чертежи</h2><select id="sheetSelect" class="sheetSelect" aria-label="Чертёж"></select></section>
 <section class="sheetPaper"><button id="motionPlay" class="play-motion" hidden>Запустить анимацию</button><button class="sheetThumb" id="openSheet" aria-label="Увеличить лист"><img src="assets/756dea281ed1fe4c2e.png" id="thumb" alt="Размерный чертёж стеллажа"></button><div class="row"><a id="openPdf" class="btnlink" hidden data-pdf-reader aria-haspopup="dialog">Открыть PDF</a><a id="downloadPdf" class="btnlink" hidden download>Скачать PDF ↓</a></div><div class="row"><button id="enlarge" class="btnlink">Увеличить лист ↗</button><a class="btnlink" id="download" download>Скачать PNG ↓</a></div></section><section><p class="hint" id="sheetHint">Размеры на листах указаны в миллиметрах.</p></section></div></aside></main>
 </div>
+<section data-rack-panel="description" id="storageDescriptionPanel" aria-labelledby="storageDescriptionTitle" hidden>
+  <div class="rack-panel-head"><h2 id="storageDescriptionTitle">Описание R1-E1</h2><p>Стальной стеллаж для деталей и катушек. Три секции разной высоты, десять внутренних настилов и три съёмных верхних настила из фанеры толщиной 18 мм.</p></div>
+  <table class="rack-table"><caption>Размеры, мм</caption><thead><tr><th scope="col">Элемент</th><th scope="col">Размер</th></tr></thead><tbody>
+    <tr><th scope="row">Стеллаж, Ш × Г × В</th><td>2500 × 500 × 1780</td></tr>
+    <tr><th scope="row">Левый верхний настил</th><td>874 × 472</td></tr>
+    <tr><th scope="row">Средний и правый верхние настилы</th><td>682 × 472 каждый</td></tr>
+  </tbody></table>
+  <p>У верхних настилов открытая передняя кромка и бортики по бокам и сзади. Разъёмные соединения показаны в одноимённом виде 3D-модели.</p>
+  <div class="rack-actions"><a class="rack-primary" href="drawings/LEN_ST_2500_R1_Specification.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Спецификация · R1-E1">Открыть спецификацию PDF</a></div>
+</section>
 <section data-rack-panel="drawings" id="storageDrawingsPanel" aria-labelledby="storageDrawingsTitle" hidden>
-  <div class="rack-panel-head"><h2 id="storageDrawingsTitle">Чертежи R1-E1</h2><p>Полный комплект из 10 листов: 8 листов А3 и 2 листа А4. Для печати используйте фактический размер и проверьте контрольный отрезок 100 мм на листе накладок.</p></div>
+  <div class="rack-panel-head"><h2 id="storageDrawingsTitle">Чертежи R1-E1</h2><p>Габариты, виды сборки и спецификация. 8 листов А3 и 2 листа А4.</p></div>
   <div class="rack-files">
-    <article class="rack-file rack-file--illustrated"><h3>Комплект чертежей и спецификация</h3><p>PDF · 10 листов</p><img class="rack-sheet-preview" src="assets/storage-r1-eskd-sheet-01.png" loading="lazy" decoding="async" alt="Первый лист сборочного чертежа R1-E1"><div class="rack-actions"><a id="storageDrawings" class="rack-primary" href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R1-E1">Открыть PDF</a><a href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" download="LEN-ST-2500-R1.pdf">Скачать PDF</a></div></article>
-    <article class="rack-file"><h3>Архив конструкторской документации</h3><p>ZIP · PDF, DXF и таблицы. DXF в миллиметрах, масштаб модели 1:1.</p><div class="rack-actions"><a id="storageR1Kit" href="drawings/LEN-ST-2500-R1-Kit.zip?v=eskd-d7da7df072d1" download="LEN-ST-2500-R1-Kit.zip">Скачать ZIP</a></div></article>
+    <article class="rack-file rack-file--illustrated"><h3>Комплект чертежей и спецификация</h3><p>PDF · 10 листов</p><img class="rack-sheet-preview" src="assets/storage-r1-eskd-sheet-01.png" loading="lazy" decoding="async" alt="Первый лист сборочного чертежа R1-E1"><div class="rack-actions"><a id="storageDrawings" class="rack-primary" href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R1-E1" aria-label="Открыть PDF чертежей R1-E1">Открыть PDF</a><a href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" download="LEN-ST-2500-R1.pdf">Скачать PDF</a></div></article>
+    <article class="rack-file"><h3>Спецификация</h3><p>Состав сборки · PDF, 2 листа</p><div class="rack-actions"><a class="rack-primary" href="drawings/LEN_ST_2500_R1_Specification.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Спецификация · R1-E1" aria-label="Открыть PDF спецификации R1-E1">Открыть PDF</a><a href="drawings/LEN_ST_2500_R1_Specification.pdf" download>Скачать PDF</a></div></article>
   </div>
   <details class="passport-disclosure">
     <summary>Открыть отдельный лист</summary>
@@ -504,39 +514,13 @@
     </ol>
   </details>
 </section>
-<section data-rack-panel="spec" id="storageSpecPanel" aria-labelledby="storageSpecTitle" hidden>
-  <div class="rack-panel-head"><h2 id="storageSpecTitle">Состав стеллажа</h2><p>Три секции с разъёмными соединениями. Габариты с крепежом — 2500 × 500 × 1780 мм.</p></div>
-  <table class="rack-table"><caption>Основные позиции сборки</caption><thead><tr><th scope="col">Позиция</th><th scope="col">Описание</th></tr></thead><tbody>
-    <tr><th scope="row">Каркас</th><td>Труба 40 × 20 × 3 мм. Габарит без выступающего крепежа 2476 × 476 мм по плану.</td></tr>
-    <tr><th scope="row">Внутренние настилы</th><td>10 настилов из фанеры толщиной 18 мм. В левой секции четыре полки по десять коробок 71 × 206 × 208 мм. Коробки показаны как вариант укладки.</td></tr>
-    <tr><th scope="row">Верхние настилы</th><td>3 съёмных настила из фанеры толщиной 18 мм. Бортики 8 мм сзади и по бокам, передняя кромка открыта.</td></tr>
-    <tr><th scope="row">Крепёж</th><td>Болты M6, распорные втулки, соединительные накладки и 12 съёмных зацепов верхних настилов.</td></tr>
-  </tbody></table>
-  <table class="rack-table"><caption>Верхние настилы слева направо</caption><thead><tr><th scope="col">Параметр</th><th scope="col">Слева</th><th scope="col">По центру</th><th scope="col">Справа</th></tr></thead><tbody>
-    <tr><th scope="row">Размер, мм</th><td>874 × 472</td><td>682 × 472</td><td>682 × 472</td></tr>
-    <tr><th scope="row">Отметка поверхности, мм</th><td>1768</td><td>1488</td><td>1238</td></tr>
-    <tr><th scope="row">Зазор у правого края, мм</th><td>≈73</td><td>≈106</td><td>≈110</td></tr>
-    <tr><th scope="row">Высота предмета с запасом для захвата, мм</th><td>35</td><td>65</td><td>65</td></tr>
-  </tbody></table>
-  <p>Зазоры рассчитаны по прежней линии скоса. Доступ к настилам предстоит проверить на месте.</p>
-  <div class="rack-actions"><a class="rack-primary" href="drawings/LEN_ST_2500_R1_Specification.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Спецификация · R1-E1">Открыть спецификацию PDF</a><a href="drawings/LEN_ST_2500_R1_Specification.pdf" download>Скачать спецификацию</a></div>
-</section>
-<section data-rack-panel="checks" id="storageChecksPanel" aria-labelledby="storageChecksTitle" hidden>
-  <div class="rack-panel-head"><h2 id="storageChecksTitle">Проверки R1-E1</h2><p>Цифровой проект для нормоконтроля. Грузоподъёмность и допуск к изготовлению ещё предстоит подтвердить.</p></div>
-  <table class="rack-table"><caption>Что проверено и что предстоит подтвердить</caption><thead><tr><th scope="col">Проверка</th><th scope="col">Результат и границы</th></tr></thead><tbody>
-    <tr><th scope="row">Модель и чертежи</th><td>Геометрия R1 сохранена в редакции КД R1-E1. Трубную карту сверили по таблице сверления: 50 граней, 270 отверстий.</td></tr>
-    <tr><th scope="row">Крепёж верхних настилов</th><td>В цифровой проверке номинальные объёмы крепежа не пересекали соседние детали. Доступ инструментом и фактическую посадку проверяют при первой сборке.</td></tr>
-    <tr><th scope="row">Скос крыши</th><td>Зазоры опираются на прежнюю привязку скоса. Нужен обмер на месте и проверка доступа к верхним настилам.</td></tr>
-    <tr><th scope="row">Нормоконтроль и испытания</th><td>Требуются независимый нормоконтроль, проверка анкеров по материалу стены, нагрузочное испытание и приёмка первой сборки.</td></tr>
-  </tbody></table>
-  <div class="rack-actions"><a href="#storage/drawings">Открыть чертежи и комплект КД</a></div>
-</section>
+
 </div>
 <footer class="passport-footer"><small>© 2026 Лён Лаб</small></footer>
 </div>
 <dialog id="dialog"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="modalPlay" hidden>Запустить анимацию</button><button id="fitImage">Вписать</button><button id="magnify">Увеличить</button><button id="closeDialog">Закрыть</button></div><div id="motionTabs" class="motionTabs" hidden aria-label="Расчётные анимации"></div><p id="modalHint" class="modal-hint" hidden></p><div class="scroll"><img id="bigPic" class="bigPic" alt=""></div></dialog>
 
-<script defer src="scene-data.js?v=eskd-f65b44a46a02"></script><script defer src="rack-material.js?v=studio1"></script><script defer src="viewer.js?v=studio1"></script><script defer src="r07.js"></script><script defer src="r07-model.js?v=deck-material-1"></script><script defer src="catalog.js?v=studio1"></script></body></html>
+<script defer src="scene-data.js?v=eskd-f65b44a46a02"></script><script defer src="rack-material.js?v=studio1"></script><script defer src="viewer.js?v=showcase2"></script><script defer src="r07.js"></script><script defer src="r07-model.js?v=deck-material-1"></script><script defer src="catalog.js?v=showcase2"></script></body></html>
 
 
 

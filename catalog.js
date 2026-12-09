@@ -4,6 +4,7 @@
   const title = dialog.querySelector("#catalog-model-title");
   const image = dialog.querySelector("#catalog-model-image");
   const stage = image.parentElement;
+  const sceneLoading = window.lenLoadIndicator?.(stage);
   const previousImage = dialog.querySelector(".model-detail-image-previous");
   const imageError = dialog.querySelector("#catalog-image-error");
   const imageKind = dialog.querySelector("#catalog-view-kind");
@@ -20,8 +21,6 @@
   const massValue = dialog.querySelector("#catalog-model-mass .model-detail-number");
   const timeValue = dialog.querySelector("#catalog-model-time");
   const spokenDuration = dialog.querySelector("#catalog-model-duration");
-  const testStatus = dialog.querySelector("#catalog-model-test-status");
-  const testFollowup = dialog.querySelector("#catalog-model-test-followup");
   const viewButtons = [...dialog.querySelectorAll("[data-view]")];
   const interactiveButton = dialog.querySelector('[data-view="interactive"]');
   const sectionButton = dialog.querySelector('[data-view="section"]');
@@ -53,7 +52,6 @@
   let originTrigger;
   let imageTransition;
   let previousTransition;
-  let viewerTransition;
   let viewer;
   let meshRequest;
   let interactiveVariant;
@@ -110,7 +108,7 @@
     meshRequest?.abort();
     meshRequest = undefined;
     interactiveVariant = undefined;
-    viewerTransition?.cancel();
+    sceneLoading?.cancel();
     viewer?.setVisible(false);
     viewport.hidden = true;
     image.removeAttribute("aria-hidden");
@@ -136,7 +134,7 @@
     interactiveVariant = variant;
     const request = new AbortController();
     meshRequest = request;
-    showViewerStatus("Загрузка 3D-модели…");
+    const finishLoading = sceneLoading?.start("Загружаем 3D-модель…");
 
     try {
       if (!viewer) {
@@ -160,7 +158,7 @@
       viewport.hidden = false;
       image.setAttribute("aria-hidden", "true");
       viewer.setVisible(true);
-      if (motion.matches) viewerTransition = playSceneEntrance(viewport);
+      finishLoading?.(viewport);
       showViewerStatus("");
     } catch {
       if (!request.signal.aborted) {
@@ -256,12 +254,6 @@
     updateEstimate(...build.estimates[variant]);
     updateDownloads(variant, construction);
     renderView(variant, construction);
-    const printStarted = construction === pilotBuild && variant === pilotVariant;
-    const status = printStarted
-      ? "Пробная печать этой конструкции началась 9 декабря 2026 года"
-      : "Пробная печать ещё предстоит";
-    if (testStatus.textContent !== status) testStatus.textContent = status;
-    testFollowup.hidden = !printStarted;
   }
 
   image.addEventListener("load", () => {
@@ -289,7 +281,6 @@
   motion.addEventListener("change", () => {
     if (motion.matches) return;
     stopImageTransition();
-    viewerTransition?.cancel();
   });
   dialog.addEventListener("change", (event) => {
     if (!event.target.matches("input[type=radio]")) return;

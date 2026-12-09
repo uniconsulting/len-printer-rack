@@ -46,12 +46,14 @@ dialog.innerHTML = `<div class="pdf-reader__head">
     ${action("fit","Вписать страницу","Вписать")}
   </div>
 </div>
-<div class="pdf-reader__viewport" tabindex="0" role="region" aria-label="Страница PDF. Прокручивайте, чтобы перемещаться по увеличенному чертежу.">
-  <div class="pdf-reader__paper"></div>
-  <div class="pdf-reader__state" hidden>
-    <span class="pdf-reader__state-title"></span>
-    <p class="pdf-reader__state-copy"></p>
-    ${action("retry","Повторить загрузку","Повторить")}
+<div class="pdf-reader__screen">
+  <div class="pdf-reader__viewport" tabindex="0" role="region" aria-label="Страница PDF. Прокручивайте, чтобы перемещаться по увеличенному чертежу.">
+    <div class="pdf-reader__paper"></div>
+    <div class="pdf-reader__state" hidden>
+      <span class="pdf-reader__state-title"></span>
+      <p class="pdf-reader__state-copy"></p>
+      ${action("retry","Повторить загрузку","Повторить")}
+    </div>
   </div>
 </div>
 <footer class="pdf-reader__footer"><small>© 2026 Лён Лаб</small></footer>
@@ -62,9 +64,11 @@ const btn = key => $(`[data-pdf-action="${key}"]`);
 const title = $("#len-pdf-title"), counter = $("#len-pdf-counter"), pageSelect = $("#len-pdf-page-select"), zoomOut = $("#len-pdf-zoom"),
  viewport = $(".pdf-reader__viewport"), paper = $(".pdf-reader__paper"),
  state = $(".pdf-reader__state"), status = $("#len-pdf-status"), stateTitle = $(".pdf-reader__state-title"), stateCopy = $(".pdf-reader__state-copy");
+const loading = window.lenLoadIndicator?.($(".pdf-reader__screen"));
 let opener = null, request = null, documentPDF = null, loadTask = null, renderTask = null;
 let generation = 0, renderGeneration = 0, pageNum = 1, zoomFactor = 1, fit = true, currentScale = 0;
 let resizeTimer = null, oldOverflow = "", pending = false;
+let finishLoading;
 function updateControls() {
   const priorFocus=document.activeElement;
   const total = documentPDF?.numPages || 0;
@@ -83,21 +87,30 @@ function updateControls() {
   dialog.dataset.scale = currentScale ? String(currentScale) : "";
   if(dialog.open && (!dialog.contains(document.activeElement) || (priorFocus?.disabled&&dialog.contains(priorFocus)))) viewport.focus({preventScroll:true});
 }
-function stateMessage(kind, heading, copy) {
-  dialog.dataset.state = kind;
+function showError(heading, copy) {
+  endLoading();
+  dialog.dataset.state = "error";
   state.hidden = false;
   stateTitle.textContent = heading;
   stateCopy.textContent = copy;
-  btn("retry").hidden = kind !== "error";
   status.textContent = heading + (copy ? ". " + copy : "");
 }
 function clearState() {
   state.hidden = true; dialog.dataset.state = "ready";
 }
 function cancelRender() { if (renderTask) { try { renderTask.cancel(); } catch {} renderTask = null; } }
+function beginLoading(message) {
+  // The download and its first rasterization are one visible operation.
+  finishLoading ??= loading?.start(message);
+}
+function endLoading(surface) {
+  finishLoading?.(surface);
+  finishLoading = undefined;
+}
 function releaseDocument() {
   generation++; renderGeneration++;
   cancelRender();
+  loading?.cancel(); finishLoading = undefined;
   if (loadTask) { void loadTask.destroy().catch(()=>{}); }
   loadTask = null; documentPDF = null; currentScale = 0; pending = false;
 }
@@ -111,7 +124,10 @@ async function startLoad() {
   const ticket = generation;
   paper.replaceChildren();
   pageNum = request.page; fit = true; zoomFactor = 1; pending = true;
-  stateMessage("loading","Открываем документ","Загружаем страницы PDF…");
+  state.hidden = true;
+  status.textContent = "";
+  dialog.dataset.state = "loading";
+  beginLoading("Открываем PDF…");
   updateControls();
   try {
     const pdfjs = await library();
@@ -128,7 +144,7 @@ async function startLoad() {
   } catch (error) {
     if (ticket !== generation || !dialog.open) return;
     pending = false; updateControls();
-    stateMessage("error","Не удалось открыть PDF","Проверьте подключение и повторите загрузку или скачайте документ.");
+    showError("Не удалось открыть PDF","Проверьте подключение и повторите загрузку или скачайте документ.");
     console.warn("LEN PDF load failed",error);
   }
 }
@@ -146,6 +162,7 @@ async function draw({preserve=true,ticket=generation}={}) {
   if (!documentPDF || !dialog.open || ticket !== generation) return;
   const stamp = ++renderGeneration;
   cancelRender(); pending = true; updateControls();
+  beginLoading("Готовим страницу…");
   if (paper.querySelector("canvas")) dialog.dataset.state="rendering";
   const previousScroll = preserve ? scrollState() : {x:.5,y:0};
   const old = paper.querySelector("canvas");
@@ -171,6 +188,7 @@ async function draw({preserve=true,ticket=generation}={}) {
     if (ticket !== generation || stamp !== renderGeneration || !dialog.open) return;
     renderTask = null; currentScale = scale;
     paper.replaceChildren(canvas);
+    endLoading(canvas);
     clearState(); pending = false; updateControls();
     if (preserve && old) {
       viewport.scrollLeft = Math.max(0,previousScroll.x*viewport.scrollWidth-viewport.clientWidth/2);
@@ -180,7 +198,7 @@ async function draw({preserve=true,ticket=generation}={}) {
   } catch (error) {
     if (ticket !== generation || stamp !== renderGeneration || error?.name === "RenderingCancelledException" || !dialog.open) return;
     pending=false; updateControls();
-    stateMessage("error","Не удалось отобразить страницу","Повторите загрузку или скачайте документ.");
+    showError("Не удалось отобразить страницу","Повторите загрузку или скачайте документ.");
     console.warn("LEN PDF render failed",error);
   }
 }

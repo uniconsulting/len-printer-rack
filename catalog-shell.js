@@ -9,15 +9,43 @@ document.addEventListener("DOMContentLoaded", () => {
   const sections = [...catalog.querySelectorAll(".library-section")];
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
+  if ("IntersectionObserver" in window) {
+    const cards = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        cards.unobserve(target);
+        target.classList.add("library-card-arrived");
+      }
+    }, { threshold: .12 });
+    for (const card of catalog.querySelectorAll(".library-card--rack")) cards.observe(card);
+  }
+
   const sectionToggle = hero.querySelector(".library-hero-section-toggle");
   const sectionToggleLabel = sectionToggle.querySelector(".library-hero-section-toggle-label");
   const exterior = hero.querySelector(".library-hero-image:not(.library-cutaway-image)");
+  const illustration = exterior.closest(".library-hero-visual");
+  const illustrationStatus = illustration.querySelector(".library-hero-image-status");
+  const illustrationLoading = window.lenLoadIndicator?.(illustration);
   const cutaway = hero.querySelector(".library-cutaway-image");
   const passport = hero.querySelector(".library-hero-model");
   const values = hero.querySelectorAll('[data-reading="value"]');
   const labels = hero.querySelectorAll('[data-reading="name"]');
   const searchToggle = catalog.querySelector(".library-search-toggle");
   const narrowHeader = matchMedia("(max-width: 800px)");
+
+  let exteriorPending = true;
+  let finishIllustration = illustrationLoading?.start("Загружаем изображение…");
+  exterior.decode().then(() => {
+    exteriorPending = false;
+    finishIllustration?.(exterior);
+  }, () => {
+    exteriorPending = false;
+    finishIllustration?.();
+    exterior.hidden = true;
+    illustration.dataset.previewUnavailable = "";
+    illustrationStatus.hidden = false;
+    illustrationStatus.textContent = "Изображение горшка недоступно.";
+  });
 
   function showSectionToggle() {
     if (cutaway.naturalWidth) sectionToggle.hidden = false;
@@ -27,6 +55,8 @@ document.addEventListener("DOMContentLoaded", () => {
   sectionToggle.addEventListener("click", () => {
     const section = hero.dataset.view !== "section";
     hero.dataset.view = section ? "section" : "outside";
+    if (section) illustrationLoading?.cancel();
+    else if (exteriorPending) finishIllustration = illustrationLoading?.start("Загружаем изображение…");
     sectionToggle.setAttribute("aria-expanded", String(section));
     sectionToggleLabel.textContent = section ? "Закрыть разрез" : "Показать разрез";
     exterior.setAttribute("aria-hidden", String(section));

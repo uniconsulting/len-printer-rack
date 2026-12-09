@@ -1,0 +1,127 @@
+.len-loading {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  pointer-events: none;
+  font: 400 14px/1.35 var(--eng-font, Garet, Arial, sans-serif);
+  color: #233b2e;
+  text-align: center;
+}
+
+.len-loading__card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-inline-size: 100%;
+  padding: 17px 20px 14px;
+  border: 1px solid var(--eng-lens-line);
+  border-radius: 16px;
+  background: #f9fbf7;
+  box-shadow: var(--eng-lens-shadow);
+}
+@supports (backdrop-filter: blur(1px)) {
+  .len-loading__card {
+    background: var(--eng-lens-gradient);
+    backdrop-filter: blur(12px) saturate(1.15);
+  }
+  .library-hero .len-loading__card {
+    background: var(--eng-dark-lens-gradient);
+    border-color: var(--eng-dark-lens-line);
+    box-shadow: var(--eng-dark-lens-shadow);
+    color: #f0fff2;
+  }
+}
+
+.len-loading .len-loading__mark {
+  position: static;
+  display: block;
+  inline-size: 36px;
+  block-size: 36px;
+  object-fit: contain;
+}
+
+.len-loading-announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Stay outside the PDF viewport so the loader does not pan with the sheet. */
+.pdf-reader__screen {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+
+.library-hero-image-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 16px;
+  color: #e8f4e9;
+  text-align: center;
+  pointer-events: none;
+}
+
+.library-hero[data-view="section"] .library-hero-image-status,
+.library-hero-visual:is([data-preview-unavailable], :has(> .len-loading)) .library-exterior-dimensions {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .len-loading__card {
+    animation: len-loading-appear 180ms ease-out both;
+  }
+
+  .len-loading__mark {
+    animation: len-loading-focus 300ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .len-loading__card::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 17px;
+    width: 36px;
+    height: 36px;
+    background: url("assets/4416e581725fcc55de.svg") center / contain no-repeat;
+    filter: blur(4px);
+    animation: len-loading-breathe 1800ms ease-in-out infinite alternate;
+  }
+}
+@keyframes len-loading-breathe {
+  from { opacity: .10; transform: scale(.94); }
+  to { opacity: .42; transform: scale(1.25); }
+}
+
+@keyframes len-loading-appear {
+  from { opacity: 0.25; }
+  to { opacity: 1; }
+}
+
+@keyframes len-loading-focus {
+  from { filter: blur(7px); transform: scale(.85); opacity: .46; }
+  to { filter: none; transform: none; opacity: 1; }
+}
+
+@media (forced-colors: active) {
+  .len-loading .len-loading__card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+  }
+  .len-loading__card::before { display: none; }
+}

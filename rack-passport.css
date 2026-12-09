@@ -1,5 +1,26 @@
 /* Both current racks use the same reading width, controls and document hierarchy. */
-.rack-passport { --rack-space: clamp(14px, 2.8vw, 36px); }
+.rack-passport .passport-header {
+  min-block-size: var(--eng-topbar);
+  gap: clamp(9px, 2vw, 26px);
+  padding-block: 4px;
+  border-block-end: 1px solid var(--eng-line);
+}
+.rack-passport .passport-home { color: var(--eng-muted); letter-spacing: -.02em; }
+.rack-passport .passport-return {
+  padding-inline: 10px;
+  border: 1px solid transparent;
+  color: var(--eng-accent-ink);
+  font: var(--eng-control-type);
+}
+.rack-passport .passport-return:hover { background: transparent; text-decoration: none; }
+.rack-passport .passport-revision {
+  padding: 5px 9px;
+  background: var(--eng-control-wash);
+  color: var(--eng-muted);
+  font: var(--eng-caption);
+  font-variant-numeric: tabular-nums;
+}
+
 #app.rack-passport:not([hidden]), body.rack-passport {
   display: flex;
   flex-direction: column;
@@ -21,52 +42,76 @@
   display: block;
   width: 100%;
   margin: 0;
-  padding: clamp(18px, 3.2vw, 40px);
+  padding: clamp(18px, 2.55vw, 38px) 0 0;
   border: 0;
-  border-radius: 16px;
-  background: var(--eng-forest);
+  border-radius: 0;
+  background: transparent;
 }
 #app.rack-passport .rack-passport-head .titles { display: block; padding: 0; border: 0; }
 .rack-passport .rack-passport-head h1, #app.rack-passport .rack-passport-head h1 {
   margin: 0;
   font: 400 clamp(29px, 3.7vw, 52px)/1.07 var(--eng-font);
-  letter-spacing: -.042em;
-  color: white;
+  letter-spacing: -.04em;
+  color: var(--eng-ink);
   text-wrap: balance;
 }
 .rack-passport .rack-passport-head p, #app.rack-passport .rack-passport-head small {
   display: block;
   max-width: 66ch;
-  margin: 10px 0 0;
+  margin: 8px 0 0;
   font: 400 clamp(14px, 1.25vw, 16px)/1.48 var(--eng-font);
-  color: #daeadf;
+  color: var(--eng-muted);
 }
 .rack-passport-nav {
-  display: flex;
-  gap: 3px;
-  margin: 12px 0 clamp(20px, 2.8vw, 38px);
-  padding: 4px;
-  border: 1px solid var(--eng-line);
-  border-radius: 13px;
-  background: #e9eee7;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: fit-content;
+  max-width: 100%;
+  gap: 2px;
+  margin: clamp(14px, 1.65vw, 24px) 0 clamp(17px, 2vw, 30px);
+  padding: 3px;
+  border: 0;
+  border-radius: var(--eng-radius);
+  background: var(--eng-control-wash);
 }
 .rack-passport-nav a {
   display: grid;
   place-items: center;
-  min-height: 44px;
+  min-height: var(--eng-touch-target);
   padding: 6px clamp(12px, 2.1vw, 30px);
-  border: 1px solid transparent;
-  border-radius: 9px;
-  color: #3c4c41;
-  font: 400 14px/1.3 var(--eng-font);
+  border: 0;
+  border-radius: calc(var(--eng-radius) - 4px);
+  color: var(--eng-muted);
+  font: var(--eng-control-type);
   text-decoration: none;
   text-align: center;
 }
 .rack-passport-nav a[aria-selected="true"] {
-  border-color: #cbd6cc;
-  background: white;
-  box-shadow: 0 1px 3px #16291b12;
-  color: #143b26;
+  background: var(--eng-surface);
+  box-shadow: var(--eng-selected-shadow);
+  color: var(--eng-ink);
+}
+@supports selector(:has(*)) {
+  .rack-passport-nav:has([aria-selected="true"])::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 3px auto 3px 3px;
+    width: calc((100% - 10px) / 3);
+    border-radius: calc(var(--eng-radius) - 4px);
+    background: var(--eng-surface);
+    box-shadow: inset 0 1px 0 white, var(--eng-selected-shadow);
+    pointer-events: none;
+  }
+  .rack-passport-nav:has(a:nth-child(2)[aria-selected="true"])::before {
+    transform: translateX(calc(100% + 2px));
+  }
+  .rack-passport-nav:has(a:nth-child(3)[aria-selected="true"])::before {
+    transform: translateX(calc(200% + 4px));
+  }
+  .rack-passport-nav a[aria-selected="true"] { background: transparent; box-shadow: none; }
 }
 .rack-passport [data-rack-panel] { min-width: 0; }
 .rack-passport [hidden] { display: none !important; }
@@ -111,13 +156,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 44px;
-  padding: 9px 16px;
-  border: 1px solid #becbbf;
-  border-radius: 10px;
-  background: white;
-  color: var(--eng-forest);
-  font: 400 14px/1.35 var(--eng-font);
+  min-height: var(--eng-touch-target);
+  padding: 10px 15px;
+  border: 1px solid var(--eng-control-line);
+  border-radius: var(--eng-radius);
+  background: var(--eng-surface);
+  color: var(--eng-ink);
+  font: var(--eng-control-type);
   text-decoration: none;
   text-align: center;
 }
@@ -136,35 +181,91 @@
 .rack-passport .rack-table th { text-align: start; font-weight: 600; }
 .rack-passport .rack-table thead th { background: #e9eee7; color: #3c4c41; }
 .rack-passport .rack-table tbody tr { background: white; }
-.rack-passport :is(.rack-passport-nav, .rack-actions) a:focus-visible { outline: 2px solid var(--eng-focus); outline-offset: 2px; }
 #app.rack-passport :is(.workspace, .tabs) { width: 100%; margin-inline: 0; }
 #app.rack-passport .workspace { gap: clamp(12px, 2vw, 26px); align-items: start; padding: 0; }
 #app.rack-passport .workspace .panel { height: auto; max-height: none; overflow: visible; border: 1px solid var(--eng-line); border-radius: 14px; }
 #app.rack-passport .model { height: auto; border: 1px solid var(--eng-line); overflow: clip; }
 #app.rack-passport .stage:not(.maximized) { min-height: clamp(330px, 38vw, 550px); }
 #app.rack-passport .panel .dimension-card { border-radius: 13px 13px 0 0; }
-#app.rack-passport .tabs { margin: 0; border: 0; border-bottom: 1px solid var(--eng-line); border-radius: 0; }
+#app.rack-passport .tabs { margin: 0; border: 0; border-bottom: 1px solid var(--eng-line); border-radius: var(--eng-radius); }
+.rack-passport .modebar, #app.rack-passport .tabs { gap: 2px; background: var(--eng-control-wash); }
+.rack-passport .modebar button, #app.rack-passport .tabs button {
+  min-height: var(--eng-touch-target);
+  border-color: transparent;
+  background: transparent;
+  color: var(--eng-muted);
+}
+.rack-passport .modebar button[aria-pressed="true"], #app.rack-passport .tabs button[aria-pressed="true"] {
+  border-color: transparent;
+  background: var(--eng-surface);
+  color: var(--eng-ink);
+  box-shadow: var(--eng-selected-shadow);
+}
+.rack-passport :is(.modebar, .tabs) button[aria-pressed="true"] svg { color: var(--eng-accent-ink); }
+
+.rack-passport .stage > :is(.camera, .zoom) {
+  overflow: visible;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--eng-lens-line);
+  border-radius: var(--eng-radius);
+  background: var(--eng-lens-paper);
+  box-shadow: var(--eng-lens-shadow);
+}
+.rack-passport .stage > :is(.camera, .zoom) :is(button, select) {
+  min-width: var(--eng-touch-target);
+  min-height: var(--eng-touch-target);
+  border: 1px solid transparent;
+  border-radius: calc(var(--eng-radius) - 4px);
+  background: transparent;
+  color: var(--eng-ink);
+  box-shadow: none;
+}
+.rack-passport .stage > .camera select { color: var(--eng-accent-ink); }
+.rack-passport .stage > :is(.camera, .zoom) button[aria-pressed="true"],
+.rack-passport .stage > .zoom button#expandView[aria-pressed="true"] {
+  border-color: var(--eng-control-line);
+  background: var(--eng-mint);
+  color: var(--eng-accent-ink);
+}
+.rack-passport .stage > :is(.camera, .zoom) button:disabled {
+  color: var(--eng-muted);
+  opacity: .63;
+  cursor: default;
+}
+@supports (backdrop-filter: blur(1px)) {
+  .rack-passport .stage > :is(.camera, .zoom) {
+    background: var(--eng-lens-gradient);
+    backdrop-filter: blur(9px) saturate(1.25);
+  }
+}
 .rack-passport .rack-finish-note { margin: 0; padding: 9px 16px 14px; color: var(--eng-muted); font: 400 13px/1.5 var(--eng-font); }
 .rack-passport .rack-sheet-list { padding-inline-start: 2em; }
 .rack-passport .rack-sheet-list a { display: inline-flex; align-items: center; min-height: 44px; color: var(--eng-forest); }
 @media (max-width: 850px) {
   #app.rack-passport .workspace > .model { width: 100%; }
 }
-@media (hover: hover) {
-  .rack-passport-nav a:hover:not([aria-selected="true"]) { background: #f7faf6; color: #163d28; }
+@media (hover: hover) and (pointer: fine) {
+  .rack-passport .passport-return:hover,
+  .rack-passport-nav a:hover:not([aria-selected="true"]) { background: var(--eng-surface); color: var(--eng-ink); }
+  .rack-passport .stage > :is(.camera, .zoom) button:enabled:not([aria-pressed="true"]):hover { background: var(--eng-control-wash); }
   .rack-passport .rack-actions a:hover { background: #eef4ed; border-color: #809d87; }
   .rack-passport .rack-actions a.rack-primary:hover { background: #344f3c; }
 }
 @media (max-width: 680px) {
   #app.rack-passport .workspace { grid-template-columns: minmax(0, 1fr); }
-  .rack-passport-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rack-passport-nav { width: 100%; }
   .rack-passport-nav a { padding-inline: 4px; font-size: 13px; }
 }
 @media (max-width: 460px) {
-  .rack-passport-nav { grid-template-columns: 1fr 1fr; }
+  .rack-passport .passport-return { gap: 5px; padding-inline: 5px; font-size: 13px; }
+  .rack-passport .passport-revision { padding-inline: 7px; font-size: 12px; }
+  .rack-passport .stage > :is(.camera, .zoom) { padding: 2px; }
+  .rack-passport .stage > .camera select { max-inline-size: 122px; }
   #storageSpecPanel .rack-table:has(th:nth-child(4)) { display: block; overflow-x: auto; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .rack-passport-nav::before { transition: transform 230ms var(--eng-ease); }
   .rack-passport [role="tabpanel"]:not([hidden]) { animation: rack-panel-in .18s ease-out; }
   @keyframes rack-panel-in { from { opacity: .7; } to { opacity: 1; } }
 }

@@ -8,8 +8,8 @@
   --shelf-gutter: clamp(20px, 2.45vw, 40px);
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  grid-template-areas: "media intro" "media config";
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "media ." "media intro" "media config" "media .";
+  grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
   min-inline-size: 0;
   overflow: hidden;
   border: 1px solid var(--shelf-line);
@@ -64,10 +64,10 @@
 
 .models-shelf-angle {
   display: flex;
-  gap: 4px;
+  gap: 2px;
   padding: 6px var(--shelf-gutter);
   border-block-end: 1px solid var(--shelf-line);
-  background: #f7faf4;
+  background: var(--eng-control-wash);
 }
 
 .models-shelf :is(.models-shelf-angle, .models-shelf-camera) button {
@@ -101,7 +101,11 @@
   border-color: #b6cbbb;
   background: #fff;
 }
-.models-shelf-angle button[aria-pressed="true"] { border-color: #b6cbbb; background: var(--shelf-mint); }
+.models-shelf-angle button[aria-pressed="true"] {
+  background: var(--eng-surface);
+  color: var(--eng-ink);
+  box-shadow: var(--eng-selected-shadow);
+}
 .models-shelf-angle button[data-shelf-view="interactive"][aria-pressed="true"] { border-color: var(--shelf-forest); background: var(--shelf-forest); color: #fff; }
 .models-shelf :is(.models-shelf-angle button, .models-shelf-camera button, canvas):focus-visible {
   outline: 2px solid var(--shelf-focus);
@@ -269,17 +273,16 @@
 .models-shelf-compare { display: flex; align-items: baseline; gap: 5px; color: var(--shelf-muted); font-size: clamp(12px, .95vw, 14px); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .models-shelf-restriction { grid-column: 2 / -1; color: var(--shelf-muted); font-size: 12px; }
 
-.models-shelf-selection { margin-block-start: auto; }
 .models-shelf-construction-note { color: var(--shelf-ink); font-size: clamp(13px, 1.02vw, 16px); line-height: 1.48; }
 .models-shelf-construction-note:empty { display: none; }
 .models-shelf-selection .models-shelf-note { margin-block-start: 4px; }
 .models-shelf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-block-start: 14px; }
 .models-shelf-actions a { display: inline-flex; align-items: center; justify-content: space-between; }
 .models-shelf-actions a.models-shelf-download { border: 1px solid transparent; background: var(--shelf-forest); color: #fff; }
-.models-shelf-actions a.models-shelf-cta { border: 1px solid #83988a; background: #fff; color: var(--shelf-forest); }
+.models-shelf-actions a.models-shelf-cta { border: 1px solid var(--eng-control-line); background: var(--eng-surface); color: var(--eng-ink); }
 .models-shelf-actions a:focus-visible { outline: 2px solid var(--shelf-focus); outline-offset: 2px; }
 
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .models-shelf-angle button[aria-pressed="false"]:hover, .models-shelf-camera button:hover { background: #eaf1ea; }
   .models-shelf-options label:not(:has(input:checked)):hover { border-color: #9eb4a3; background: #e4eee3; }
   .models-shelf-build:has(input:enabled:not(:checked)):hover { border-color: #9eb4a3; background: #f0f5ef; }
