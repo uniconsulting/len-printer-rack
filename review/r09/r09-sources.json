@@ -2,84 +2,6 @@
   "revision": "R09",
   "status": "engineering calculation for a prototype, no physical acceptance",
   "units": "SI except displacements in mm",
-  "source_pins": [
-    {
-      "source": "cad/geometry.json",
-      "sha256": "9eac8e2f75d97910999c3bac0216991c7a375233c2867515f1109455157142cc"
-    },
-    {
-      "source": "cad/assembly-index.json",
-      "sha256": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41"
-    },
-    {
-      "source": "cad/LEN_R09_Flush_Concept.step",
-      "sha256": "80b39dea3a4e5dd120a65a528e99ae58d183845f01fe34fb3bbe5809746cc669"
-    },
-    {
-      "source": "physics/mass-input.json",
-      "sha256": "f08a1c2463658387a38250fcf90678a86a5e186baf58f215c89609699ef07288"
-    },
-    {
-      "source": "physics/results.json",
-      "sha256": "2d5e1f6f57af7604f7913bf74576167ec63eb2f6e4b17a86aab4fc913fbe69c5"
-    },
-    {
-      "source": "physics/motion-field.json",
-      "sha256": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
-    },
-    {
-      "source": "deck/verification.json",
-      "sha256": "148a1c11ad7b8a04bcbe739b19a71626f62380bca5613fa1cf0e2a4a4173081b"
-    },
-    {
-      "source": "deck/trim-sensitivity.json",
-      "sha256": "a34d742024c8ca33bb855e02dc108f099b04a2567c4009b7c64e2f263d76e053"
-    },
-    {
-      "source": "deck/cluster-check.json",
-      "sha256": "a718cda8ec7c805fe43fb25707c585a13f2d8cadd5a2a726ebf4cba106b7874b"
-    },
-    {
-      "source": "support/support-screen.json",
-      "sha256": "4407f6910669982cae80b63d531b96b46baf352d98dacefe68620d83ed918b80"
-    },
-    {
-      "source": "physics/fit-summary-complete.json",
-      "sha256": "4e9919f7e91b29c4d68b1740e24b0d795b35f49a5494937219424de8bef64874"
-    },
-    {
-      "source": "joint/center-m8-force-check.json",
-      "sha256": "f2d99a8419f5b13aa13e56f60e01fb5736bf3faab25780b8213df88b9c19465c"
-    },
-    {
-      "source": "joint/lap-force-check.json",
-      "sha256": "de80e24b623dac5e0a07000965593e774e778aef3a46f9b11040f6f20501f9ea"
-    },
-    {
-      "source": "joint/direct-bearing-check.json",
-      "sha256": "e428cf4424418b3bc945496816d50e881f4970e2f70626321d9385e4555ba2b2"
-    },
-    {
-      "source": "deck/README.md",
-      "sha256": "e0ba6b3905c064bf97a9556377fb60b5be31b193a135ffce87cc16105149269b"
-    },
-    {
-      "source": "media/r09-load.pdf",
-      "sha256": "2e24d2a068be7ddd6ebf1bf8e7dc1636a6eb3aa76e1a205f525864c7ed28a93d"
-    },
-    {
-      "source": "media/motion-animation-receipt.json",
-      "sha256": "fe78d37593934a58f6b406594848166bc4b395cc95732a3b8f50f8cbb1346208"
-    },
-    {
-      "source": "media/r09-motion.gif",
-      "sha256": "128dbfe3b80431043c66a7f7edf084e250337ce5eff9738bf617d3dd62352edb"
-    },
-    {
-      "source": "media/r09-motion-poster.png",
-      "sha256": "2a89ea20fec83f58f0a3716f4174b2b2b66bcec7bca544d23d5c6250b78941f8"
-    }
-  ],
   "published_values": {
     "equipment_kg": 480,
     "equipment_count": 8,
@@ -116,13 +38,193 @@
     "Rounded values from the engineering coordination receipt; not recalculated by the interface.",
     "Foot stiffness and contact, actual force spectrum, supports, machine foot arrangement, fastener fit and first-article geometry require physical checks."
   ],
+  "schema": "len.rack.r09.public-source.v2",
+  "source_pins": [
+    {
+      "source": "cad/LEN_R09_Flush_Concept.step",
+      "sha256": "80b39dea3a4e5dd120a65a528e99ae58d183845f01fe34fb3bbe5809746cc669"
+    },
+    {
+      "source": "cad/STEP-check.json",
+      "sha256": "9291fcd228b44909c6de1e05da6f8e41e5138b05ed2e3c6b6daa5387e15d71f4"
+    },
+    {
+      "source": "cad/assembly-index.json",
+      "sha256": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41"
+    },
+    {
+      "source": "cad/disassembly-check.json",
+      "sha256": "b31f8e345748f87eeccecdf431e95666c6c152fde2fe705ec0bc010f8deca9e3"
+    },
+    {
+      "source": "cad/geometry.json",
+      "sha256": "9eac8e2f75d97910999c3bac0216991c7a375233c2867515f1109455157142cc"
+    },
+    {
+      "source": "deck/README.md",
+      "sha256": "e0ba6b3905c064bf97a9556377fb60b5be31b193a135ffce87cc16105149269b"
+    },
+    {
+      "source": "deck/cluster-check.json",
+      "sha256": "a718cda8ec7c805fe43fb25707c585a13f2d8cadd5a2a726ebf4cba106b7874b"
+    },
+    {
+      "source": "deck/geometry-final.json",
+      "sha256": "d520ef802940e21815104324902d7a1e995523a600e29382b090230aa8a4766f"
+    },
+    {
+      "source": "deck/geometry-local.json",
+      "sha256": "62ac4ee8b6116968b4b539f4f6d1d47508802d0d630345df42ce2e5b83ea464c"
+    },
+    {
+      "source": "deck/trim-sensitivity.json",
+      "sha256": "a34d742024c8ca33bb855e02dc108f099b04a2567c4009b7c64e2f263d76e053"
+    },
+    {
+      "source": "deck/verification.json",
+      "sha256": "148a1c11ad7b8a04bcbe739b19a71626f62380bca5613fa1cf0e2a4a4173081b"
+    },
+    {
+      "source": "flush-geometry-check.json",
+      "sha256": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39"
+    },
+    {
+      "source": "joint/center-m8-force-check.json",
+      "sha256": "f2d99a8419f5b13aa13e56f60e01fb5736bf3faab25780b8213df88b9c19465c"
+    },
+    {
+      "source": "joint/direct-bearing-check.json",
+      "sha256": "e428cf4424418b3bc945496816d50e881f4970e2f70626321d9385e4555ba2b2"
+    },
+    {
+      "source": "joint/lap-force-check.json",
+      "sha256": "de80e24b623dac5e0a07000965593e774e778aef3a46f9b11040f6f20501f9ea"
+    },
+    {
+      "source": "load-reconciliation.json",
+      "sha256": "fc09d9d830632d585bd3ea0e116f5f05f62e3ab0589bab7dce91619769a09df3"
+    },
+    {
+      "source": "media/brand/Garet-Book.woff2",
+      "sha256": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1"
+    },
+    {
+      "source": "media/brand/len.svg",
+      "sha256": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1"
+    },
+    {
+      "source": "media/load-receipt.json",
+      "sha256": "5d6282addecde46e0c41b55e9508180bb31fad8f8c68211ef3caa0bb9b09bf07"
+    },
+    {
+      "source": "media/motion-animation-receipt.json",
+      "sha256": "0d368cacae4c498a9b911d7c6d9e12e8a94dd3135c94f4950ece0a8a4b2cf367"
+    },
+    {
+      "source": "media/native-layout-receipt.json",
+      "sha256": "8b5d97361ada98cb87d9157cb1514a52030bdd7cdd400b38eebd2743ada11cd9"
+    },
+    {
+      "source": "media/r09-layout-preview.png",
+      "sha256": "3924782b9fa8c5a785e108969e12e82d411c3833ccb13c4391af199499bf0c04"
+    },
+    {
+      "source": "media/r09-layout.pdf",
+      "sha256": "7c799853290442948f547a816ae3087a983a53816707a8d047eb443c3cc2ce1c"
+    },
+    {
+      "source": "media/r09-load.pdf",
+      "sha256": "b05b25163e8dd987005cbe7f3a52d41f3d7bb00aa04f60190daf3338dd81edea"
+    },
+    {
+      "source": "media/r09-motion-poster.png",
+      "sha256": "a9be07ce03f25707719697f23bca88be7a0546006ddcd2b4cabd72f55f3598c3"
+    },
+    {
+      "source": "media/r09-motion.gif",
+      "sha256": "2f591228a7a4b737f56bab99013455d84069729708573ad3f46eb96048bed110"
+    },
+    {
+      "source": "media/r09-section.png",
+      "sha256": "2d7d569367a56acb404eb951d53473efc7c7539301357c875ef9f2bf782816d7"
+    },
+    {
+      "source": "media/rack-layout.svg",
+      "sha256": "ff30582e02bfb5890c0b21d37a01eb5df242a852ec6a0e3619d241ff39e671f1"
+    },
+    {
+      "source": "media/render-native-layout.py",
+      "sha256": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+    },
+    {
+      "source": "media/shelf-section.svg",
+      "sha256": "f74fc300785c4a48270af4e6782cde2473278338cd8e2e32b82a5a93ecd3bce4"
+    },
+    {
+      "source": "physics/fit-summary-complete.json",
+      "sha256": "4e9919f7e91b29c4d68b1740e24b0d795b35f49a5494937219424de8bef64874"
+    },
+    {
+      "source": "physics/mass-input.json",
+      "sha256": "f08a1c2463658387a38250fcf90678a86a5e186baf58f215c89609699ef07288"
+    },
+    {
+      "source": "physics/motion-field.json",
+      "sha256": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
+    },
+    {
+      "source": "physics/results.json",
+      "sha256": "2d5e1f6f57af7604f7913bf74576167ec63eb2f6e4b17a86aab4fc913fbe69c5"
+    },
+    {
+      "source": "support/support-screen.json",
+      "sha256": "4407f6910669982cae80b63d531b96b46baf352d98dacefe68620d83ed918b80"
+    }
+  ],
   "public_documents": {
+    "geometry.json": {
+      "sha256": "9eac8e2f75d97910999c3bac0216991c7a375233c2867515f1109455157142cc",
+      "bytes": 1520830
+    },
+    "index.html": {
+      "sha256": "b8b181f94827c1bd7bb9770a4f6d579770d34ccb2b37a77bc48dbc72db031af5",
+      "bytes": 14021
+    },
+    "r09-layout-preview.png": {
+      "sha256": "3924782b9fa8c5a785e108969e12e82d411c3833ccb13c4391af199499bf0c04",
+      "bytes": 254629,
+      "source_pins_at_render": {
+        "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
+        "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
+        "deck/geometry-local.json": "62ac4ee8b6116968b4b539f4f6d1d47508802d0d630345df42ce2e5b83ea464c",
+        "media/brand/len.svg": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
+        "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
+        "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+      },
+      "image_px": [
+        1588,
+        2246
+      ]
+    },
+    "r09-layout.pdf": {
+      "sha256": "7c799853290442948f547a816ae3087a983a53816707a8d047eb443c3cc2ce1c",
+      "bytes": 140163,
+      "source_pins_at_render": {
+        "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
+        "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
+        "deck/geometry-local.json": "62ac4ee8b6116968b4b539f4f6d1d47508802d0d630345df42ce2e5b83ea464c",
+        "media/brand/len.svg": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
+        "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
+        "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+      },
+      "pages": 2
+    },
     "r09-load.pdf": {
-      "sha256": "2e24d2a068be7ddd6ebf1bf8e7dc1636a6eb3aa76e1a205f525864c7ed28a93d",
-      "bytes": 258081,
-      "pages": 1,
+      "sha256": "b05b25163e8dd987005cbe7f3a52d41f3d7bb00aa04f60190daf3338dd81edea",
+      "bytes": 53365,
       "source_pins_at_render": {
         "cad/LEN_R09_Flush_Concept.step": "80b39dea3a4e5dd120a65a528e99ae58d183845f01fe34fb3bbe5809746cc669",
+        "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
         "physics/mass-input.json": "f08a1c2463658387a38250fcf90678a86a5e186baf58f215c89609699ef07288",
         "physics/results.json": "2d5e1f6f57af7604f7913bf74576167ec63eb2f6e4b17a86aab4fc913fbe69c5",
         "physics/fit-summary-complete.json": "4e9919f7e91b29c4d68b1740e24b0d795b35f49a5494937219424de8bef64874",
@@ -132,24 +234,110 @@
         "joint/direct-bearing-check.json": "e428cf4424418b3bc945496816d50e881f4970e2f70626321d9385e4555ba2b2",
         "deck/README.md": "e0ba6b3905c064bf97a9556377fb60b5be31b193a135ffce87cc16105149269b",
         "deck/cluster-check.json": "a718cda8ec7c805fe43fb25707c585a13f2d8cadd5a2a726ebf4cba106b7874b"
-      }
+      },
+      "pages": 1
+    },
+    "r09-motion-poster.png": {
+      "sha256": "a9be07ce03f25707719697f23bca88be7a0546006ddcd2b4cabd72f55f3598c3",
+      "bytes": 33714,
+      "source_pins_at_render": {
+        "physics/motion-field.json": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
+      },
+      "image_px": [
+        900,
+        740
+      ]
     },
     "r09-motion.gif": {
-      "sha256": "128dbfe3b80431043c66a7f7edf084e250337ce5eff9738bf617d3dd62352edb",
-      "bytes": 1005286,
-      "frames": 24,
+      "sha256": "2f591228a7a4b737f56bab99013455d84069729708573ad3f46eb96048bed110",
+      "bytes": 514485,
+      "source_pins_at_render": {
+        "physics/motion-field.json": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
+      },
       "image_px": [
-        768,
-        960
+        900,
+        740
       ],
+      "frames": 24,
+      "duration_ms": 2400,
       "display_period_s": 2.4,
       "slowdown": 15.6,
       "displacement_scale": 3000,
       "field_sha256": "f103fa1d7cbe9b53bb065b7830e8c26a6b33025cb3945ea09cc29f0d1ab3430d"
     },
-    "r09-motion-poster.png": {
-      "sha256": "2a89ea20fec83f58f0a3716f4174b2b2b66bcec7bca544d23d5c6250b78941f8",
-      "bytes": 66748
+    "r09-section.png": {
+      "sha256": "2d7d569367a56acb404eb951d53473efc7c7539301357c875ef9f2bf782816d7",
+      "bytes": 251216,
+      "source_pins_at_render": {
+        "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
+        "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
+        "deck/geometry-local.json": "62ac4ee8b6116968b4b539f4f6d1d47508802d0d630345df42ce2e5b83ea464c",
+        "media/brand/len.svg": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
+        "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
+        "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+      },
+      "image_px": [
+        1588,
+        2248
+      ]
+    },
+    "r09.css": {
+      "sha256": "541d58dffd96b7993cf5e03dd5a477de6da536af868bb51adcfc17926bf24762",
+      "bytes": 12755
+    },
+    "r09.js": {
+      "sha256": "335fcb7a1f474527a6696de63197b13ebe4d3b2466ffa7e340665d91320e1e13",
+      "bytes": 12419
+    },
+    "rack-cover.png": {
+      "sha256": "8fb4f72dcd4d863192cf2217a80c69cdfd72f95ce3267a10d37b9ade6365206c",
+      "bytes": 142496,
+      "image_px": [
+        1410,
+        834
+      ]
+    },
+    "rack-layout.svg": {
+      "sha256": "ff30582e02bfb5890c0b21d37a01eb5df242a852ec6a0e3619d241ff39e671f1",
+      "bytes": 94410,
+      "source_pins_at_render": {
+        "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
+        "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
+        "deck/geometry-local.json": "62ac4ee8b6116968b4b539f4f6d1d47508802d0d630345df42ce2e5b83ea464c",
+        "media/brand/len.svg": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
+        "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
+        "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+      }
+    },
+    "shelf-section.svg": {
+      "sha256": "f74fc300785c4a48270af4e6782cde2473278338cd8e2e32b82a5a93ecd3bce4",
+      "bytes": 89083,
+      "source_pins_at_render": {
+        "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
+        "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
+        "deck/geometry-local.json": "62ac4ee8b6116968b4b539f4f6d1d47508802d0d630345df42ce2e5b83ea464c",
+        "media/brand/len.svg": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
+        "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
+        "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+      }
+    }
+  },
+  "brand_assets": {
+    "assets/e0f90b6738542d33c5.svg": {
+      "sha256": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
+      "bytes": 16480
+    },
+    "assets/5ed2fd6bbef9e7d6d5.woff2": {
+      "sha256": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
+      "bytes": 50408
+    },
+    "assets/9cad67c1dfff23836c.woff2": {
+      "sha256": "9cad67c1dfff23836c002a7f0631df741e003cfb7474a4d4f40bd6815ad537b8",
+      "bytes": 3960
+    },
+    "assets/4416e581725fcc55de.svg": {
+      "sha256": "4416e581725fcc55de902d0c245ddaf72f7025397e1c750dd450d17a9f844114",
+      "bytes": 7362
     }
   }
 }

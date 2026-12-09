@@ -3,8 +3,8 @@
   const el=id=>document.getElementById(id),cv=el("canvas"),status=el("status");
   const controls=[...document.querySelectorAll(".modebar [data-view]")],cameraButtons=[...document.querySelectorAll("[data-camera]")];
   const modeCopy={
-    all:["Сборка","Прямой край рам","Верхние прямоугольники рам идут заподлицо с наружными плоскостями боковых стоек. Средний стык сборный.","CAD-каркас без принтеров"],
-    edge:["Верхний наружный узел","Верхняя рама и стойка","Рассмотрите край в 3D, на фасаде или по профилю. В этой ревизии наружный контур верхней рамы совпадает с плоскостью боковой стойки.","0 мм вылет · верхний край"],
+    all:["Сборка","Прямой край рам","Верхние рамы идут заподлицо с наружными плоскостями боковых стоек. Средний стык сборный.","CAD-каркас без принтеров"],
+    edge:["Верхний наружный узел","Верхняя рама и стойка","Рассмотрите край в 3D, на фасаде или по профилю. Наружный контур верхней рамы совпадает с плоскостью боковой стойки.","0 мм вылет · верхний край"],
     middle:["Средний верхний узел","Разъёмный стык двух рам","Две верхние съёмные рамы соединяются в середине. Здесь показана настоящая геометрия стыка, крепежа и опоры.","Средний верхний стык"],
     explode:["Разнесено","Переносимые модули","Четыре полки снимаются отдельно. Боковые и средний порталы остаются сварными модулями; задние связи и крепёж снимаются. Показан условный разнос, не инструкция по монтажу.","Разнос CAD-модулей"]
   };
@@ -54,16 +54,47 @@
   function camButtons(v){for(const b of cameraButtons)b.setAttribute("aria-pressed",String(b.dataset.camera===v))}
   function pose(v){yaw=v==="front"?0:v==="side"?Math.PI/2:.55;pitch=v==="iso"?.32:0;zoom=1;camButtons(v);redraw()}
   function move(dx,dy,z=1){yaw+=dx;pitch=Math.max(-1.49,Math.min(1.49,pitch+dy));zoom=Math.max(.4,Math.min(6,zoom*z));camButtons(null);redraw()}
-  function nav(name){for(const a of document.querySelectorAll(".nav a")){if(a.id==="nav-"+name)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}}
   function select(v,{writeHash=true,scroll=false}={}){
-    if(!Object.hasOwn(modeCopy,v))return;mode=v;cv.dataset.mode=v;controls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
-    const [badge,title,copy,label]=modeCopy[v];el("mode-badge").textContent=badge;el("mode-title").textContent=title;el("mode-copy").textContent=copy;el("stage-label").textContent=label;const sheet=el("edge-sheet");if(sheet)sheet.hidden=v!=="edge";
-    const action=el("mode-actions");const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
-    const acts=v==="all"?[["edge","Показать край крупно"],["middle","Показать средний стык"]]:v==="edge"?[["middle","Перейти к среднему стыку"],["all","Вся сборка"]]:v==="middle"?[["edge","Перейти к крайнему узлу"],["explode","Разнести модули"]]:[["all","Вернуть в сборе"],["middle","Показать средний стык"]];
-    action.replaceChildren(...acts.map(([k,t],i)=>{let b=document.createElement("button");b.dataset.view=k;b.className=i?"secondary":"primary";b.innerHTML="<span>"+t+"</span>"+arrow;return b;}));
+    if(!Object.hasOwn(modeCopy,v))return;
+    mode=v;cv.dataset.mode=v;controls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
+    const [,title,copy,label]=modeCopy[v];
+    el("mode-title").textContent=title;el("mode-copy").textContent=copy;el("stage-label").textContent=label;
+    const sheet=el("edge-sheet");if(sheet)sheet.hidden=v!=="edge";
     if(ready){bounds();pose("iso")}
-    if(writeHash)history.replaceState(null,"",v==="all"?"#model":"#"+v);nav("model");
+    if(writeHash)history.replaceState(null,"",v==="all"?"#model":"#"+v);
     if(scroll)el("model").scrollIntoView({block:"start"});
+  }
+  function setupMotion(){
+    const image=el("motion-image"),button=el("motion-toggle"),label=el("motion-label"),symbol=el("motion-symbol");
+    const stage=el("motion-stage"),reduce=matchMedia("(prefers-reduced-motion: reduce)"),key="len-r09-motion";
+    let preference;try{preference=sessionStorage.getItem(key)}catch(_){}
+    let explicitPlay=false,visible=false,playing=false;
+    const wantsMotion=()=>preference!=="pause"&&(!reduce.matches||explicitPlay);
+    function sync(){
+      const want=wantsMotion(),run=want&&visible&&!document.hidden;
+      if(run!==playing){
+        playing=run;
+        image.src=playing?"r09-motion.gif":"r09-motion-poster.png";
+      }
+      stage.dataset.playing=String(playing);
+      label.textContent=want?"Пауза":"Воспроизвести";
+      symbol.setAttribute("d",want?"M8 5v14M16 5v14":"M9 5v14l11-7-11-7z");
+    }
+    button.addEventListener("click",()=>{
+      if(wantsMotion()){preference="pause";explicitPlay=false}
+      else {preference="play";explicitPlay=true}
+      try{sessionStorage.setItem(key,preference)}catch(_){}
+      sync();
+    });
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting&&e.intersectionRatio>=0.15);sync()},{threshold:[0,.15]}).observe(stage);
+    }else{
+      const check=()=>{const b=stage.getBoundingClientRect();visible=b.bottom>0&&b.top<innerHeight;sync()};
+      window.addEventListener("scroll",check,{passive:true});window.addEventListener("resize",check,{passive:true});check();
+    }
+    document.addEventListener("visibilitychange",sync);
+    reduce.addEventListener("change",()=>{explicitPlay=false;sync()});
+    sync();
   }
   async function start(){
     try{
@@ -84,7 +115,7 @@
       gl.enable(gl.DEPTH_TEST);ready=true;cv.dataset.ready="true";cv.dataset.bodies=String(data.length);cv.dataset.modules=String(new Set(groups.map(g=>g.module).filter(Boolean)).size);status.hidden=true;bounds();pose("iso");
     }catch(e){status.hidden=false;status.textContent="Не удалось открыть 3D R09. Обновите страницу.";console.error(e)}
   }
-  document.addEventListener("click",e=>{let b=e.target.closest("button[data-view]");if(b)select(b.dataset.view,{scroll:!b.closest(".modebar")});let a=e.target.closest(".nav a");if(a)nav(a.id.slice(4));});
+  controls.forEach(b=>b.addEventListener("click",()=>select(b.dataset.view)));
   cameraButtons.forEach(b=>b.onclick=()=>pose(b.dataset.camera));el("out").onclick=()=>move(0,0,.8);el("in").onclick=()=>move(0,0,1.25);el("home").onclick=()=>{zoom=1;redraw()};el("decks").onchange=redraw;
   cv.addEventListener("pointerdown",e=>{pm.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId)});
   cv.addEventListener("pointermove",e=>{if(!pm.has(e.pointerId))return;const a=pm.get(e.pointerId),b=[e.clientX,e.clientY];let other=[...pm].find(([id])=>id!==e.pointerId);if(other){let p=other[1],d=Math.hypot(a[0]-p[0],a[1]-p[1]),next=Math.hypot(b[0]-p[0],b[1]-p[1]);if(d>5)move(0,0,next/d)}else move((a[0]-b[0])*.009,(b[1]-a[1])*.009);pm.set(e.pointerId,b)});
@@ -92,8 +123,10 @@
   cv.addEventListener("wheel",e=>{e.preventDefault();move(0,0,Math.exp(-e.deltaY*.0015))},{passive:false});
   cv.addEventListener("keydown",e=>{let k=e.key;if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","+","-","="].includes(k))return;e.preventDefault();move(k==="ArrowLeft"?-.15:k==="ArrowRight"?.15:0,k==="ArrowUp"?.12:k==="ArrowDown"?-.12:0,k==="-"?.8:k==="+"||k==="="?1.25:1)});
   new ResizeObserver(redraw).observe(cv);
-  function route(){let h=location.hash.slice(1);if(Object.hasOwn(modeCopy,h))select(h,{writeHash:false});else if(h==="model"||!h)select("all",{writeHash:false});else if(h==="layers"||h==="calculations")nav(h)}
-  window.addEventListener("hashchange",route);route();start();
+  function route(){let h=location.hash.slice(1);if(Object.hasOwn(modeCopy,h))select(h,{writeHash:false,scroll:true});else if(h==="model"||!h)select("all",{writeHash:false})}
+  window.addEventListener("hashchange",route);route();setupMotion();start();
 })();
+
+
 
 
