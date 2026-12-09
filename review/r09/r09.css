@@ -28,8 +28,8 @@ strong{font-weight:400}
 .top{background:#f7f8f5;border-bottom:1px solid #cdd5cd}
 .top-inner,.main{width:min(100%,calc(var(--max-width) + 2 * var(--gutter)));margin-inline:auto;padding-inline:var(--gutter)}
 .top-inner{min-height:70px;display:flex;align-items:center;gap:24px}
-.logo{flex:none;display:flex;align-items:center}
-.logo img{width:100px;height:46px;object-fit:contain}
+.logo{flex:none;display:flex;align-items:center;min-height:44px}
+.logo img{width:100px;height:auto}
 .back{display:flex;align-items:center;gap:6px;min-height:44px;color:var(--sub);font-size:14px}
 .back:hover,.text-link:hover{text-decoration:underline;text-underline-offset:4px}
 .back svg{width:16px;height:16px}
@@ -147,7 +147,7 @@ strong{font-weight:400}
 }
 @media(max-width:640px){
   .top-inner{min-height:60px;gap:16px}
-  .logo img{width:77px;height:35px}
+  .logo img{width:84px}
   .back{font-size:13px}
   .revision{font-size:12px}
   .main{padding-top:24px}

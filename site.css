@@ -66,3 +66,17 @@ h2,h3{font-weight:400;letter-spacing:-.035em;-webkit-text-stroke:.012em currentC
 .cover{background:#f5f6f2}.cover img{mix-blend-mode:normal;object-fit:contain}
 @media(min-width:851px){.camera select{max-width:154px;width:154px}}@media(max-width:850px){.backTo{display:inline-flex;align-items:center;width:max-content;font-size:10px;line-height:1.2;padding:4px 2px;margin:-3px -2px -2px}}
 
+
+
+/* The mark and its Garet caption scale together from their shared ink bounds. */
+.catalogTop img, .rail-brand img { display: block; width: 104px; height: auto; }
+@media (min-width: 851px) and (max-width: 1130px) {
+  .rail-brand { display: none; }
+  .top .brand { display: block; width: 88px; height: auto; }
+}
+@media (max-width: 850px) {
+  .catalogTop { height: auto; min-height: 60px; padding-block: 8px; }
+  .catalogTop img { width: 88px; }
+  .top { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; }
+  .top .brand { display: block; width: clamp(72px,19vw,90px); height: auto; }
+}
