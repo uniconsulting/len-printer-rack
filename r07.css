@@ -27,3 +27,4 @@
 @media(max-width:400px) and (max-height:730px){.r07-head{margin-bottom:12px}.r07-head h1{font-size:28px}.r07-visual figure img{max-height:190px;width:auto;max-width:100%}.r07-visual{padding-block:11px}.r07-support{padding-block:12px}.r07-support h2{font-size:22px}.r07-support p{font-size:14px;line-height:1.35;margin:6px 0 9px}}
 @media(max-width:400px) and (max-height:730px){.r07-head h1{font-size:25px;line-height:1.12}.r07-visual figure img{max-height:176px}.r07-support p{margin-bottom:7px}}
 @media(max-width:400px){.r07-head p,.r07-nav a{font-size:12px}}
+.r07-mass strong{font-family:var(--eng-display-num,Doto,monospace)}

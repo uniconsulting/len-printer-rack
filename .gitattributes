@@ -1,0 +1,6 @@
+# Keep the CAD and print downloads byte-identical to the checked exports.
+*.step binary
+*.3mf binary
+*.glb binary
+*.zip binary
+*.webp binary

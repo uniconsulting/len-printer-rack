@@ -5,8 +5,34 @@
   const pm=new Map();
   const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=(v)=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)};
   const sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-  const vertex='attribute vec3 p,n,c;uniform vec3 right,up,eye,mid;uniform vec2 s;uniform float radius;varying vec3 color,normal;void main(){vec3 q=(p-mid)/radius;gl_Position=vec4(dot(q,right)*s.x,dot(q,up)*s.y,-dot(q,eye)/4.,1.);color=c;normal=n;}';
-  const fragment='precision mediump float;varying vec3 color,normal;void main(){vec3 n=normalize(normal);if(!gl_FrontFacing)n=-n;float d=.54+.44*max(0.,dot(n,normalize(vec3(-.45,-.65,1.2))))+.1*max(0.,dot(n,normalize(vec3(.6,.3,.5))));gl_FragColor=vec4(color*d,1.);}';
+  const vertex=`
+    attribute vec3 p,n,c;
+    uniform vec3 right,up,eye,mid;
+    uniform vec2 s;
+    uniform float radius;
+    varying vec3 color,normal,pointMM;
+    void main(){
+      vec3 q=(p-mid)/radius;
+      gl_Position=vec4(dot(q,right)*s.x,dot(q,up)*s.y,-dot(q,eye)/4.,1.);
+      color=c;normal=n;pointMM=p;
+    }`;
+  const fragment=`
+    precision highp float;
+    varying vec3 color,normal,pointMM;
+    uniform vec3 eye;
+    uniform float materialId,mmPerPixel;
+    ${window.RackMaterial.surfaceGLSL}
+    void main(){
+      vec3 n=normalize(normal);
+      if(!gl_FrontFacing)n=-n;
+      float d=.54+.44*max(0.,dot(n,normalize(vec3(-.45,-.65,1.2))))+.1*max(0.,dot(n,normalize(vec3(.6,.3,.5))));
+      vec3 base=color;
+      if(materialId>.5){
+        float surfacePixel=mmPerPixel/max(.10,abs(dot(eye,n)));
+        base=rackSurface(base,pointMM,n,materialId,surfacePixel);
+      }
+      gl_FragColor=vec4(base*d,1.);
+    }`;
   function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
   function camera(){
     let right=[Math.cos(yaw),Math.sin(yaw),0],up=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(yaw)*Math.sin(pitch),Math.cos(pitch)],eye=cross(right,up);
@@ -22,7 +48,13 @@
     const projected=v=>ext.reduce((s,x,i)=>s+x*Math.abs(v[i]),0)/radius;
     const scale=.88*zoom/Math.max(projected(r)/aspect,projected(up));
     gl.uniform3fv(u.right,r);gl.uniform3fv(u.up,up);gl.uniform3fv(u.eye,eye);gl.uniform2f(u.s,scale/aspect,scale);
-    for(const g of groups)if(el("r07-decks").checked||!g.deck)gl.drawArrays(gl.TRIANGLES,g.offset,g.count);
+    gl.uniform1f(u.mmPerPixel,2*radius/(scale*h));
+    const showDecks=el("r07-decks").checked;
+    for(const g of groups){
+      if(!showDecks&&g.deck)continue;
+      gl.uniform1f(u.materialId,g.material);
+      gl.drawArrays(gl.TRIANGLES,g.offset,g.count);
+    }
   }
   function buttons(v){el("r07-iso").setAttribute("aria-pressed",String(v==="iso"));el("r07-front").setAttribute("aria-pressed",String(v==="front"))}
   function pose(v){yaw=v==="front"?0:.55;pitch=v==="front"?0:.32;zoom=1;buttons(v);redraw()}
@@ -38,14 +70,14 @@
         for(let j=0;j<v.length;j+=3)for(let k=0;k<3;k++){min[k]=Math.min(min[k],v[j+k]);max[k]=Math.max(max[k],v[j+k]);}
         for(let j=0;j<f.length;j+=3){const p=[0,1,2].map(k=>v.slice(f[j+k]*3,f[j+k]*3+3)),n=norm(cross(sub(p[1],p[0]),sub(p[2],p[0])));
           for(const a of p){array.set(a,at);array.set(n,at+3);array.set(clr,at+6);at+=9;}}
-        groups.push({offset,count:f.length,deck:g.g==="mdf"||g.g==="deck"});
+        groups.push({offset,count:f.length,deck:g.g==="mdf"||g.g==="deck",material:g.g==="mdf"?1:0});
       }
       mid=min.map((x,i)=>(x+max[i])/2);ext=min.map((x,i)=>(max[i]-x)/2);radius=Math.max(...ext);
       gl=cv.getContext("webgl",{alpha:true,antialias:true});if(!gl)throw Error("WebGL недоступен");
       program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
       buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
       for(const [i,k] of ["p","n","c"].entries()){let pos=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(pos);gl.vertexAttribPointer(pos,3,gl.FLOAT,false,36,i*12);}
-      for(const k of ["right","up","eye","mid","s","radius"])u[k]=gl.getUniformLocation(program,k);
+      for(const k of ["right","up","eye","mid","s","radius","mmPerPixel","materialId"])u[k]=gl.getUniformLocation(program,k);
       gl.uniform3fv(u.mid,mid);gl.uniform1f(u.radius,radius);
       gl.enable(gl.DEPTH_TEST);ready=true;cv.dataset.ready="true";cv.dataset.bodies=String(data.length);status.hidden=true;redraw();
     }catch(e){status.hidden=false;status.textContent="Не удалось открыть 3D R07. Посмотрите схему или чертёж.";console.error(e);}

@@ -1,0 +1,476 @@
+@font-face {
+  font-family: Garet;
+  src: url("assets/5ed2fd6bbef9e7d6d5.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --passport-bg: var(--eng-paper, #f5f6f2);
+  --passport-paper: var(--eng-surface, white);
+  --passport-workspace: #eeeee7;
+  --passport-ink: #171d19;
+  --passport-muted: #4c5650;
+  --passport-line: #d7d9d0;
+  --passport-green: #126044;
+  --passport-mint: var(--eng-mint, #dcf6e7);
+  --passport-accent: var(--eng-forest, #20382a);
+  --passport-accent-hover: #304e3c;
+  --passport-forest: var(--eng-forest, #20382a);
+  --passport-on-accent: #f7fbf8;
+  --passport-control-radius: var(--eng-radius, 12px);
+  --passport-width: 1280px;
+  --passport-gutter: clamp(14px, 4vw, 40px);
+  --passport-radius: 15px;
+}
+
+.passport-page,
+#app,
+#r07 {
+  background: var(--passport-bg);
+  color: var(--passport-ink);
+  accent-color: var(--passport-green);
+}
+
+.passport-header,
+.passport-footer {
+  width: min(calc(100% - 2 * var(--passport-gutter)), var(--passport-width));
+  margin-inline: auto;
+}
+
+.passport-header {
+  display: flex;
+  align-items: center;
+  column-gap: clamp(14px, 3vw, 36px);
+  min-height: 66px;
+  padding-block: 8px;
+}
+
+.passport-home,
+.passport-return {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  text-decoration: none;
+}
+
+.passport-home {
+  flex: 0 0 auto;
+  gap: 7px;
+  color: var(--passport-muted);
+  font-size: 15px;
+  white-space: nowrap;
+}
+.passport-home img { display: block; width: clamp(85px, 9vw, 103px); height: auto; }
+
+.passport-return {
+  gap: 7px;
+  padding-inline: 8px;
+  border-radius: var(--passport-control-radius);
+  color: var(--passport-green);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.passport-return svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.passport-return:hover { background: var(--passport-workspace); text-decoration: underline; text-underline-offset: 4px; }
+
+.passport-revision {
+  margin-inline-start: auto;
+  padding: 6px 12px;
+  background: var(--passport-mint);
+  border-radius: 99px;
+  color: var(--passport-green);
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.passport-lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 8px 26px;
+  padding: clamp(20px, 3.2vw, 40px);
+  border: 0;
+  border-radius: var(--passport-radius);
+  background: var(--passport-forest);
+  color: #fbfcf8;
+}
+
+.passport-lead h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 54px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.038em;
+  -webkit-text-stroke: 0;
+}
+
+.passport-lead p,
+.passport-lead small {
+  margin-block: 8px 0;
+  max-width: 62ch;
+  color: #dcece3;
+  font-size: clamp(13px, 1.4vw, 16px);
+  line-height: 1.45;
+}
+
+.passport-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block: 0 clamp(16px, 2.2vw, 28px);
+  padding: 4px;
+  border: 1px solid var(--passport-line);
+  border-radius: 12px;
+  background: var(--passport-paper);
+}
+.passport-sections a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 8px;
+  color: var(--passport-ink);
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+.passport-sections a:hover { background: var(--passport-workspace); }
+.passport-r10:has(#model:target) .passport-sections [href="#model"],
+.passport-r10:has(#layers:target) .passport-sections [href="#layers"],
+.passport-r10:has(#layout-sheet:target) .passport-sections [href="#layout-sheet"],
+.passport-r10:has(#calculations:target) .passport-sections [href="#calculations"],
+.passport-r08:has(#r08-model:target) .passport-sections [href="#r08-model"] {
+  background: var(--passport-mint);
+  color: var(--passport-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.passport-lead :focus-visible { outline: 2px solid #a2edbc; outline-offset: 3px; }
+
+.passport-footer {
+  padding-block: 10px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--passport-line);
+  color: var(--passport-muted);
+  line-height: 1.3;
+}
+.passport-footer small { font-size: 13px; }
+
+.passport-page a,
+.passport-page button,
+#r07 a,
+#r07 button,
+#app .tabs button,
+#app .topActions :is(a, button) {
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out;
+}
+
+/* The current rack passport keeps the model and its details side by side. */
+.passport-r10 {
+  --ink: var(--passport-ink);
+  --sub: var(--passport-muted);
+  --line: var(--passport-line);
+  --darkgreen: var(--passport-green);
+  --surface: var(--passport-paper);
+  --panel: var(--passport-workspace);
+  --green: var(--passport-mint);
+  --max-width: var(--passport-width);
+  --gutter: var(--passport-gutter);
+}
+.passport-r10 .main { padding-block-start: 0; }
+.passport-r10 .title { margin-block-end: 10px; }
+.passport-r10 .passport-lead,
+.passport-r08 .passport-lead { display: block; }
+.passport-r10 .passport-lead p { color: #dcece3; }
+.passport-page [tabindex="-1"] { scroll-margin-block-start: 12px; }
+.passport-page [tabindex="-1"]:focus-visible { outline: 2px solid var(--passport-green); outline-offset: 3px; }
+.passport-r10 .modebar,
+.passport-r08 .controls { background: var(--passport-workspace); }
+.passport-r10 .modebar button[aria-pressed="true"],
+.passport-r08 button[aria-pressed="true"] {
+  background: var(--passport-mint);
+  border-color: #aacfb9;
+  color: var(--passport-green);
+}
+.passport-r10 .model { border: 1px solid var(--passport-line); border-radius: var(--passport-radius); }
+.passport-r10 .stage { background: #eceedf; }
+.passport-r10 .model-options label:has(:disabled) { opacity: 1; color: var(--passport-muted); }
+.passport-r10 .action { background: var(--passport-accent); color: var(--passport-on-accent); border-radius: var(--passport-control-radius); }
+.passport-r10 .action:hover { background: var(--passport-accent-hover); }
+.passport-document-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+@media (min-width: 641px) { .passport-document-actions { justify-content: end; } }
+
+/* The geometry archive uses the shared header and leaves its model controls in place. */
+.passport-r08 { margin: 0; font: 16px/1.5 Garet, "Segoe UI", sans-serif; }
+.passport-r08 main { max-width: calc(var(--passport-width) + 2 * var(--passport-gutter)); padding: 0 var(--passport-gutter) 32px; }
+.passport-r08 .passport-lead { margin-block-end: 10px; }
+.passport-r08 .panel,
+.passport-r08 .spec div { background: var(--passport-paper); border-color: var(--passport-line); }
+.passport-r08 .panel { border-radius: var(--passport-radius); }
+.passport-r08 .controls { padding: 10px; }
+.passport-r08 button { min-height: 44px; }
+.passport-r08 canvas { background: #eceedf; }
+
+/* R07's existing sections and R06/R1's tools share the catalogue's horizontal header. */
+#r07 {
+  display: flex;
+  flex-direction: column;
+  --r07-bg: var(--passport-bg);
+  --r07-surface: var(--passport-paper);
+  --r07-text: var(--passport-ink);
+  --r07-deep: var(--passport-green);
+}
+#r07 .r07-main {
+  width: min(calc(100% - 2 * var(--passport-gutter)), var(--passport-width));
+  margin: 0 auto;
+  padding: 0 0 30px;
+  flex: 1;
+}
+#r07 .r07-head { display: block; margin: 0; }
+#r07 .r07-head p { color: #dcece3; }
+#r07 .r07-nav {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  margin-block: 10px 24px;
+  padding: 5px;
+  gap: 6px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--passport-workspace);
+}
+#r07 .r07-nav a {
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 14px;
+  flex-direction: row;
+  justify-content: center;
+}
+#r07 .r07-nav a[aria-current="page"] { background: var(--passport-mint); color: var(--passport-green); }
+#r07 .r07-nav a[aria-current="page"]:hover { background: #c4e6d3; }
+#r07 .r07-primary { background: var(--passport-accent); color: var(--passport-on-accent) !important; }
+#r07 .r07-primary:hover { background: var(--passport-accent-hover); }
+#r07 .r07-model-card { background: var(--passport-paper); }
+#r07 .r07-mass { background: var(--passport-forest); }
+
+#app {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "brand" "top" "rail" "view" "footer";
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  min-height: 640px;
+}
+#app .passport-header { grid-area: brand; }
+#app .passport-lead,
+#app .tabs,
+#app .workspace {
+  width: min(calc(100% - 2 * var(--passport-gutter)), var(--passport-width));
+  margin-inline: auto;
+}
+#app .passport-lead { padding: clamp(15px, 2.2vw, 28px); }
+#app .passport-lead h1 { font-size: clamp(26px, 3.3vw, 46px); }
+#app .passport-lead small { margin: 0; }
+#app .passport-lead .backTo { color: #cbe8d6; font-size: 13px; }
+#app .topActions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  background: var(--passport-mint);
+  color: var(--passport-forest);
+  border: 1px solid transparent;
+  border-radius: var(--passport-control-radius);
+  font-size: 14px;
+  text-decoration: none;
+}
+#app .topActions :is(button, a):hover { background: var(--passport-on-accent); }
+#app .topActions button[aria-pressed="true"] { border-color: var(--passport-green); }
+#app .topActions #loadsToggle { background: transparent; color: var(--passport-on-accent); border-color: #9ab7a5; }
+#app .topActions #loadsToggle:is(:hover, [aria-pressed="true"]) { background: #ffffff19; }
+#app .tabs {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: start;
+  padding: 5px;
+  gap: 4px;
+  margin-block: 10px 12px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 12px;
+  background: var(--passport-workspace);
+}
+#app .tabs button {
+  display: inline-flex;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 8px;
+  color: var(--passport-muted);
+  font-size: 13px;
+}
+#app .tabs button[aria-pressed="true"] { background: var(--passport-mint); color: var(--passport-green); }
+#app .workspace { padding: 0 0 12px; }
+#app .model,
+#app .panel section:not(.dimension-card),
+#app .panel details { background: var(--passport-paper); }
+#app .panel section.dimension-card { background: var(--passport-forest); }
+#app .model { border-radius: var(--passport-radius); }
+#app .bar { flex-wrap: wrap; row-gap: 3px; }
+#app .passport-printer-caption,
+#app:has(#printerControls:not([hidden])) #caption { display: none; }
+#app:has(#printerControls:not([hidden])) .passport-printer-caption { display: inline; }
+#app .dimension-card dd { font-family: var(--eng-font, Garet, Arial, sans-serif); font-weight: 400; letter-spacing: -.025em; font-variant-numeric: tabular-nums; }
+#app .stage:not(.maximized) { background: #eef0e9; }
+#app .passport-footer { grid-area: footer; }
+#app .passport-stage-copyright { display: none; }
+#app .stage.maximized .passport-stage-copyright {
+  display: block;
+  position: absolute;
+  inset-inline-start: 13px;
+  inset-block-end: 62px;
+  z-index: 1;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--passport-paper);
+  color: var(--passport-muted);
+  font-size: 12px;
+  pointer-events: none;
+}
+body.inspect-full #app .passport-footer { visibility: hidden; }
+
+.passport-disclosure {
+  border: 1px solid var(--passport-line);
+  border-radius: var(--passport-control-radius);
+  background: var(--passport-paper);
+}
+.passport-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  padding: 8px 13px;
+  border-radius: inherit;
+  color: var(--passport-green);
+  font-size: 14px;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+.passport-disclosure > summary::-webkit-details-marker { display: none; }
+.passport-disclosure > summary::after {
+  content: "";
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg) translate(-2px, -2px);
+}
+.passport-disclosure[open] > summary { background: var(--passport-mint); }
+.passport-disclosure[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.passport-disclosure > :not(summary) { margin-inline: 13px; }
+.passport-disclosure[open] { padding-block-end: 14px; }
+.passport-disclosure > summary:hover { background: var(--passport-mint); }
+#app #printerControls { padding: 0; }
+#app #printerControls[open] { padding-block-end: 12px; }
+#app #printerControls label { display: block; margin-block: 9px 5px; }
+#app #printerControls select { width: calc(100% - 26px); }
+#app #storageR1Info { gap: 12px; }
+#app .storage-deck-spec { display: grid; gap: 0; margin-block: 8px; }
+#app .storage-deck-spec > div { padding-block: 7px; border-bottom: 1px solid var(--passport-line); }
+#app .storage-deck-spec dt { color: var(--passport-muted); font-size: 12px; }
+#app .storage-deck-spec dd { margin: 3px 0 0; color: var(--passport-ink); font-size: 14px; font-variant-numeric: tabular-nums; }
+#app #storageR1Info .row { flex-wrap: wrap; align-items: start; gap: 5px 14px; }
+#app #storageR1Info .btnlink { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 850px) {
+  #app .passport-lead { align-items: start; }
+  #app .topActions { margin: 0; }
+  #app .tabs { flex: none; }
+  #app .panel .dimension-card { display: block; order: -1; }
+  #app .dimension-card dd { font-size: clamp(24px, 6vw, 29px); }
+  #app .dimension-card dt { font-size: 12px; }
+  #r07 .r07-nav a { flex: 1; }
+  #r07 .r07-nav a svg { width: 18px; height: 18px; }
+}
+
+@media (max-width: 480px) {
+  .passport-header { min-height: 58px; column-gap: 12px; }
+  .passport-home { flex-direction: column; align-items: flex-end; justify-content: center; gap: 1px; }
+  .passport-home img { width: 70px; }
+  .passport-home span { font-size: 13px; line-height: 1; }
+  .passport-return { font-size: 12px; gap: 5px; }
+  .passport-return svg { width: 15px; height: 15px; }
+  .passport-revision { font-size: 12px; padding-inline: 8px; }
+  .passport-lead { padding: 18px 16px; }
+  .passport-lead h1 { font-size: 29px; }
+  .passport-sections { display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+  .passport-sections a { padding-inline: 3px; font-size: 12px; }
+  .passport-r08 .controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .passport-r08 .controls .space { display: none; }
+  .passport-r08 .controls label { display: flex; align-items: center; gap: 5px; min-height: 44px; padding-inline: 8px; }
+  #r07 .r07-nav { margin-block-end: 16px; }
+  #r07 .r07-nav a { gap: 3px; padding-inline: 5px; }
+  #r07 .r07-nav a svg { width: 16px; height: 16px; }
+  #app .tabs { flex-wrap: wrap; }
+  #app .tabs button { font-size: 12px; padding-inline: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .passport-page :is(a, button),
+  #r07 :is(a, button),
+  #app .tabs button,
+  #app .topActions :is(a, button) {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root) { animation: rack-document-exit 160ms ease-in both; }
+  ::view-transition-new(root) { animation: rack-document-enter 340ms cubic-bezier(.16, 1, .3, 1) both; }
+
+  .passport-return, .passport-disclosure > summary::after, .passport-r10 .action, #r07 .r07-primary {
+    transition: background-color 160ms ease, transform 180ms var(--eng-ease, ease-out);
+  }
+  .passport-return:active, .passport-r10 .action:active, #r07 .r07-primary:active { transform: translateY(1px); }
+
+  #app:has(#storageR1Info:not([hidden])) .stage { animation: none; }
+  body[data-ready="true"] #app:has(#storageR1Info:not([hidden])) #canvas:not([hidden]),
+  #app:has(#storageR1Info:not([hidden])) #still:not([hidden]) {
+    animation: rack-cad-enter 360ms cubic-bezier(.16, 1, .3, 1) both;
+  }
+}
+
+@keyframes rack-document-exit {
+  to { opacity: 0; transform: translateY(-4px); }
+}
+
+@keyframes rack-document-enter {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes rack-cad-enter {
+  from { opacity: 0; }
+}

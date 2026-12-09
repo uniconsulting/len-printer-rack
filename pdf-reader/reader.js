@@ -54,6 +54,7 @@ dialog.innerHTML = `<div class="pdf-reader__head">
     ${action("retry","Повторить загрузку","Повторить")}
   </div>
 </div>
+<footer class="pdf-reader__footer"><small>© 2026 Лён Лаб</small></footer>
 <div id="len-pdf-status" class="pdf-reader__sr" role="status" aria-live="polite"></div>`;
 document.body.append(dialog);
 const $ = sel => dialog.querySelector(sel);

@@ -34,7 +34,7 @@
     if(next==="dynamics"&&active!==next){playing=false;selectMotion(current);}
     if(next!=="dynamics"&&active==="dynamics"){playing=false;img.removeAttribute("src");}
     if(active!==next){window.scrollTo(0,0);active=next;}
-    document.title="Лён / Стеллаж R07 / "+({model:"3D",overview:"Компоновка",joint:"Узел",dynamics:"Динамика"}[next]);
+    document.title="Лён Лаб / Стеллаж R07 / "+({model:"3D",overview:"Компоновка",joint:"Узел",dynamics:"Динамика"}[next]);
   }
   window.addEventListener("hashchange",route);route();
 })();

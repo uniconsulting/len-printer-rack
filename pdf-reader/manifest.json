@@ -10,13 +10,13 @@
   "files": [
     {
       "path": "pdf-reader/reader.css",
-      "bytes": 6327,
-      "sha256": "3b3b560d5ef6289ca70521e570c1b2b3ed0e9e5461b6b7b518f68c722df7194d"
+      "bytes": 7103,
+      "sha256": "6d3f3a9568679764f5e2c0fbbc74d8feb0889334d60ce02f62092f8dd0848298"
     },
     {
       "path": "pdf-reader/reader.js",
-      "bytes": 18543,
-      "sha256": "88099bff86646bd4023e7e9d9f02fe3f525bc594878ea1066e0d4c97c45d1315"
+      "bytes": 18624,
+      "sha256": "7c4928e8d35265559ff2dba6fc69dec63578475f771ba7c95cc57a3bc4eb9636"
     },
     {
       "path": "pdf-reader/README.txt",

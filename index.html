@@ -1,16 +1,348 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="r06-geometry" content="e3d0c1838e996caa1e6ab8be68334687ff1dbc64d4ac9d2989de4168caef0760">
-<title>Лён / Стеллажи</title><link rel="icon" href="assets/4416e581725fcc55de.svg">
-<link rel="stylesheet" href="site.css?v=drawings-reader"><link rel="stylesheet" href="r07.css"><noscript><style>#canvas,.camera,.tabs,.zoom,#inspector,.pin{display:none!important}#still{display:block!important}#sheetPanel[hidden]{display:block!important}</style></noscript><script>if(location.hash==="#printers")location.replace("review/r09/");</script><link rel="stylesheet" href="pdf-reader/reader.css?v=e1"><script type="module" src="pdf-reader/reader.js?v=e1"></script>
+<title>Библиотека моделей · Лён Лаб</title><link rel="icon" href="assets/4416e581725fcc55de.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/5ed2fd6bbef9e7d6d5.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/9cad67c1dfff23836c.woff2">
+<link rel="stylesheet" href="site.css?v=drawings-reader"><link rel="stylesheet" href="r07.css"><link rel="stylesheet" href="legacy-catalog.css?v=passport1"><noscript><style>#canvas,.camera,.tabs,.zoom,#inspector,.pin{display:none!important}#still{display:block!important}#sheetPanel[hidden]{display:block!important}</style></noscript><script>if(location.hash==="#printers")location.replace("review/r09/");</script><link rel="stylesheet" href="pdf-reader/reader.css?v=passport1"><script type="module" src="pdf-reader/reader.js?v=passport1"></script>
+<link rel="stylesheet" href="catalog.css">
+<link rel="stylesheet" href="models-shelf.css">
+<link rel="stylesheet" href="model-detail.css">
+<link rel="stylesheet" href="engineering-ui.css">
+<script defer src="model-spec.js"></script>
+<script defer blocking="render" src="rack-motion.js"></script>
+<script defer src="catalog-shell.js"></script>
+<script defer src="models-shelf.js"></script>
 </head>
-<body><main class="catalog" id="catalog">
-<header class="catalogTop"><img src="assets/len-engineering.svg?v=gap-22e6c2a83af6" alt="Лён Инжиниринг"></header>
-<section class="catalogBody"><h1>Стеллажи</h1><div class="collection">
-<a href="review/r09/" class="productCard" data-product="printers"><div class="cover printerCover"><img src="review/r09/rack-cover.png" alt="CAD-модель сборного стеллажа R10"></div><div class="cardBody"><div><p class="productClass">Конструкторская ревизия R10</p><h2>Для принтеров</h2><p class="cardDimensions">Два яруса · съёмные рамы и сборные стойки</p></div><span class="openProduct" aria-label="Открыть модель">↗</span></div></a>
-<a href="#storage" class="productCard" data-product="storage"><div class="cover storageCover"><img src="assets/storage-r1-cover.png" alt="Трёхсекционный складской стеллаж R1 с тремя горизонтальными верхними настилами"></div><div class="cardBody"><div><p class="productClass">Проект R1</p><h2>Для деталей и катушек</h2><p class="cardDimensions">2500 × 500 × 1780 мм · 3 секции · верхние настилы</p></div><span class="openProduct" aria-label="Открыть в 3D">↗</span></div></a>
-</div></section></main>
+<body>
+<div class="library" id="catalog">
+  <header class="library-header library-inset">
+    <a class="library-brand" href="#catalog" aria-label="Лён Лаб">
+      <img src="assets/e0f90b6738542d33c5.svg" width="582" height="202" alt="">
+      <span>Лаб</span>
+    </a>
+    <nav class="library-nav" aria-label="Разделы каталога">
+      <a href="#racks">Стеллажи</a>
+      <a href="#models">Модели</a>
+    </nav>
+    <button class="library-search-toggle" type="button" aria-label="Открыть поиск" aria-expanded="false" aria-controls="library-search-form" hidden>
+      <svg class="library-icon" aria-hidden="true"><use href="catalog-icons.svg#search"></use></svg>
+    </button>
+    <form class="library-search" id="library-search-form" role="search" aria-label="Поиск по библиотеке" hidden>
+      <svg class="library-icon" aria-hidden="true"><use href="catalog-icons.svg#search"></use></svg>
+      <input id="catalog-search" type="search" aria-label="Поиск по моделям и категориям" placeholder="Поиск по моделям" autocomplete="off">
+    </form>
+  </header>
+
+  <main>
+    <div class="library-intro library-inset">
+      <h1 id="library-title">Библиотека моделей</h1>
+      <p>Чертежи стеллажей и модели для 3D‑печати</p>
+    </div>
+    <section class="library-hero" aria-labelledby="hero-product-title">
+      <div class="library-hero-copy">
+        <h2 id="hero-product-title">Лён х Дионк</h2>
+        <p>Горшок для кактуса в форме знака Льна. Надпись идёт по краю чаши.</p>
+        <div class="library-hero-actions">
+        <a href="#models" class="library-hero-link">
+          <span>Выбрать вариант</span>
+          <svg class="library-icon" aria-hidden="true"><use href="catalog-icons.svg#arrow-down"></use></svg>
+        </a>
+        <a class="library-hero-model" href="?model=len-dionk&amp;variant=flush&amp;build=graded" aria-haspopup="dialog" aria-controls="catalog-model" data-open-model data-variant="flush" data-build="graded">
+          <span>О модели</span>
+          <svg class="library-icon" aria-hidden="true"><use href="catalog-icons.svg#arrow-up-right"></use></svg>
+        </a>
+        </div>
+      </div>
+      <figure class="library-hero-figure">
+        <div class="library-hero-visual" id="hero-object">
+          <div class="library-hero-plate">
+            <img class="library-hero-image" src="assets/models/len-dionk/hero.webp" width="1000" height="850" alt="Горшок из зелёного PETG с белой надписью по краю" fetchpriority="high">
+            <img class="library-hero-image library-cutaway-image" src="assets/models/len-dionk/hero-cutaway.webp" width="1000" height="850" alt="Вертикальный разрез корпуса. Видны чаша и рёбра, поддерживающие верхний борт." aria-hidden="true" decoding="async">
+          </div>
+          <svg class="library-hero-dimensions library-exterior-dimensions" viewBox="0 0 1000 850" aria-hidden="true">
+            <path d="M-94 146H101L357 282 M1032 474V727 M1020 474h24 M1020 727h24"/>
+            <path class="library-dimension-extension" d="M909 474h123 M867 727h165"/>
+            <circle cx="357" cy="282" r="6"/>
+            <path class="library-dimension-arrow" d="m1032 475-8 22h16z M1032 726l-8-22h16z"/>
+            <text x="-94" y="126">Ø60 мм</text>
+            <text x="1032" y="451" text-anchor="end">60 мм</text>
+          </svg>
+          <svg class="library-hero-dimensions library-section-dimensions" viewBox="0 0 1000 850" aria-hidden="true">
+            <path d="M-78 463H128L281 430 M523 490L767 636H988"/>
+            <circle cx="281" cy="430" r="6"/><circle cx="523" cy="490" r="6"/>
+            <text x="-78" y="446">Ребро 0,66 мм</text>
+            <text x="767" y="691">Слив Ø6 мм</text>
+          </svg>
+        </div>
+        <figcaption class="library-hero-caption">
+          <div class="library-hero-views" role="group" aria-label="Сравнить вид горшка снаружи и в разрезе" hidden>
+            <button type="button" data-hero-view="outside" aria-pressed="true" aria-controls="hero-object">Снаружи</button>
+            <input id="hero-section-position" type="range" min="0" max="100" step="1" value="0" aria-label="Положение разреза" aria-controls="hero-object" aria-valuetext="Вид снаружи">
+            <button type="button" data-hero-view="section" aria-pressed="false" aria-controls="hero-object">В разрезе</button>
+          </div>
+          <div class="library-hero-caption-copy library-hero-measurements">
+            <div class="library-reading"><span class="library-reading-value"><b data-reading="value">60</b><span>мм</span></span><span data-reading="name">Высота горшка</span></div>
+            <div class="library-reading"><span class="library-reading-value"><b data-reading="value">60</b><span>мм</span></span><span data-reading="name">Диаметр чаши</span></div>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <div class="library-inset library-collections">
+      <p id="catalog-search-status" class="library-visually-hidden" role="status"></p>
+      <div class="library-empty" id="catalog-empty" hidden>
+        <h2>Моделей по этому запросу пока нет</h2>
+        <p>Попробуйте «горшок», «стеллаж» или номер модели.</p>
+        <button type="button" class="library-reset">Показать весь каталог</button>
+      </div>
+
+      <section id="racks" class="library-section" aria-labelledby="racks-title" tabindex="-1">
+        <h2 id="racks-title">Стеллажи</h2>
+        <div class="library-racks">
+          <a id="rack-r10" href="review/r09/" class="library-card library-card--rack" aria-labelledby="printers-title" aria-describedby="rack-r10-spec" data-search="стеллаж 3d печать принтер каркас">
+            <div class="library-card-copy">
+              <p class="library-card-meta">R10</p>
+              <h3 id="printers-title">Для 3D-<wbr>принтеров</h3>
+              <p class="library-rack-spec" id="rack-r10-spec">2 яруса по 4 места</p>
+            </div>
+            <img class="library-card-image" src="review/r09/rack-cover.png" width="1448" height="904" alt="">
+            <span class="library-card-arrow" aria-hidden="true"><svg class="library-icon"><use href="catalog-icons.svg#arrow-right"></use></svg></span>
+          </a>
+          <a id="rack-r1" href="#storage" class="library-card library-card--rack library-card--storage" aria-labelledby="storage-title" aria-describedby="rack-r1-spec" data-search="стеллаж склад запчасти катушка 2500 500 1780">
+            <div class="library-card-copy">
+              <p class="library-card-meta">R1-E1</p>
+              <h3 id="storage-title">Для деталей<br>и катушек</h3>
+              <p class="library-rack-spec" id="rack-r1-spec">3 секции</p>
+            </div>
+            <img class="library-card-image" src="assets/storage-r1-cover.png" width="822" height="681" alt="">
+            <span class="library-card-arrow" aria-hidden="true"><svg class="library-icon"><use href="catalog-icons.svg#arrow-right"></use></svg></span>
+          </a>
+        </div>
+      </section>
+
+      <section id="models" class="library-section library-section--models" aria-labelledby="models-title" tabindex="-1">
+        <h2 id="models-title">Модели для печати</h2>
+        <article class="models-shelf" aria-labelledby="models-shelf-title" data-search="модель горшок кашпо асимметричный цветочный len dionk stl step 3mf petg гравировка белая вставка вровень объёмные буквы рельеф равномерное заполнение гиройд гироид рёбра облегчённая решётка">
+          <header class="models-shelf-intro">
+            <h3 id="models-shelf-title">Лён х Дионк</h3>
+            <p>Горшок R2 · PETG · высота 60 мм</p>
+          </header>
+
+          <div class="models-shelf-media">
+            <figure class="models-shelf-frame">
+              <img id="shelf-photo" src="assets/models/len-dionk/flush/cover.webp" width="1260" height="1260" alt="Белые буквы вровень с верхней плоскостью горшка" loading="lazy" decoding="async">
+              <div class="models-shelf-angle" role="group" aria-label="Вид горшка" hidden>
+                <button type="button" data-shelf-view="cover" aria-pressed="true" aria-controls="shelf-photo">Общий вид</button>
+                <button type="button" data-shelf-view="top" aria-pressed="false" aria-controls="shelf-photo">Сверху</button>
+              </div>
+            </figure>
+
+            <fieldset class="models-shelf-variants" hidden>
+              <legend>Надпись</legend>
+              <div class="models-shelf-options">
+                <label>
+                  <input type="radio" name="shelf-variant" value="engraved">
+                  <span class="models-shelf-swatch"><img src="assets/models/len-dionk/engraved/cover.webp" width="1260" height="1260" alt="" loading="lazy" decoding="async"></span>
+                  <span>Гравировка</span>
+                </label>
+                <label>
+                  <input type="radio" name="shelf-variant" value="flush" checked>
+                  <span class="models-shelf-swatch"><img src="assets/models/len-dionk/flush/cover.webp" width="1260" height="1260" alt="" loading="lazy" decoding="async"></span>
+                  <span>Белая вставка</span>
+                </label>
+                <label>
+                  <input type="radio" name="shelf-variant" value="raised">
+                  <span class="models-shelf-swatch"><img src="assets/models/len-dionk/raised/cover.webp" width="1260" height="1260" alt="" loading="lazy" decoding="async"></span>
+                  <span>Объёмные буквы</span>
+                </label>
+              </div>
+              <p id="shelf-lettering-note" class="models-shelf-note" aria-live="polite"></p>
+            </fieldset>
+          </div>
+
+          <div class="models-shelf-config">
+            <dl class="models-shelf-estimates" aria-label="Расчёт выбранной конструкции" aria-live="polite" aria-atomic="true" hidden>
+              <div>
+                <dt>Расход PETG</dt>
+                <dd><span class="models-shelf-display" data-selected-mass></span> <span class="models-shelf-unit">г</span></dd>
+              </div>
+              <div>
+                <dt>Время печати</dt>
+                <dd><time class="models-shelf-display" data-selected-time></time></dd>
+              </div>
+            </dl>
+            <fieldset class="models-shelf-builds" hidden>
+              <legend>Конструкция</legend>
+              <div class="models-shelf-build-list">
+                <label class="models-shelf-build" data-shelf-build="gyroid">
+                  <input type="radio" name="shelf-build" value="gyroid" aria-labelledby="shelf-gyroid-name" checked>
+                  <span id="shelf-gyroid-name" class="models-shelf-build-name">Равномерное заполнение</span>
+                  <span id="shelf-gyroid-estimate" class="models-shelf-compare" hidden><span data-estimate-mass></span><span aria-hidden="true">·</span><time data-estimate-time></time></span>
+                </label>
+                <label class="models-shelf-build" data-shelf-build="graded">
+                  <input type="radio" name="shelf-build" value="graded" aria-labelledby="shelf-graded-name">
+                  <span id="shelf-graded-name" class="models-shelf-build-name">Облегчённая решётка</span>
+                  <span id="shelf-graded-estimate" class="models-shelf-compare" hidden><span data-estimate-mass></span><span aria-hidden="true">·</span><time data-estimate-time></time></span>
+                </label>
+                <label class="models-shelf-build" data-shelf-build="ribs">
+                  <input type="radio" name="shelf-build" value="ribs" aria-labelledby="shelf-ribs-name">
+                  <span id="shelf-ribs-name" class="models-shelf-build-name">Внутренние рёбра</span>
+                  <span id="shelf-ribs-note" class="models-shelf-restriction" hidden>Только с белой вставкой</span>
+                  <span id="shelf-ribs-estimate" class="models-shelf-compare" hidden><span data-estimate-mass></span><span aria-hidden="true">·</span><time data-estimate-time></time></span>
+                </label>
+              </div>
+            </fieldset>
+            <div class="models-shelf-selection">
+              <p class="models-shelf-construction-note" id="shelf-build-note" aria-live="polite"></p>
+              <p class="models-shelf-note" id="shelf-estimate-source" hidden>Оценка для сопла 0,4 мм и слоя 0,2 мм.</p>
+              <div class="models-shelf-actions">
+                <a class="models-shelf-download" href="assets/models/len-dionk/flush/model.3mf" download="len-dionk-r2-flush.3mf">
+                  Скачать 3MF
+                  <svg class="library-icon" aria-hidden="true"><use href="catalog-icons.svg#download"></use></svg>
+                </a>
+                <a class="models-shelf-cta" href="?model=len-dionk&amp;variant=flush&amp;build=gyroid#models" data-open-model="len-dionk" data-variant="flush" data-build="gyroid" aria-haspopup="dialog" aria-controls="catalog-model">
+                  Открыть паспорт
+                  <svg class="library-icon" aria-hidden="true"><use href="catalog-icons.svg#arrow-up-right"></use></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+  <footer class="library-footer library-inset"><p>© 2026 Лён Лаб</p><a href="#catalog">Наверх<svg class="library-icon" aria-hidden="true"><use href="catalog-icons.svg#arrow-right"></use></svg></a></footer>
+
+  <dialog id="catalog-model" class="model-detail" aria-labelledby="catalog-model-title">
+    <header class="model-detail-header">
+      <div>
+        <h2 id="catalog-model-title" tabindex="-1">Горшок Лён х Дионк</h2>
+        <p>Модель для 3D-печати</p>
+      </div>
+      <form method="dialog">
+        <button class="model-detail-close" type="submit" aria-label="Закрыть паспорт модели">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+      </form>
+    </header>
+    <div class="model-detail-body">
+      <div class="model-detail-gallery">
+        <figure class="model-detail-preview">
+          <div class="model-detail-stage">
+            <img id="catalog-model-image" class="model-detail-image" src="assets/models/len-dionk/flush/cover.webp" width="1260" height="1260" alt="Горшок с белой вставкой, общий вид">
+            <div class="model-detail-image-previous" aria-hidden="true" hidden></div>
+            <p class="model-detail-image-error" id="catalog-image-error" role="status" hidden>Изображение не загрузилось. Выберите другой ракурс.</p>
+            <button type="button" class="model-detail-mode" data-view="interactive" aria-controls="catalog-model-viewport" aria-pressed="false" aria-label="Интерактивная 3D-модель">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5m8 4.5v9"/></svg>
+              3D
+            </button>
+            <div class="model-detail-viewport" id="catalog-model-viewport" hidden>
+              <canvas id="catalog-model-canvas" tabindex="0" aria-label="3D-модель горшка" aria-describedby="catalog-model-controls">Интерактивная 3D-модель горшка</canvas>
+              <p id="catalog-model-controls" class="model-detail-visually-hidden">Стрелки вращают модель. Клавиши плюс и минус меняют масштаб. Home возвращает исходный вид.</p>
+              <span class="model-detail-rotate-hint" aria-hidden="true">Перетащите для вращения</span>
+              <div class="model-detail-camera" role="group" aria-label="Масштаб и положение модели">
+                <button type="button" data-camera="out" aria-label="Уменьшить масштаб" title="Уменьшить масштаб"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <button type="button" data-camera="in" aria-label="Увеличить масштаб" title="Увеличить масштаб"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-7-7v14"/></svg></button>
+                <button type="button" data-camera="reset" aria-label="Вернуть исходный вид" title="Вернуть исходный вид"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2.2 7.9M4 4v6h6"/></svg></button>
+              </div>
+            </div>
+            <p class="model-detail-viewer-status" id="catalog-model-viewer-status" role="status" hidden></p>
+          </div>
+          <figcaption class="model-detail-toolbar">
+            <span id="catalog-view-kind">Визуализация</span>
+            <div class="model-detail-views" role="group" aria-label="Ракурс модели">
+              <button type="button" data-view="cover" aria-pressed="true">Общий вид</button>
+              <button type="button" data-view="top" aria-pressed="false">Сверху</button>
+              <button type="button" data-view="bottom" aria-pressed="false">Снизу</button>
+              <button type="button" data-view="section" aria-pressed="false">Сечения</button>
+            </div>
+            <a id="catalog-view-original" href="assets/models/len-dionk/flush/cover.webp" target="_blank" rel="noopener" aria-label="Открыть изображение в новой вкладке" title="Открыть изображение">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></svg>
+            </a>
+          </figcaption>
+        </figure>
+        <dl class="model-detail-dimensions" aria-label="Основные размеры">
+          <div><dt>Высота</dt><dd>60 мм</dd></div>
+          <div><dt>Диаметр чаши</dt><dd>Ø60 → 54 мм</dd></div>
+          <div><dt>Слив</dt><dd>Ø6 мм</dd></div>
+        </dl>
+      </div>
+
+      <div class="model-detail-config">
+        <fieldset class="model-detail-options" aria-describedby="catalog-variant-summary">
+          <legend>Надпись</legend>
+          <div class="model-detail-lettering">
+            <label><input type="radio" name="model-variant" value="engraved"><span>Гравировка</span></label>
+            <label><input type="radio" name="model-variant" value="flush" checked><span>Белая вставка</span></label>
+            <label><input type="radio" name="model-variant" value="raised"><span>Объёмные буквы</span></label>
+          </div>
+          <p id="catalog-variant-summary" class="model-detail-note">Белые буквы вровень с краем.</p>
+        </fieldset>
+
+        <fieldset class="model-detail-options" aria-describedby="catalog-construction-summary">
+          <legend>Конструкция</legend>
+          <div class="model-detail-construction">
+            <label><input type="radio" name="model-construction" value="gyroid" checked><span>Равномерное заполнение</span></label>
+            <label><input type="radio" name="model-construction" value="graded"><span>Облегчённая решётка</span></label>
+            <label><input type="radio" name="model-construction" value="ribs" aria-labelledby="catalog-ribs-label" aria-describedby="catalog-ribs-note"><span id="catalog-ribs-label">Внутренние рёбра</span><small id="catalog-ribs-note">Только с белой вставкой</small></label>
+          </div>
+          <p id="catalog-construction-summary" class="model-detail-note">Одинаковая плотность от дна до борта.</p>
+        </fieldset>
+
+        <section class="model-detail-print" aria-labelledby="catalog-print-title">
+          <h3 id="catalog-print-title">Расчёт печати</h3>
+          <dl class="model-detail-estimates" aria-live="polite" aria-atomic="true">
+            <div><dt>Расход PETG</dt><dd id="catalog-model-mass"><span class="model-detail-number">201,96</span> <span class="model-detail-unit">г</span></dd></div>
+            <div><dt>Время печати</dt><dd><time id="catalog-model-time" class="model-detail-number" datetime="PT11H29M13S" aria-hidden="true">11:29:13</time><span id="catalog-model-duration" class="model-detail-visually-hidden">11 часов 29 минут 13 секунд</span></dd></div>
+          </dl>
+          <p class="model-detail-test-status" id="catalog-model-test-status" role="status">Пробная печать ещё предстоит</p>
+          <p class="model-detail-note" id="catalog-model-test-followup" hidden>У первого образца была прежняя подпись на дне.</p>
+        </section>
+
+        <section class="model-detail-files" aria-label="Файлы для скачивания">
+          <div class="model-detail-downloads">
+            <a class="model-detail-primary" href="assets/models/len-dionk/flush/model.3mf" download="len-dionk-r2-flush.3mf" data-file="model.3mf" aria-label="Скачать проект 3MF">
+              <span><strong>Скачать проект 3MF</strong><small>Модель с настройками печати</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5m-13 6v5h16v-5"/></svg>
+            </a>
+            <a href="assets/models/len-dionk/flush/model.stl.zip" download="len-dionk-r2-flush-stl.zip" data-file="model.stl.zip" aria-label="Скачать STL для слайсера в ZIP">
+              <span><strong>STL ZIP</strong><small>Для слайсера</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m-5-5 5 5 5-5"/></svg>
+            </a>
+            <a href="assets/models/len-dionk/flush/model.step" download="len-dionk-r2-flush.step" data-file="model.step" aria-label="Скачать STEP для CAD">
+              <span><strong>STEP</strong><small>Для CAD</small></span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v13m-5-5 5 5 5-5"/></svg>
+            </a>
+          </div>
+          <details class="model-detail-disclosure" id="catalog-model-specs">
+            <summary>Размеры и настройки печати<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <dl class="model-detail-spec-table">
+              <div><dt>Ревизия</dt><dd>R2</dd></div>
+              <div><dt>Размеры</dt><dd>144,7 × 144,8 × 60 мм</dd></div>
+              <div><dt>Дно чаши</dt><dd>3 мм, плоская опора</dd></div>
+              <div><dt>Сопло и слой</dt><dd>0,4 мм и 0,2 мм</dd></div>
+            </dl>
+            <p class="model-detail-note" id="catalog-model-variant-precision">Белая вставка вровень с поверхностью борта.</p>
+            <p class="model-detail-note" id="catalog-model-build-precision">Гиройд 10% по всей высоте. Три периметра, по пять сплошных слоёв сверху и снизу.</p>
+          </details>
+          <details class="model-detail-disclosure model-detail-samples">
+            <summary>Пробники печати<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <p class="model-detail-note">Сектор борта 90° в натуральную величину для проверки надписи.</p>
+            <a href="assets/models/len-dionk/flush/sample.3mf" download="len-dionk-r2-flush-sample.3mf" data-file="sample.3mf">Пробник надписи · 3MF</a>
+            <a id="catalog-model-bridge" href="assets/models/len-dionk/bridge.3mf" download="len-dionk-bridge.3mf" hidden>Пробник мостов · 3MF</a>
+          </details>
+        </section>
+      </div>
+    </div>
+    <footer class="model-detail-footer">© 2026 Лён Лаб</footer>
+  </dialog>
+</div>
 <div id="r07" class="r07" hidden>
- <header class="r07-top"><a href="#catalog" class="r07-logo"><img src="assets/e0f90b6738542d33c5.svg" alt="Лён"></a><a href="#catalog" class="r07-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Стеллажи</a><span class="r07-release">R07 · архив</span></header>
- <main class="r07-main"><div class="r07-head"><h1>Стеллаж для принтеров</h1><p>8 × 60 кг · опытный, нужна натурная проверка</p></div>
+<header class="passport-header">
+  <a class="passport-home" href="#catalog" aria-label="Лён Лаб"><img src="assets/e0f90b6738542d33c5.svg" width="582" height="202" alt=""><span>Лаб</span></a>
+  <a class="passport-return" href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>В каталог</a><span class="passport-revision">Архив R07</span>
+</header>
+ <main class="r07-main"><div class="r07-head passport-lead"><h1>Стеллаж для принтеров</h1><p>8 мест по 60 кг в расчёте. Нагрузку предстоит проверить на образце.</p></div>
+ <nav class="r07-nav" aria-label="Разделы R07"><a href="#printers-r07" data-r07-tab="overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 12h18M11 4v16M5 22v-2M19 22v-2"/></svg><span>Компоновка</span></a><a href="#printers/joint" data-r07-tab="joint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM7 10h10v4H7zM10 15h4v7M5 2v3M19 2v3"/></svg><span>Узел</span></a><a href="#printers/dynamics" data-r07-tab="dynamics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg><span>Динамика</span></a></nav>
  <section class="r07-view" id="r07-overview">
     <div class="r07-over-grid">
       <div class="r07-visual">
@@ -27,7 +359,7 @@
  </section>
  
 <section class="r07-view" id="r07-model" hidden>
-  <div class="r07-section-head r07-model-title"><div><h2>Каркас R07 в 3D</h2><p>CAD-модель опытной конфигурации · без принтеров</p></div><a href="#printers-r07" class="r07-btn r07-secondary">К схеме ↗</a></div>
+  <div class="r07-section-head r07-model-title"><div><h2>Каркас R07 в 3D</h2><p>CAD-модель опытной конфигурации · без принтеров</p></div><a href="#printers-r07" class="r07-btn r07-secondary">К схеме</a></div>
   <div class="r07-model-card">
     <div class="r07-model-toolbar"><button id="r07-iso" aria-pressed="true">3D</button><button id="r07-front" aria-pressed="false">Фасад</button><label><input id="r07-decks" type="checkbox" checked> Настилы</label></div>
     <div class="r07-model-stage"><canvas id="r07canvas" tabindex="0" aria-label="Интерактивная модель каркаса R07. Перетаскивание или стрелки — поворот, колесо или щипок — масштаб."></canvas><p id="r07-model-status" role="status">Загружаем CAD-модель…</p>
@@ -57,21 +389,25 @@
    </div>
  </section>
  </main>
- <nav class="r07-nav" aria-label="Разделы R07"><a href="#printers-r07" data-r07-tab="overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 12h18M11 4v16M5 22v-2M19 22v-2"/></svg><span>Компоновка</span></a><a href="#printers/joint" data-r07-tab="joint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v4H3zM7 10h10v4H7zM10 15h4v7M5 2v3M19 2v3"/></svg><span>Узел</span></a><a href="#printers/dynamics" data-r07-tab="dynamics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg><span>Динамика</span></a></nav>
+ <footer class="passport-footer"><small>© 2026 Лён Лаб</small></footer>
 </div>
 <div class="app" id="app" hidden>
-<header class="top"><img class="brand" src="assets/len-engineering.svg?v=gap-22e6c2a83af6" alt="Лён Инжиниринг"><div class="titles"><a class="backTo" href="#catalog">‹ Стеллажи</a><a class="backTo" id="r07-return" href="#printers-r07" hidden>← Расчёт R07</a><h1 id="productTitle">Стеллаж для 3D-принтеров</h1><small id="productRevision">Сборочная модель · R06</small></div><div class="topActions"><button id="loadsToggle" aria-pressed="false" hidden>Нагрузки</button><a id="sheetsToggle" href="drawings/d52ade4dc04abc80e6.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R06">Чертежи</a><a id="storageDrawings" hidden href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" aria-label="Открыть чертежи стеллажа" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R1-E1">Чертежи</a></div></header>
-<nav class="tabs" aria-label="Режим просмотра"><div class="rail-brand"><img src="assets/len-engineering.svg?v=gap-22e6c2a83af6" alt="Лён Инжиниринг"></div><button data-mode="assembly" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v15H3zM3 11h18M10 4v15M3 21v-2m18 2v-2"/></svg>В сборе</button><button data-mode="end" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 13 4-4 3 3-4 4zM10 12l5-5m0-4 6 6-2 2-6-6zM16 12l3 3-4 4-3-3"/></svg><span class="full-nav">Порталы и крепёж</span><span class="compact-nav">Узлы</span></button><button data-mode="x" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5zm0 6 10 5 10-5M6 6l12 5M6 11l12-5"/></svg>Полка и Х</button><button data-mode="explode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 9-4 9 4-9 4-9-4zm0 6 9 4 9-4m-18 6 9 4 9-4"/></svg>Разнести</button><button data-mode="printer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM6 8h12v9H6zM8 6h3m8 12h1"/></svg>Принтеры</button><button data-mode="sframe" hidden>Каркас</button><button data-mode="shardware" hidden>Соединения</button></nav>
+<header class="passport-header">
+  <a class="passport-home" href="#catalog" aria-label="Лён Лаб"><img src="assets/e0f90b6738542d33c5.svg" width="582" height="202" alt=""><span>Лаб</span></a>
+  <a class="passport-return" href="#catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg>В каталог</a>
+</header>
+<header class="top passport-lead"><div class="titles"><a class="backTo" id="r07-return" href="#printers-r07" hidden>К архиву R07</a><h1 id="productTitle">Стеллаж для 3D-принтеров</h1><small id="productRevision">Сборочная модель · R06</small></div><div class="topActions"><button id="loadsToggle" aria-pressed="false" hidden>Нагрузки</button><a id="sheetsToggle" href="drawings/d52ade4dc04abc80e6.pdf" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R06">Чертежи</a><a id="storageDrawings" hidden href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" aria-label="Открыть чертежи стеллажа" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R1-E1">Чертежи</a></div></header>
+<nav class="tabs" aria-label="Виды модели"><button data-mode="assembly" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v15H3zM3 11h18M10 4v15M3 21v-2m18 2v-2"/></svg>В сборе</button><button data-mode="end" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 13 4-4 3 3-4 4zM10 12l5-5m0-4 6 6-2 2-6-6zM16 12l3 3-4 4-3-3"/></svg><span class="full-nav">Порталы и крепёж</span><span class="compact-nav">Узлы</span></button><button data-mode="x" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5-10-5zm0 6 10 5 10-5M6 6l12 5M6 11l12-5"/></svg>Полка и Х</button><button data-mode="explode" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 9-4 9 4-9 4-9-4zm0 6 9 4 9-4m-18 6 9 4 9-4"/></svg>Разнести</button><button data-mode="printer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM6 8h12v9H6zM8 6h3m8 12h1"/></svg>Принтеры</button><button data-mode="sframe" hidden>Каркас</button><button data-mode="shardware" hidden>Соединения</button></nav>
 <main id="workspace" class="workspace"><section class="model" aria-label="Модель 3D"><div class="stage" id="stage">
 <canvas id="canvas" tabindex="0" aria-label="Поворот перетаскиванием или стрелками. Масштаб колесом или жестом двумя пальцами."></canvas>
 <img id="still" class="still" src="assets/e5021d3f0e03ad95d5.webp" alt="Вид CAD-сборки" hidden>
 <div class="camera"><button id="isoQuick" title="Аксонометрия" aria-label="Аксонометрия">3D</button><button id="frontQuick" title="Вид спереди">Фасад</button><select id="projection" aria-label="Проекция"><option value="iso">Аксонометрия</option><option value="front">Спереди</option><option value="rear">Сзади</option><option value="left">Слева</option><option value="right">Справа</option><option value="top">Сверху</option><option value="bottom">Снизу</option><option value="free" disabled>Свободный вид</option></select></div>
 <button id="pinMiddle" class="pin" title="Опирание обеих кассет на средней поперечине" aria-label="С. Средняя опора обеих верхних кассет" hidden>С</button><button id="pinFront" class="pin" title="Переднее крепление верхнего торца" aria-label="А. Переднее крепление торца" hidden>А</button><button id="pinRear" class="pin" title="Заднее крепление верхнего торца" aria-label="Б. Заднее крепление торца" hidden>Б</button>
-<svg class="axis" viewBox="0 0 62 58" aria-hidden="true"><g id="axes"></g></svg><div class="zoom"><button id="expandView" aria-label="Развернуть модель" title="Развернуть модель" aria-pressed="false">⛶</button><button id="out" title="Отдалить" aria-label="Отдалить">−</button><button id="home" title="Вписать модель" aria-label="Сбросить вид">⌖</button><button id="in" title="Приблизить" aria-label="Приблизить">+</button></div></div>
-<footer class="bar"><strong id="caption" aria-live="polite">7 принтеров · 4 блока подачи</strong><span id="gesture">Поворот мышью или пальцем · Масштаб колесом или щипком</span></footer></section>
-<aside class="panel" id="side"><div id="inspector"><section class="dimension-card" aria-label="Габариты стеллажа"><h3><b id="metricHeading">Габариты стеллажа</b><span>мм</span></h3><dl><div><dd id="metric0">2480</dd><dt>Ширина</dt></div><div><dd id="metric1">800</dd><dt>Глубина</dt></div><div><dd id="metric2">1331</dd><dt>Высота</dt></div></dl></section>
+<svg class="axis" viewBox="0 0 62 58" aria-hidden="true"><g id="axes"></g></svg><div class="zoom"><button id="expandView" aria-label="Развернуть модель" title="Развернуть модель" aria-pressed="false">⛶</button><button id="out" title="Отдалить" aria-label="Отдалить">−</button><button id="home" title="Вписать модель" aria-label="Сбросить вид">⌖</button><button id="in" title="Приблизить" aria-label="Приблизить">+</button></div><small class="passport-stage-copyright">© 2026 Лён Лаб</small></div>
+<footer class="bar"><strong id="caption" aria-live="polite">7 принтеров · 4 блока подачи</strong><strong class="passport-printer-caption">Отдельный принтер</strong><span id="gesture">Поворот стрелками или перетаскиванием · масштаб кнопками, колесом или щипком</span></footer></section>
+<aside class="panel" id="side"><h2 class="library-visually-hidden">Параметры стеллажа</h2><div id="inspector"><section class="dimension-card" aria-label="Габариты стеллажа"><h3><b id="metricHeading">Габариты стеллажа</b><span>мм</span></h3><dl><div><dd id="metric0">2480</dd><dt>Ширина</dt></div><div><dd id="metric1">800</dd><dt>Глубина</dt></div><div><dd id="metric2">1331</dd><dt>Высота</dt></div></dl></section>
 <section><h2 id="heading">Компоновка</h2><p id="description" class="lede"></p></section>
-<section id="storageR1Info" class="stack" hidden><h3>Верхний уровень R1</h3><p class="hint">Три горизонтальных съёмных настила для мелочей. Размеры слева направо: 874 × 472, 682 × 472 и 682 × 472 мм. Высота поверхности: 1768 / 1488 / 1238 мм. Зазор под принятым скосом в правом конце каждого настила: ≈73 / 106 / 110 мм. Высота предмета с запасом для захвата: 35 / 65 / 65 мм (геометрическая рекомендация).</p><p class="hint">Низкие бортики сзади и по бокам; передняя кромка открыта. Съёмные зацепы снизу. Каркас без новых отверстий. Доступ и нагрузка требуют проверки первой сборки.</p><div class="row"><a class="btnlink" id="storageR1Pdf" href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R1-E1">Чертежи и спецификация R1-E1 (PDF)</a><a class="btnlink" id="storageR1Kit" href="drawings/LEN-ST-2500-R1-Kit.zip?v=eskd-d7da7df072d1" download>Комплект КД R1-E1 (ZIP) ↓</a></div><p class="hint">Редакция КД R1-E1. Независимый нормоконтроль и натурная приёмка не завершены. Не разрешение на изготовление или эксплуатацию.</p></section><section id="storageControls" class="stack" hidden><label class="row"><span class="lab">Настилы</span><input id="storageDeck" type="checkbox" checked></label><label class="row" id="storageRoofLabel"><span class="lab">Принятый скос крыши</span><input id="storageRoof" type="checkbox"></label><label class="row" id="storageBoxLabel"><span class="lab">Коробки катушек</span><input id="storageBoxes" type="checkbox" checked></label></section><section id="assemblyControls" class="stack"><h3>Слои модели</h3>
+<section id="storageR1Info" class="stack" hidden><h3>Три съёмных верхних настила</h3><p class="hint">Низкие бортики сзади и по бокам оставляют переднюю кромку открытой. Зацепы снизу крепятся без новых отверстий в каркасе.</p><details class="passport-disclosure"><summary>Размеры и запас под скосом</summary><dl class="storage-deck-spec"><div><dt>Размеры слева направо</dt><dd>874 × 472, 682 × 472 и 682 × 472 мм</dd></div><div><dt>Высота поверхности</dt><dd>1768 / 1488 / 1238 мм</dd></div><div><dt>Зазор у правого края</dt><dd>≈73 / 106 / 110 мм</dd></div><div><dt>Высота предмета с запасом для захвата</dt><dd>35 / 65 / 65 мм (по геометрии)</dd></div></dl><p class="hint">Доступ и нагрузку предстоит проверить при первой сборке.</p></details><div class="row"><a class="btnlink" id="storageR1Pdf" href="drawings/LEN-ST-2500-R1.pdf?v=eskd-284280d418cc" data-pdf-reader aria-haspopup="dialog" data-pdf-title="Чертежи стеллажа · R1-E1">Чертежи и спецификация R1-E1 (PDF)</a><a class="btnlink" id="storageR1Kit" href="drawings/LEN-ST-2500-R1-Kit.zip?v=eskd-d7da7df072d1" download>Скачать комплект R1-E1 (ZIP)</a></div><p class="hint">Редакция КД R1-E1. Независимый нормоконтроль и натурная приёмка не завершены. Не разрешение на изготовление или эксплуатацию.</p></section><section id="storageControls" class="stack" hidden><label class="row"><span class="lab">Настилы</span><input id="storageDeck" type="checkbox" checked></label><label class="row" id="storageRoofLabel"><span class="lab">Принятый скос крыши</span><input id="storageRoof" type="checkbox"></label><label class="row" id="storageBoxLabel"><span class="lab">Коробки катушек</span><input id="storageBoxes" type="checkbox" checked></label></section><section id="assemblyControls" class="stack"><h3>Слои модели</h3>
 <label class="row"><span class="lab">Принтеры</span><input id="machines" type="checkbox" checked></label>
 <label class="row"><span class="lab">Вкладыши МДФ</span><input id="boards" type="checkbox" checked></label>
 <label class="row"><span class="lab">Метки узлов А, Б и С</span><input id="pins" type="checkbox" checked></label></section>
@@ -79,21 +415,24 @@
 <label class="row"><span class="lab">Участок</span><select id="endChoice"><option value="full">Торец целиком</option><option value="front">А · Переднее крепление</option><option value="rear">Б · Заднее крепление</option></select></label>
 <div class="tri" id="nodeDisplays"><button data-node="normal">В сборе</button><button data-node="cut">Разрез</button><button data-node="apart">Разнести</button></div>
 <label class="row" id="clipRow" hidden><span class="lab">Глубина среза</span><input id="clip" type="range" min="0" max="100" value="55" style="width:47%"></label>
+<label class="row"><span class="lab">Вкладыш МДФ</span><input id="nodeBoard" type="checkbox"></label>
 <label class="row" id="bearingRow"><span class="lab">Показать опирание</span><input id="bearing" type="checkbox" checked></label><div><h3>Выделить деталь</h3><div id="fasteners" class="chiplist"></div></div><p class="hint" id="jointNote"></p><details class="jointSpec" id="jointSpec"><summary>Проверка опирания перед сборкой</summary><p>До затяжки проверить в незагруженной сборке обе полосы опирания и зоны болтов контрольной линейкой и щупом. Остаточная неплоскостность — до 0,10 мм. После рихтовки повторить измерение.</p><p>В расчётном варианте с отклонением 0,10 мм напряжение в стенке под закладной составило 144 МПа. При 0,30 мм оно достигло 446 МПа при пределе текучести 355 МПа.</p></details></section>
 <section class="stack" id="tierControls" hidden><label class="row"><span class="lab">Ярус</span><select id="tier"><option value="1">Верхний</option><option value="0">Нижний</option></select></label>
 <label class="row" id="bayRow" hidden><span class="lab">Кассета</span><select id="bay"><option value="0">Левая</option><option value="1">Правая</option></select></label>
 <label class="row" id="xBoardRow" hidden><span class="lab">Показать вкладыш</span><input type="checkbox" id="xBoard"></label></section>
 <section id="explodeControls" class="stack" hidden><label for="explodeRange"><h3>Разнос деталей</h3></label><input id="explodeRange" type="range" min="0" max="100" step="1" value="86"><p class="hint">Сварные кассеты показаны целиком.</p></section>
-<section id="printerControls" class="stack" hidden><label for="printerSelect"><h3>Модель</h3></label><select class="wide" id="printerSelect"></select>
-<dl class="info"><div><dt>Ш × Г × В корпуса</dt><dd id="dimensions"></dd></div><div><dt id="installedLabel">В сборе</dt><dd id="installedSize"></dd></div></dl><p id="printerBasis" class="hint"></p></section>
+<details id="printerControls" class="passport-disclosure" hidden><summary>Спецификация оборудования</summary><label for="printerSelect">Модель принтера</label><select class="wide" id="printerSelect"></select>
+<dl class="info"><div><dt>Ш × Г × В корпуса</dt><dd id="dimensions"></dd></div><div><dt id="installedLabel">В сборе</dt><dd id="installedSize"></dd></div></dl><p id="printerBasis" class="hint"></p></details>
 <section id="lidControls" class="stack"><div><h3>Крышки блоков подачи</h3><div class="pair"><button data-lid="closed">Закрыты</button><button data-lid="open" aria-pressed="true">Открыты</button></div></div></section>
 <details class="advanced" id="materialControls"><summary>Материалы и окраска</summary><section class="stack"><label class="row"><span class="lab">Окраска</span><select id="palette"><option value="real">Как в сборе</option><option value="material">По материалу</option><option value="groups">По деталям</option></select></label><div class="chiplist" id="paletteKey" hidden></div></section></details>
 <section id="sourceCard" hidden><details><summary>Размеры и источники модели</summary><div id="sources" class="sources"></div></details></section>
 </div><div class="sheetPanel" id="sheetPanel" hidden><section class="stack"><h2 id="documentsHeading">Чертежи</h2><select id="sheetSelect" class="sheetSelect" aria-label="Чертёж"></select></section>
-<section class="sheetPaper"><button id="motionPlay" class="play-motion" hidden>Запустить анимацию</button><button class="sheetThumb" id="openSheet" aria-label="Увеличить лист"><img src="assets/756dea281ed1fe4c2e.png" id="thumb" alt="Размерный чертёж стеллажа"></button><div class="row"><a id="openPdf" class="btnlink" hidden data-pdf-reader aria-haspopup="dialog">Открыть PDF</a><a id="downloadPdf" class="btnlink" hidden download>Скачать PDF ↓</a></div><div class="row"><button id="enlarge" class="btnlink">Увеличить лист ↗</button><a class="btnlink" id="download" download>Скачать PNG ↓</a></div></section><section><p class="hint" id="sheetHint">Размеры на листах указаны в миллиметрах.</p></section></div></aside></main></div>
+<section class="sheetPaper"><button id="motionPlay" class="play-motion" hidden>Запустить анимацию</button><button class="sheetThumb" id="openSheet" aria-label="Увеличить лист"><img src="assets/756dea281ed1fe4c2e.png" id="thumb" alt="Размерный чертёж стеллажа"></button><div class="row"><a id="openPdf" class="btnlink" hidden data-pdf-reader aria-haspopup="dialog">Открыть PDF</a><a id="downloadPdf" class="btnlink" hidden download>Скачать PDF ↓</a></div><div class="row"><button id="enlarge" class="btnlink">Увеличить лист ↗</button><a class="btnlink" id="download" download>Скачать PNG ↓</a></div></section><section><p class="hint" id="sheetHint">Размеры на листах указаны в миллиметрах.</p></section></div></aside></main>
+<footer class="passport-footer"><small>© 2026 Лён Лаб</small></footer>
+</div>
 <dialog id="dialog"><div class="dialogTop"><h2 id="dialogTitle"></h2><button id="modalPlay" hidden>Запустить анимацию</button><button id="fitImage">Вписать</button><button id="magnify">Увеличить</button><button id="closeDialog">Закрыть</button></div><div id="motionTabs" class="motionTabs" hidden aria-label="Расчётные анимации"></div><p id="modalHint" class="modal-hint" hidden></p><div class="scroll"><img id="bigPic" class="bigPic" alt=""></div></dialog>
 
-<script defer src="scene-data.js?v=eskd-f65b44a46a02"></script><script defer src="viewer.js?v=drawings-reader"></script><script defer src="r07.js"></script><script defer src="r07-model.js"></script></body></html>
+<script defer src="scene-data.js?v=eskd-f65b44a46a02"></script><script defer src="rack-material.js?v=deck-material-1"></script><script defer src="viewer.js?v=deck-material-1"></script><script defer src="r07.js"></script><script defer src="r07-model.js?v=deck-material-1"></script><script defer src="catalog.js"></script></body></html>
 
 
 

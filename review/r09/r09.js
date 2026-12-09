@@ -3,15 +3,44 @@
   const el=id=>document.getElementById(id),cv=el("canvas"),status=el("status");
   const controls=[...document.querySelectorAll(".modebar [data-view]")],cameraButtons=[...document.querySelectorAll("[data-camera]")];
   const modeCopy={
-    all:["Сборка","Прямой край рам","Верхние рамы идут заподлицо с наружными плоскостями боковых стоек и опираются на общую поперечину. По верхним 6 мм среднего стыка проходит полоса EPDM 2 мм; ниже щель свободна.","CAD-каркас без принтеров"],
-    edge:["Верхний наружный узел","Верхняя рама и стойка","Рассмотрите край в 3D, на фасаде или по профилю. Наружный контур верхней рамы совпадает с плоскостью боковой стойки.","0 мм вылет · верхний край"],
-    middle:["Средний верхний узел","Разъёмный стык двух рам","Две верхние рамы опираются на общую стальную поперечину. Только по верхним 6 мм торцов — полоса EPDM: свободно 2,5 мм, в сборке 2 мм. Ниже остаётся свободная щель 2 мм. Подсвечена её фактическая CAD-геометрия, без увеличения размеров.","EPDM 2 × 6 мм · общая опора"],
-    explode:["Разнесено","Переносимые модули","Четыре съёмные полки показаны разнесённо; EPDM следует за левой верхней рамой. В расчётных дискретных позах оба порядка разгруженного подъёма верхних рам до 120 мм не дают пересечений. Склеивание, сжатие и безопасную разборку проверяют на образце.","Разнос CAD-модулей"]
+    all:["Сборка","Прямой край рам","Наружный край верхних рам совпадает с краем стоек. Рамы опираются на общую поперечину. Полоса EPDM толщиной 2 мм занимает верхние 6 мм среднего стыка. Под ней остаётся свободная щель.","Каркас стеллажа"],
+    edge:["Верхний наружный узел","Верхняя рама и стойка","На срезе видны настил из МДФ толщиной 25 мм и стальная рама под ним. Край рамы совпадает с наружной гранью стойки.","Вылет рамы 0 мм"],
+    middle:["Средний верхний узел","Разъёмный стык двух рам","Обе рамы опираются на общую стальную поперечину. Полоса EPDM занимает верхние 6 мм стыка. Её толщина 2,5 мм до сборки и 2 мм после установки. Ниже остаётся щель 2 мм. Подсветка показывает полосу в масштабе модели.","EPDM 2 × 6 мм · общая опора"],
+    explode:["Разнесено","Переносимые модули","Здесь четыре полки раздвинуты, чтобы показать их крепления. Полоса EPDM остаётся с левой верхней рамой. При подъёме пустых верхних рам до 120 мм в проверенных положениях детали не пересекались при обоих порядках снятия. Склеивание, сжатие и безопасную разборку предстоит проверить на образце.","Разнос CAD-модулей"]
   };
-  let gl,program,groups=[],allLo=[Infinity,Infinity,Infinity],allHi=[-Infinity,-Infinity,-Infinity],mid=[0,0,0],ext=[1,1,1],radius=1,yaw=.55,pitch=.32,zoom=1,ready=false,printerData=null,mode="all",clipLo=[-1e7,-1e7,-1e7],clipHi=[1e7,1e7,1e7];
-  const pm=new Map(),u={},dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)},sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-  const vertex='attribute vec3 p,n,c;uniform vec3 right,up,eye,mid,off;uniform vec2 s;uniform float radius;varying vec3 color,normal;varying highp vec3 world;void main(){world=p+off;vec3 q=(world-mid)/radius;gl_Position=vec4(dot(q,right)*s.x,dot(q,up)*s.y,-dot(q,eye)/4.,1.);color=c;normal=n;}';
-  const fragment='precision highp float;varying vec3 color,normal;varying highp vec3 world;uniform vec3 clipLo,clipHi;uniform float alpha,seamGlow;void main(){if(any(lessThan(world,clipLo))||any(greaterThan(world,clipHi)))discard;vec3 n=normalize(normal);if(!gl_FrontFacing)n=-n;float d=.53+.48*max(0.,dot(n,normalize(vec3(-.45,-.65,1.2))))+.12*max(0.,dot(n,normalize(vec3(.6,.3,.5))));gl_FragColor=vec4(mix(clamp(color*d,0.,1.),vec3(.12,.77,.43),seamGlow),alpha);}';
+  let gl,program,sourceBuffer,groups=[],allLo=[Infinity,Infinity,Infinity],allHi=[-Infinity,-Infinity,-Infinity],mid=[0,0,0],ext=[1,1,1],radius=1,yaw=.55,pitch=.32,zoom=1,ready=false,printerData=null,mode="all";
+  const pm=new Map(),u={},attributes=[],cutBuffers={};
+  let pendingFrame=0;
+  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),norm=v=>{let l=Math.hypot(...v)||1;return v.map(x=>x/l)},sub=(a,b)=>a.map((x,i)=>x-b[i]),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const vertex=`
+    attribute vec3 p,n,c;
+    uniform vec3 right,up,eye,mid,off;
+    uniform vec2 s;
+    uniform float radius,depthHalf;
+    varying vec3 color,normal;
+    varying highp vec3 materialPoint;
+    void main(){
+      materialPoint=p;
+      vec3 delta=p+off-mid;
+      gl_Position=vec4(dot(delta,right)*s.x/radius,dot(delta,up)*s.y/radius,-dot(delta,eye)/depthHalf,1.);
+      color=c;
+      normal=n;
+    }`;
+  const fragment=`
+    precision highp float;
+    varying vec3 color,normal;
+    varying highp vec3 materialPoint;
+    uniform vec3 eye;
+    uniform float alpha,seamGlow,materialId,mmPerPixel;
+    ${window.RackMaterial?.surfaceGLSL || "vec3 rackSurface(vec3 base,vec3 pointMM,vec3 geometricNormal,float materialId,float mmPerPixel){return base;}"}
+    void main(){
+      vec3 geometricNormal=normalize(normal);
+      float surfaceMMPerPixel=mmPerPixel/max(.10,abs(dot(eye,geometricNormal)));
+      vec3 base=rackSurface(color,materialPoint,geometricNormal,materialId,surfaceMMPerPixel);
+      vec3 n=gl_FrontFacing?geometricNormal:-geometricNormal;
+      float d=.53+.48*max(0.,dot(n,normalize(vec3(-.45,-.65,1.2))))+.12*max(0.,dot(n,normalize(vec3(.6,.3,.5))));
+      gl_FragColor=vec4(mix(clamp(base*d,0.,1.),vec3(.12,.77,.43),seamGlow),alpha);
+    }`;
   const isSeam=g=>g.role==="center-vertical-EPDM"||g.id==="SEAM10-001";
   function shader(type,source){let s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
   function camera(){let r=[Math.cos(yaw),Math.sin(yaw),0],up=[-Math.sin(yaw)*Math.sin(pitch),Math.cos(yaw)*Math.sin(pitch),Math.cos(pitch)];return [r,up,cross(r,up)];}
@@ -30,10 +59,14 @@
   function updateLayerControls(){
     const enabled=mode==="all"&&!!printerData;
     el("model").dataset.printerMode=String(enabled);
-    el("printers").disabled=!enabled;el("loads").disabled=!enabled;
-    el("overlay-note").hidden=!printerData||mode==="all";
+    for (const id of ["printers", "loads"]) {
+      const input = el(id);
+      input.disabled = !enabled;
+      input.closest("label").hidden = !enabled;
+    }
     el("load-summary").hidden=!showLoads();
-    if(mode==="all")el("stage-label").textContent=showLoads()?"8 мест · по 60 кг":showPrinters()?"8 мест · с резервом":"CAD-каркас без принтеров";
+    if(mode==="all")el("stage-label").textContent=showLoads()?"8 мест · по 60 кг":showPrinters()?"8 мест · с резервом":"Каркас стеллажа";
+    if(mode==="edge")el("stage-label").textContent=el("decks").checked?"МДФ 25 мм · вылет рамы 0 мм":"Вылет рамы 0 мм";
   }
   function populatePlacement(){
     const parent=el("placement-groups"),number=new Intl.NumberFormat("ru-RU",{maximumFractionDigits:2});
@@ -54,22 +87,68 @@
     }
     el("placement").hidden=false;
   }
+  function sectionBounds(view){
+    const center=(allLo[0]+allHi[0])/2,vertical=allHi[2]-allLo[2],edge=view==="edge";
+    return [
+      [edge?allLo[0]-14:center-130,allLo[1]-16,allHi[2]-Math.min(edge?228:185,vertical*.22)],
+      [edge?allLo[0]+210:center+130,allLo[1]+(edge?215:200),allHi[2]+16],
+    ];
+  }
   function bounds(){
-    if(mode==="edge"||mode==="middle"){
-      const span=allHi[0]-allLo[0],center=(allLo[0]+allHi[0])/2,
-        vertical=allHi[2]-allLo[2],border=allLo[0];
-      // An honest clipped region of CAD; geometry itself never changes.
-      clipLo=[mode==="edge"?border-14:center-130,allLo[1]-16,allHi[2]-Math.min(mode==="edge"?228:185,vertical*.22)];
-      clipHi=[mode==="edge"?border+210:center+130,allLo[1]+(mode==="edge"?215:200),allHi[2]+16];
-      mid=clipLo.map((x,i)=>(x+clipHi[i])/2);ext=clipLo.map((x,i)=>(clipHi[i]-x)/2);radius=Math.max(...ext);
+    const cut=cutBuffers[mode];
+    if(cut){
+      mid=cut.lo.map((x,i)=>(x+cut.hi[i])/2);ext=cut.lo.map((x,i)=>(cut.hi[i]-x)/2);radius=Math.max(...ext);
       return;
     }
-    clipLo=[-1e7,-1e7,-1e7];clipHi=[1e7,1e7,1e7];
     let lo=allLo.slice(),hi=allHi.slice();
     if(mode==="explode"||showPrinters())for(const g of groups){if(g.printer&&!showPrinters())continue;let o=offset(g);g.lo.forEach((v,i)=>{lo[i]=Math.min(lo[i],v+o[i]);hi[i]=Math.max(hi[i],g.hi[i]+o[i]);});}
     mid=lo.map((x,i)=>(x+hi[i])/2);ext=lo.map((x,i)=>(hi[i]-x)/2);radius=Math.max(...ext);
   }
-  function intersect(g){return g.lo.every((v,i)=>v<=clipHi[i]&&g.hi[i]>=clipLo[i]);}
+  function upload(array){
+    const buffer=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
+    return buffer;
+  }
+  function bindVertices(buffer){
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    attributes.forEach((location,i)=>gl.vertexAttribPointer(location,3,gl.FLOAT,false,36,i*12));
+  }
+  function triangleAt(mesh,at){
+    return [0,1,2].map(j=>{const index=mesh.f[at+j]*3;return mesh.v.slice(index,index+3)});
+  }
+  function triangleNormal([a,b,c]){return norm(cross(sub(b,a),sub(c,a)));}
+  function buildCuts(rack){
+    const {clipTriangle,sections}=window.RackSections;
+    for(const view of ["edge","middle"]){
+      const [lo,hi]=sectionBounds(view),verts=[],parts=[];
+      rack.forEach((mesh,i)=>{
+        const group=groups[i];
+        if(group.lo.some((min,k)=>min>hi[k]||group.hi[k]<lo[k]))return;
+        const inside=group.lo.every((min,k)=>min>=lo[k]&&group.hi[k]<=hi[k]);
+        const vertexOffset=verts.length/9;
+        // The clipped faces retain the original CAD normals and winding. This
+        // buffer replaces the full meshes for the two detail views.
+        for(let j=0;j<mesh.f.length;j+=3){
+          const triangle=triangleAt(mesh,j),poly=inside?triangle:clipTriangle(triangle,lo,hi);
+          if(poly.length<3)continue;
+          const normal=triangleNormal(triangle);
+          for(let k=1;k+1<poly.length;k++){
+            for(const p of [poly[0],poly[k],poly[k+1]])verts.push(...p,...normal,...group.colorRGB);
+          }
+        }
+        const caps=sections(mesh,group,lo,hi);
+        for(const {positions,normal} of caps){
+          for(let j=0;j<positions.length;j+=3){
+            verts.push(positions[j],positions[j+1],positions[j+2],...normal,...group.colorRGB);
+          }
+        }
+        const count=verts.length/9-vertexOffset;
+        if(count)parts.push({...group,vertexOffset,count,hasCap:caps.length>0});
+      });
+      cutBuffers[view]={buffer:upload(new Float32Array(verts)),parts,lo,hi};
+    }
+  }
   function paintLoads(r,up,scale,W,H,aspect,renderMid){
     const overlay=el("load-overlay");overlay.replaceChildren();overlay.setAttribute("viewBox",`0 0 ${W} ${H}`);
     cv.dataset.loadsDrawn="0";cv.dataset.loadPatches="0";cv.dataset.loadVisuals="0";
@@ -124,14 +203,14 @@
     cv.dataset.loadVisuals=String(visuals);
   }
   function paintJoint(r,up,scale,W,H,aspect,renderMid){
-    const seam=groups.find(isSeam),active=mode==="middle"&&!!seam&&intersect(seam);
+    const cut=cutBuffers.middle,seam=mode==="middle"&&cut.parts.find(isSeam),active=!!seam;
     cv.dataset.seamDrawn=active?"1":"0";
     if(!active)return;
     const project=p=>{
       const q=p.map((x,i)=>(x-renderMid[i])/radius);
       return [(dot(q,r)*scale/aspect+1)*W/2,(1-dot(q,up)*scale)*H/2];
     };
-    const pos=[(seam.lo[0]+seam.hi[0])/2,Math.min(seam.hi[1],clipHi[1]-35),seam.hi[2]];
+    const pos=[(seam.lo[0]+seam.hi[0])/2,Math.min(seam.hi[1],cut.hi[1]-35),seam.hi[2]];
     const [tx,ty]=project(pos);if(tx<0||tx>W||ty<0||ty>H)return;
     const overlay=el("load-overlay"),ns="http://www.w3.org/2000/svg";
     const make=(name,attrs,cls)=>{const e=document.createElementNS(ns,name);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(cls)e.setAttribute("class",cls);return e};
@@ -143,11 +222,16 @@
     const label=make("text",{x:anchorX,y:anchorY},"joint-text");label.textContent="EPDM · 2 × 6 мм";tag.append(label);overlay.append(tag);
   }
   function redraw(){
+    if(pendingFrame){cancelAnimationFrame(pendingFrame);pendingFrame=0}
     if(!ready)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
     const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(W*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
     gl.viewport(0,0,w,h);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     const [r,up,eye]=camera(),aspect=w/h,projected=v=>ext.reduce((s,x,i)=>s+x*Math.abs(v[i]),0)/radius;
-    let renderMid=mid,scale=.87*zoom/Math.max(projected(r)/aspect,projected(up));
+    const cut=cutBuffers[mode];
+    const fit=cut
+      ? Math.hypot(...ext)/radius*Math.max(1,1/aspect)
+      : Math.max(projected(r)/aspect,projected(up));
+    let renderMid=mid,scale=.87*zoom/fit;
     if(showPrinters()){
       // Fit the projected union of the visible source groups, not the oversized combined 3D box.
       const range=v=>{
@@ -164,29 +248,46 @@
       scale=.94*zoom/Math.max(rhalf/aspect,uhalf);
     }
     gl.uniform3fv(u.right,r);gl.uniform3fv(u.up,up);gl.uniform3fv(u.eye,eye);gl.uniform2f(u.s,scale/aspect,scale);
-    gl.uniform3fv(u.mid,renderMid);gl.uniform1f(u.radius,radius);gl.uniform3fv(u.clipLo,clipLo);gl.uniform3fv(u.clipHi,clipHi);
-    let shown=0,parts=0,printers=new Set(),transparent=[];
+    // Fit the orthographic depth range to the visible volume at this angle.
+    gl.uniform1f(u.depthHalf,Math.max(1,projected(eye)*radius*1.01));
+    gl.uniform3fv(u.mid,renderMid);gl.uniform1f(u.radius,radius);
+    gl.uniform1f(u.mmPerPixel,2*radius/(h*scale));
+    let shown=0,parts=0,cutParts=0,printers=new Set(),printerBodies=[],transparent=[];
     const draw=g=>{
-      gl.uniform3fv(u.off,offset(g));gl.uniform1f(u.alpha,g.alpha);gl.uniform1f(u.seamGlow,mode==="middle"&&isSeam(g)?1:0);gl.drawArrays(gl.TRIANGLES,g.vertexOffset,g.count);
+      gl.uniform3fv(u.off,offset(g));gl.uniform1f(u.alpha,g.alpha);gl.uniform1f(u.seamGlow,mode==="middle"&&isSeam(g)?1:0);
+      gl.uniform1f(u.materialId,g.deck?1:0);
+      gl.drawArrays(gl.TRIANGLES,g.vertexOffset,g.count);
     };
     gl.disable(gl.BLEND);gl.depthMask(true);
-    for(const g of groups){
-      if((g.printer&&!showPrinters())||(!el("decks").checked&&g.deck)||!intersect(g))continue;
+    gl.enable(gl.CULL_FACE);bindVertices(cut?cut.buffer:sourceBuffer);
+    for(const g of cut?cut.parts:groups){
+      if((g.printer&&!showPrinters())||(!el("decks").checked&&g.deck))continue;
       if(g.printer){printers.add(g.slot);parts++}else shown++;
-      if(g.alpha<.999)transparent.push(g);else draw(g);
+      if(g.hasCap)cutParts++;
+      if(g.alpha<.999)transparent.push(g);else if(g.printer)printerBodies.push(g);else draw(g);
     }
+    gl.disable(gl.CULL_FACE);printerBodies.forEach(draw);
     if(transparent.length){
       const depth=g=>dot(g.lo.map((v,i)=>(v+g.hi[i])/2),eye);
       transparent.sort((a,b)=>depth(a)-depth(b));
       gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
       transparent.forEach(draw);gl.depthMask(true);gl.disable(gl.BLEND);
     }
-    cv.dataset.drawn=String(shown);cv.dataset.printersDrawn=String(printers.size);cv.dataset.printerPartsDrawn=String(parts);
+    cv.dataset.drawn=String(shown);cv.dataset.cutParts=String(cutParts);cv.dataset.printersDrawn=String(printers.size);cv.dataset.printerPartsDrawn=String(parts);
     paintLoads(r,up,scale,W,H,aspect,renderMid);paintJoint(r,up,scale,W,H,aspect,renderMid);
   }
+  function requestRedraw(){
+    if(!pendingFrame)pendingFrame=requestAnimationFrame(()=>{pendingFrame=0;redraw()});
+  }
   function camButtons(v){for(const b of cameraButtons)b.setAttribute("aria-pressed",String(b.dataset.camera===v))}
-  function pose(v){yaw=v==="front"?0:v==="side"?Math.PI/2:.55;pitch=v==="iso"?.32:0;zoom=1;camButtons(v);redraw()}
-  function move(dx,dy,z=1){yaw+=dx;pitch=Math.max(-1.49,Math.min(1.49,pitch+dy));zoom=Math.max(.4,Math.min(6,zoom*z));camButtons(null);redraw()}
+  function pose(v){yaw=v==="front"?0:v==="side"?Math.PI/2:mode==="edge"?1.9:.55;pitch=v==="iso"?.32:0;zoom=1;camButtons(v);redraw()}
+  function move(dx,dy,z=1){
+    yaw+=dx;
+    pitch=Math.max(-1.49,Math.min(1.49,pitch+dy));
+    zoom=Math.max(.4,Math.min(6,zoom*z));
+    if(dx||dy)camButtons(null);
+    requestRedraw();
+  }
   function select(v,{writeHash=true,scroll=false}={}){
     if(!Object.hasOwn(modeCopy,v))return;
     mode=v;cv.dataset.mode=v;controls.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
@@ -258,19 +359,26 @@
       for(const g of data){
         const vertexOffset=at/9,v=g.v,f=g.f,hex=String(g.color||"#4f5f57").replace("#",""),clr=[0,2,4].map(i=>parseInt(hex.slice(i,i+2),16)/255),lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
         for(let j=0;j<v.length;j+=3)for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],v[j+k]);hi[k]=Math.max(hi[k],v[j+k]);if(g.g!=="printer"){allLo[k]=Math.min(allLo[k],v[j+k]);allHi[k]=Math.max(allHi[k],v[j+k]);}}
-        for(let j=0;j<f.length;j+=3){const p=[0,1,2].map(k=>v.slice(f[j+k]*3,f[j+k]*3+3)),n=norm(cross(sub(p[1],p[0]),sub(p[2],p[0])));for(const a of p){array.set(a,at);array.set(n,at+3);array.set(clr,at+6);at+=9}}
-        groups.push({...g,v:undefined,f:undefined,lo,hi,vertexOffset,count:f.length,deck:g.g==="mdf"||g.g==="deck",printer:g.g==="printer",alpha:Number.isFinite(g.alpha)?Math.max(.01,Math.min(1,g.alpha)):1});
+        for(let j=0;j<f.length;j+=3){const p=triangleAt(g,j),n=triangleNormal(p);for(const a of p){array.set(a,at);array.set(n,at+3);array.set(clr,at+6);at+=9}}
+        groups.push({...g,v:undefined,f:undefined,lo,hi,vertexOffset,count:f.length,colorRGB:clr,deck:g.g==="mdf"||g.g==="deck",printer:g.g==="printer",alpha:Number.isFinite(g.alpha)?Math.max(.01,Math.min(1,g.alpha)):1});
       }
-      gl=cv.getContext("webgl",{alpha:true,antialias:true,preserveDrawingBuffer:true});if(!gl)throw Error("WebGL недоступен");
+      gl=cv.getContext("webgl",{alpha:true,antialias:true,depth:true,preserveDrawingBuffer:true});if(!gl)throw Error("WebGL недоступен");
       program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
-      const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,array,gl.STATIC_DRAW);
-      for(const [i,k] of ["p","n","c"].entries()){let p=gl.getAttribLocation(program,k);gl.enableVertexAttribArray(p);gl.vertexAttribPointer(p,3,gl.FLOAT,false,36,i*12)}
-      for(const k of ["right","up","eye","mid","off","s","radius","clipLo","clipHi","alpha","seamGlow"])u[k]=gl.getUniformLocation(program,k);
+      sourceBuffer=upload(array);buildCuts(rack);
+      for(const name of ["p","n","c"]){const location=gl.getAttribLocation(program,name);attributes.push(location);gl.enableVertexAttribArray(location)}
+      for(const k of ["right","up","eye","mid","off","s","radius","depthHalf","alpha","seamGlow","materialId","mmPerPixel"])u[k]=gl.getUniformLocation(program,k);
       gl.enable(gl.DEPTH_TEST);ready=true;cv.dataset.ready="true";cv.dataset.bodies=String(rack.length);cv.dataset.modules=String(new Set(groups.filter(g=>!g.printer).map(g=>g.module).filter(Boolean)).size);status.hidden=true;bounds();pose("iso");
     }catch(e){status.hidden=false;status.textContent="Не удалось открыть 3D R10. Обновите страницу.";console.error(e)}
   }
   controls.forEach(b=>b.addEventListener("click",()=>select(b.dataset.view)));
-  cameraButtons.forEach(b=>b.onclick=()=>pose(b.dataset.camera));el("out").onclick=()=>move(0,0,.8);el("in").onclick=()=>move(0,0,1.25);el("home").onclick=()=>{zoom=1;redraw()};el("decks").onchange=redraw;for(const key of ["printers","loads"])el(key).onchange=()=>{updateLayerControls();if(ready){bounds();redraw()}};
+  cameraButtons.forEach(b=>b.onclick=()=>pose(b.dataset.camera));
+  el("out").onclick=()=>move(0,0,.8);
+  el("in").onclick=()=>move(0,0,1.25);
+  el("home").onclick=()=>{zoom=1;redraw()};
+  for(const key of ["decks","printers","loads"])el(key).onchange=()=>{
+    updateLayerControls();
+    if(ready){bounds();redraw()}
+  };
   cv.addEventListener("pointerdown",e=>{pm.set(e.pointerId,[e.clientX,e.clientY]);cv.setPointerCapture(e.pointerId)});
   cv.addEventListener("pointermove",e=>{if(!pm.has(e.pointerId))return;const a=pm.get(e.pointerId),b=[e.clientX,e.clientY];let other=[...pm].find(([id])=>id!==e.pointerId);if(other){let p=other[1],d=Math.hypot(a[0]-p[0],a[1]-p[1]),next=Math.hypot(b[0]-p[0],b[1]-p[1]);if(d>5)move(0,0,next/d)}else move((a[0]-b[0])*.009,(b[1]-a[1])*.009);pm.set(e.pointerId,b)});
   ["pointerup","pointercancel","lostpointercapture"].forEach(k=>cv.addEventListener(k,e=>pm.delete(e.pointerId)));

@@ -8,7 +8,7 @@ const desc={assembly:"Выберите метку на торце или два�
 const labels={H2D:"Bambu Lab H2D Combo",K2Plus:"Creality K2 Plus Combo",K1C:"Creality K1C",Max4:"QIDI Max4",Max4Combo:"QIDI Max4 Combo",U1:"Snapmaker U1"};
 const lids=new Set(["H2D","K2Plus","Max4Combo"]),cameras={iso:[.41,.27],front:[0,0],rear:[Math.PI,0],left:[-Math.PI/2,0],right:[Math.PI/2,0],top:[0,Math.PI/2],bottom:[0,-Math.PI/2]};
 const S={product:"printers",mode:"assembly",lid:"open",side:"middle",end:"front",node:"normal",tier:1,bay:0,palette:"real",printer:"Bambu Lab H2D №1",pick:null,bearing:true,storageDeck:true,storageBoxes:true,storageRoof:false,
-         sheets:false,spread:.86,clip:.55,showPins:true,machines:true,boards:true,xboard:false,zoom:1,yaw:cameras.iso[0],pitch:cameras.iso[1]};
+         sheets:false,spread:.86,clip:.55,showPins:true,machines:true,boards:true,xboard:false,nodeBoard:false,zoom:1,yaw:cameras.iso[0],pitch:cameras.iso[1]};
 const canvas=$("canvas"),dlg=$("dialog"),stage=$("stage");let redraw=()=>{},refreshStill=()=>{},viewState=null,ready=false,pan=[0,0],cameraFrame=null;
 const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
 const sub=(a,b)=>a.map((v,i)=>v-b[i]),add=(a,b)=>a.map((v,i)=>v+b[i]),mul=(a,v)=>a.map(n=>n*v);
@@ -33,7 +33,10 @@ function kindOf(g){
   if(g.g==="joint"||g.g==="bracket"||g.kind==="gusset")return "seat";
   return g.g;
 }
-allGroups.forEach(g=>{g.type=kindOf(g);g.c=mid(g);g.corners=bboxCorners(g.lo,g.hi);});
+allGroups.forEach(g=>{
+  g.type=kindOf(g);g.c=mid(g);g.corners=bboxCorners(g.lo,g.hi);
+  g.deckMaterial=g.g==="mdf"?1:g.g==="deck"&&g.mat?.startsWith("Фанера")?2:0;
+});
 const firstPrinter=new Map();groups.forEach(g=>{if(g.g==="machine"&&!firstPrinter.has(g.key))firstPrinter.set(g.key,g.printer)});
 const nodeX=()=>({left:40,middle:1240,right:2440})[S.side];
 const nodeZ=()=>S.tier===1?1263:40;
@@ -73,7 +76,7 @@ function visible(g){
  if(S.mode==="printer")return g.g==="machine"&&g.printer===S.printer&&checkLid(g);
  if(g.g==="machine")return S.mode==="assembly"&&S.machines&&checkLid(g);
  if(S.mode==="assembly")return (g.g!=="mdf"||S.boards);
- if(S.mode==="end"){const [lo,hi]=nodeBox();return g.g!=="mdf"&&g.g!=="rubber"&&hitsBox(g,lo,hi);}
+ if(S.mode==="end"){const [lo,hi]=nodeBox();return g.g!=="rubber"&&(g.g!=="mdf"||S.nodeBoard)&&hitsBox(g,lo,hi);}
  if(S.mode==="x")return g.t===S.tier&&g.b===S.bay&&(g.g!=="mdf"||S.xboard)&&!["posts","backend","base"].includes(g.g);
  return true;
 }
@@ -88,7 +91,7 @@ function shaftDirection(g){
 }
 function nodeShift(g){
   if(S.node!=="apart")return [0,0,0];
-  if(S.tier===1&&g.t===1&&g.b>=0&&(g.attached==="cassette"||["rail","planx","rim"].includes(g.g)))return [0,0,64];
+  if(S.tier===1&&g.t===1&&g.b>=0&&(g.attached==="cassette"||["rail","planx","rim","mdf"].includes(g.g)))return [0,0,64];
   if(Array.isArray(g.exploded)&&g.exploded.length===3)return g.exploded;
   if(Array.isArray(g.explode)&&g.explode.length===3)return g.explode;
   if(!["bolt","nut","washer","sleeve"].includes(g.type))return [0,0,0];
@@ -257,7 +260,7 @@ machineNames.forEach(n=>$("printerSelect").add(new Option(n,n)));
 document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>changeMode(b.dataset.mode));
 document.querySelectorAll("[data-node]").forEach(b=>b.onclick=()=>{S.node=b.dataset.node;if(S.end==="full"&&S.node!=="normal")S.end="front";panel();home()});
 document.querySelectorAll("[data-lid]").forEach(b=>b.onclick=()=>{S.lid=b.dataset.lid;panel();redraw()});
-for(const [id,k] of [["machines","machines"],["boards","boards"],["pins","showPins"],["xBoard","xboard"],["bearing","bearing"],["storageDeck","storageDeck"],["storageBoxes","storageBoxes"],["storageRoof","storageRoof"]])$(id).onchange=e=>{S[k]=e.target.checked;panel();redraw()};
+for(const [id,k] of [["machines","machines"],["boards","boards"],["pins","showPins"],["xBoard","xboard"],["nodeBoard","nodeBoard"],["bearing","bearing"],["storageDeck","storageDeck"],["storageBoxes","storageBoxes"],["storageRoof","storageRoof"]])$(id).onchange=e=>{S[k]=e.target.checked;panel();redraw()};
 for(const [id,k] of [["printerSelect","printer"],["sideChoice","side"],["endChoice","end"],["tier","tier"],["bay","bay"]])$(id).onchange=e=>{
   S[k]=["tier","bay"].includes(k)?Number(e.target.value):e.target.value;if(k==="end"&&S.end==="full")S.node="normal";panel();home();
 };
@@ -299,16 +302,16 @@ function route(){
  const r07=slug==="printers-r07"||slug.startsWith("printers/");
  $("r07").hidden=!r07;
  $("r07-return").hidden=product!=="printers";
- if(r07){if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();$("catalog").hidden=true;$("app").hidden=true;document.title="Лён / Для принтеров / R07";return;}
+ if(r07){if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();$("catalog").hidden=true;$("app").hidden=true;document.title="Лён Лаб / Стеллаж R07";return;}
  if(!product){
    if(motionPlaying)drawMotion(false);if(dlg.open)dlg.close();
-   $("catalog").hidden=false;$("app").hidden=true;document.title="Лён / Стеллажи";window.scrollTo(0,0);return;
+   $("catalog").hidden=false;$("app").hidden=true;document.title="Библиотека моделей · Лён Лаб";window.scrollTo(0,0);return;
  }
  S.product=product;const storage=product==="storage";
  groups=allGroups.filter(g=>storage?g.product==="storage":g.product!=="storage");sheets=storage?storageSheets:printerSheets;motion=storage?[]:printerMotions;
  S.pick=null;S.mode="assembly";S.palette="real";$("palette").value="real";motionPlaying=false;
  $("catalog").hidden=true;$("app").hidden=false;$("productTitle").textContent=storage?"Для деталей и катушек":"Для принтеров";$("productRevision").textContent=storage?"Складской стеллаж · проект R1":"Архив R06 · 7 принтеров";
- document.title="Лён / Стеллажи / "+$("productTitle").textContent;
+ document.title="Лён Лаб / Стеллажи / "+$("productTitle").textContent;
  document.querySelectorAll("[data-mode]").forEach(b=>b.hidden=!(storage?["assembly","sframe","shardware"]:["assembly","end","x","explode","printer"]).includes(b.dataset.mode));
  fillDocuments();chooseSheet();setSheet(false);panel();home();window.scrollTo(0,0);prepareModel();
 }
@@ -316,8 +319,58 @@ window.addEventListener("hashchange",route);route();
 async function start(){
  const gl=canvas.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true});
  if(!gl)throw Error("WebGL недоступен");
- const vs='attribute vec3 p,n;uniform vec3 ex,ey,eye,center,offset;uniform vec2 scale,pan;varying highp vec3 world;varying vec3 norm;void main(){world=p*.1+offset;vec3 q=world-center;gl_Position=vec4(vec2(dot(q,ex),dot(q,ey))*scale+pan,-dot(q,eye)/10000.,1.);norm=n;}';
- const fs='precision highp float;varying vec3 norm;varying highp vec3 world;uniform vec4 pigment;uniform vec3 eye,cmin,cmax;uniform float gloss,cut,side,cz,cutY,floorMode,markBearing,bearingZ;uniform vec4 bearingX;uniform vec2 bearingY;void main(){if(any(lessThan(world,cmin))||any(greaterThan(world,cmax)))discard;if(cut>.5&&side*world.x>cz&&abs(world.y-cutY)<53.)discard;if(floorMode>.5){vec2 s=vec2((world.x-1240.)/1500.,(world.y-400.)/600.);float canopy=.13*exp(-dot(s,s)*2.1);float foot=0.;for(int i=0;i<3;i++){for(int j=0;j<2;j++){vec2 d=(world.xy-vec2(40.+float(i)*1200.,40.+float(j)*720.))/vec2(90.,65.);foot+=.19*exp(-dot(d,d)*.85);}}gl_FragColor=vec4(.19,.28,.22,canopy+foot);return;}vec3 nn=normalize(norm);if(!gl_FrontFacing)nn=-nn;vec3 key=normalize(vec3(-.5,-.7,1.2)),fill=normalize(vec3(.82,.36,.67)),halfv=normalize(key+eye),rim=normalize(fill+eye);float h=.21*(nn.z*.5+.5)+.46+.36*max(dot(nn,key),0.)+.12*max(dot(nn,fill),0.);float sp=pow(max(0.,dot(nn,halfv)),mix(20.,70.,gloss))*.38*gloss+pow(max(0.,dot(nn,rim)),18.)*.12*gloss;float fres=pow(1.-abs(dot(nn,eye)),4.)*.07*gloss;vec3 base=pigment.rgb;if(markBearing>.5&&abs(norm.z)>.94&&abs(world.z-bearingZ)<.16&&world.y>=bearingY.x&&world.y<=bearingY.y&&((world.x>=bearingX.x&&world.x<=bearingX.y)||(world.x>=bearingX.z&&world.x<=bearingX.w)))base=vec3(.11,.76,.44);vec3 rgb=base*h+vec3(sp+fres);gl_FragColor=vec4(clamp(rgb,0.,1.),pigment.a);}';
+ const vs=`
+ attribute vec3 p,n;
+ uniform vec3 ex,ey,eye,center,offset,materialOrigin;
+ uniform vec2 scale,pan;
+ varying highp vec3 world,materialPoint;
+ varying vec3 norm;
+ void main(){
+   vec3 position=p*.1;
+   world=position+offset;
+   materialPoint=position+materialOrigin;
+   vec3 q=world-center;
+   gl_Position=vec4(vec2(dot(q,ex),dot(q,ey))*scale+pan,-dot(q,eye)/10000.,1.);
+   norm=n;
+ }`;
+ const fs=`
+ precision highp float;
+ varying vec3 norm;
+ varying highp vec3 world,materialPoint;
+ uniform vec4 pigment;
+ uniform vec3 eye,cmin,cmax;
+ uniform float gloss,cut,side,cz,cutY,floorMode,markBearing,bearingZ,materialId,mmPerPixel;
+ uniform vec4 bearingX;
+ uniform vec2 bearingY;
+ ${window.RackMaterial.surfaceGLSL}
+ void main(){
+   if(any(lessThan(world,cmin))||any(greaterThan(world,cmax)))discard;
+   if(cut>.5&&side*world.x>cz&&abs(world.y-cutY)<53.)discard;
+   if(floorMode>.5){
+     vec2 s=vec2((world.x-1240.)/1500.,(world.y-400.)/600.);
+     float canopy=.13*exp(-dot(s,s)*2.1),foot=0.;
+     for(int i=0;i<3;i++){for(int j=0;j<2;j++){
+       vec2 d=(world.xy-vec2(40.+float(i)*1200.,40.+float(j)*720.))/vec2(90.,65.);
+       foot+=.19*exp(-dot(d,d)*.85);
+     }}
+     gl_FragColor=vec4(.19,.28,.22,canopy+foot);
+     return;
+   }
+   vec3 nn=normalize(norm);
+   if(!gl_FrontFacing)nn=-nn;
+   vec3 key=normalize(vec3(-.5,-.7,1.2)),fill=normalize(vec3(.82,.36,.67)),halfv=normalize(key+eye),rim=normalize(fill+eye);
+   float h=.21*(nn.z*.5+.5)+.46+.36*max(dot(nn,key),0.)+.12*max(dot(nn,fill),0.);
+   float sp=pow(max(0.,dot(nn,halfv)),mix(20.,70.,gloss))*.38*gloss+pow(max(0.,dot(nn,rim)),18.)*.12*gloss;
+   float fres=pow(1.-abs(dot(nn,eye)),4.)*.07*gloss;
+   vec3 base=pigment.rgb;
+   if(materialId>.5){
+     float surfacePixel=mmPerPixel/max(.10,abs(dot(eye,nn)));
+     base=rackSurface(base,materialPoint,nn,materialId,surfacePixel);
+   }
+   if(markBearing>.5&&abs(norm.z)>.94&&abs(world.z-bearingZ)<.16&&world.y>=bearingY.x&&world.y<=bearingY.y&&((world.x>=bearingX.x&&world.x<=bearingX.y)||(world.x>=bearingX.z&&world.x<=bearingX.w)))base=vec3(.11,.76,.44);
+   vec3 rgb=base*h+vec3(sp+fres);
+   gl_FragColor=vec4(clamp(rgb,0.,1.),pigment.a);
+ }`;
  const program=gl.createProgram();
  for(const [type,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
     const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(program,sh);
@@ -336,11 +389,38 @@ async function start(){
  const mainBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mainBuffer);gl.bufferData(gl.ARRAY_BUFFER,buffer,gl.STATIC_DRAW);
  const attr=[gl.getAttribLocation(program,"p"),gl.getAttribLocation(program,"n")];
  function bind(src){gl.bindBuffer(gl.ARRAY_BUFFER,src);gl.enableVertexAttribArray(attr[0]);gl.enableVertexAttribArray(attr[1]);gl.vertexAttribPointer(attr[0],3,gl.SHORT,false,10,0);gl.vertexAttribPointer(attr[1],3,gl.BYTE,true,10,6)}
+ const sectionBuffer=gl.createBuffer();
+ const sectionFaces=[
+   [[0,4,6,2],[-127,0,0]],[[1,3,7,5],[127,0,0]],
+   [[0,1,5,4],[0,-127,0]],[[2,6,7,3],[0,127,0]],
+   [[0,2,3,1],[0,0,-127]],[[4,5,7,6],[0,0,127]],
+ ];
+ function drawDeckSection(lo,hi){
+   // Each R06 insert is a rectangular solid. Its box intersection adds complete
+   // cut faces with outward normals and keeps the original packed vertex layout.
+   const corners=bboxCorners(lo,hi);
+   const bytes=new ArrayBuffer(36*10),positions=new Int16Array(bytes),normals=new Int8Array(bytes);
+   let vertex=0;
+   for(const [quad,normal] of sectionFaces){
+     for(const i of [0,1,2,0,2,3]){
+       const point=corners[quad[i]];
+       for(let axis=0;axis<3;axis++){
+         positions[vertex*5+axis]=Math.round(point[axis]*10);
+         normals[vertex*10+6+axis]=normal[axis];
+       }
+       vertex++;
+     }
+   }
+   bind(sectionBuffer);
+   gl.bufferData(gl.ARRAY_BUFFER,bytes,gl.DYNAMIC_DRAW);
+   gl.drawArrays(gl.TRIANGLES,0,vertex);
+   bind(mainBuffer);
+ }
  const floor=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,floor);
  const fv=new ArrayBuffer(60),fi=new Int16Array(fv),fb=new Int8Array(fv);
  [[-700,-650],[3190,-650],[3190,1450],[-700,-650],[3190,1450],[-700,1450]].forEach(([x,y],i)=>{fi[5*i]=x*10;fi[5*i+1]=y*10;fi[5*i+2]=-12;fb[i*10+8]=127});
  gl.bufferData(gl.ARRAY_BUFFER,fv,gl.STATIC_DRAW);
- const un=Object.fromEntries(["ex","ey","eye","center","offset","scale","pan","pigment","gloss","cmin","cmax","cut","side","cz","cutY","floorMode","markBearing","bearingZ","bearingX","bearingY"].map(s=>[s,gl.getUniformLocation(program,s)]));
+ const un=Object.fromEntries(["ex","ey","eye","center","offset","scale","pan","pigment","gloss","cmin","cmax","cut","side","cz","cutY","floorMode","markBearing","bearingZ","bearingX","bearingY","materialId","materialOrigin","mmPerPixel"].map(s=>[s,gl.getUniformLocation(program,s)]));
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  const ns="http://www.w3.org/2000/svg";
  const axes=[["X","#946353"],["Y","#417359"],["Z","#567a91"]].map(([label,color])=>{
@@ -363,10 +443,15 @@ async function start(){
      if(!visible(g))continue;
      const shift=globalShift(g),offset=add(g.o||[0,0,0],shift);
      const clipNode=S.mode==="end";
-     let corners;const movedLo=add(g.lo,shift),movedHi=add(g.hi,shift);
+     let corners,section;const movedLo=add(g.lo,shift),movedHi=add(g.hi,shift);
      if(clipNode){
-       if(!movedLo.every((v,k)=>v<=hi[k]&&movedHi[k]>=lo[k]))continue;
-       corners=bboxCorners(movedLo.map((v,k)=>Math.max(v,lo[k])),movedHi.map((v,k)=>Math.min(v,hi[k])));
+       const clippedLo=movedLo.map((v,k)=>Math.max(v,lo[k])),clippedHi=movedHi.map((v,k)=>Math.min(v,hi[k]));
+       if(clippedLo.some((v,k)=>v>clippedHi[k]))continue;
+       if(g.g==="mdf"){
+         if(clippedLo.some((v,k)=>v===clippedHi[k]))continue;
+         section=[sub(clippedLo,offset),sub(clippedHi,offset)];
+       }
+       corners=bboxCorners(clippedLo,clippedHi);
      }else corners=g.corners;
      let ox=clipNode?0:dot(shift,ex),oy=clipNode?0:dot(shift,ey);
      for(const pt of corners){
@@ -387,11 +472,11 @@ async function start(){
      const steel=["portal","post","seat","rail","retainer"].includes(g.type);
      if(S.mode==="end"&&S.node==="cut"&&steel)rgb=rgb.map(v=>Math.round(v*.9+32));
      const hardware=["bolt","washer","nut","sleeve"].includes(g.type);
-     if(S.mode==="end"&&S.node==="apart"&&!S.pick){if(hardware)rgb=structuralColors[g.type];else if(!S.tier)alpha=Math.min(alpha,.20);}
-     if(S.mode==="end"&&S.pick&&!selected){alpha=Math.min(alpha,steel?.16:.34);}
+     if(S.mode==="end"&&S.node==="apart"&&!S.pick){if(hardware)rgb=structuralColors[g.type];else if(!S.tier&&g.g!=="mdf")alpha=Math.min(alpha,.20);}
+     if(S.mode==="end"&&S.pick&&!selected&&g.g!=="mdf"){alpha=Math.min(alpha,steel?.16:.34);}
      const variableCut=S.mode==="end"&&S.node==="cut"&&steel&&(!S.pick||!selected);
      const gloss=g.g==="machine"?(alpha<.99?.69:.27):["bolt","nut","washer","sleeve"].includes(g.type)?.74:g.g==="mdf"?.05:.30;
-     items.push([g,offset,rgb,alpha,gloss,variableCut,dot(g.c,eye)+dot(shift,eye)]);
+     items.push([g,offset,rgb,alpha,gloss,variableCut,dot(g.c,eye)+dot(shift,eye),section]);
    }
    if(!items.length)return;
    if(!cameraFrame){
@@ -401,10 +486,11 @@ async function start(){
    const {center,spanX,spanY}=cameraFrame;
    const fit=2*S.zoom*Math.min(w/spanX,h/spanY)*(S.mode==="end"?.73:.82);
    gl.uniform3fv(un.center,center);gl.uniform3fv(un.ex,ex);gl.uniform3fv(un.ey,ey);gl.uniform3fv(un.eye,eye);gl.uniform2f(un.scale,fit/w,fit/h);gl.uniform2fv(un.pan,pan);
+   gl.uniform1f(un.mmPerPixel,2/fit);
    gl.uniform3fv(un.cmin,lo);gl.uniform3fv(un.cmax,hi);
    const sign=S.side==="left"?-1:1,depth=hi[0]-lo[0];gl.uniform1f(un.cutY,S.end==="rear"?670:130);gl.uniform1f(un.side,sign);gl.uniform1f(un.cz,sign*(sign<0?lo[0]+depth*S.clip:hi[0]-depth*S.clip));
    if(S.product==="printers"&&S.mode==="assembly"&&S.pitch>-.025){
-     bind(floor);gl.uniform3fv(un.offset,[0,0,0]);gl.uniform1f(un.cut,0);gl.uniform1f(un.floorMode,1);gl.enable(gl.BLEND);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,6);gl.depthMask(true);gl.disable(gl.BLEND);
+     bind(floor);gl.uniform1f(un.materialId,0);gl.uniform3fv(un.offset,[0,0,0]);gl.uniform1f(un.cut,0);gl.uniform1f(un.floorMode,1);gl.enable(gl.BLEND);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,0,6);gl.depthMask(true);gl.disable(gl.BLEND);
    }
    gl.uniform1f(un.floorMode,0);bind(mainBuffer);
    const tracks=S.mode==="end"&&S.tier&&S.bearing?groups.filter(g=>g.g==="rail"&&g.t===1&&g.hi[0]-g.lo[0]<50&&g.hi[1]-g.lo[1]>500&&Math.abs(g.c[0]-nodeX())<85):[];
@@ -412,10 +498,18 @@ async function start(){
      const x=tracks.slice(0,2).flatMap(g=>[g.lo[0],g.hi[0]]);while(x.length<4)x.push(9999);
      gl.uniform4fv(un.bearingX,x);gl.uniform2fv(un.bearingY,[tracks[0].lo[1],tracks[0].hi[1]]);
    }
-   function render([g,off,rgb,alpha,gloss,cut]){
+   function render([g,off,rgb,alpha,gloss,cut,,section]){
      gl.uniform1f(un.markBearing,tracks.length&&(tracks.includes(g)||g.type==="portal")?1:0);
      gl.uniform1f(un.bearingZ,1263+off[2]);
-     gl.uniform4f(un.pigment,rgb[0]/255,rgb[1]/255,rgb[2]/255,alpha);gl.uniform1f(un.gloss,gloss);gl.uniform1f(un.cut,cut?1:0);gl.uniform3fv(un.offset,off);gl.drawArrays(gl.TRIANGLES,g.start,g.count);
+     const material=S.palette==="real"?g.deckMaterial:0;
+     gl.uniform1f(un.materialId,material);
+     if(material){
+       const [x,y,z]=g.o||[0,0,0];
+       gl.uniform3f(un.materialOrigin,x,y,material===2?z-g.lo[2]:z);
+     }
+     gl.uniform4f(un.pigment,rgb[0]/255,rgb[1]/255,rgb[2]/255,alpha);gl.uniform1f(un.gloss,gloss);gl.uniform1f(un.cut,cut?1:0);gl.uniform3fv(un.offset,off);
+     if(section)drawDeckSection(...section);
+     else gl.drawArrays(gl.TRIANGLES,g.start,g.count);
    }
    for(const item of items)if(item[3]>=.99)render(item);
    gl.enable(gl.BLEND);gl.depthMask(false);
