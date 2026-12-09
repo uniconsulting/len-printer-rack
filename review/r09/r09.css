@@ -193,3 +193,41 @@ strong{font-weight:400}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
 
+
+/* Printer and rated-load visibility is local to the CAD viewer. */
+.load-overlay{position:absolute;left:0;top:54px;width:100%;height:calc(100% - 108px);pointer-events:none;z-index:1;overflow:hidden;stroke:none}
+.load-overlay .load-stem{stroke:#155d3b;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.load-overlay .load-point{fill:#46d186;stroke:#155d3b;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.load-overlay .load-tag{fill:#fdfefb;stroke:#155d3b;stroke-width:1.2;vector-effect:non-scaling-stroke}
+.load-overlay .load-text{fill:#154c30;stroke:none;font:13px/1 Garet,"Segoe UI",sans-serif;text-anchor:middle;dominant-baseline:central}
+.model-options{display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
+.model-options label{cursor:pointer}
+.model-options label:has(:disabled){opacity:.54;cursor:default}
+.overlay-note,.load-summary{margin:3px 4px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;line-height:1.45;color:var(--sub)}
+.load-summary strong{display:block;color:var(--darkgreen);font-size:15px;margin-bottom:2px;-webkit-text-stroke:.015em currentColor}
+.load-summary span{display:block}
+.placement{margin-top:clamp(24px,4vw,40px);border-top:1px solid var(--line);padding-top:24px}
+.placement-heading h2{font-size:clamp(23px,2.6vw,31px);margin-bottom:6px}
+.placement-heading p{font-size:14px;color:var(--sub)}
+.placement-groups{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.placement-tier h3{font-size:19px;margin:0 0 8px}
+.placement-tier ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.placement-slot{min-width:0;display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);line-height:1.35;font-size:14px}
+.slot-code{display:grid;place-items:center;width:32px;height:28px;background:#dcf6e7;color:var(--darkgreen);border-radius:6px;font-size:13px}
+.placement-slot b{font-weight:400;color:var(--ink);overflow-wrap:anywhere}
+.placement-slot small{display:block;color:var(--sub);font-size:12px;margin-top:4px}
+.placement-note{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.45}
+@media(max-width:980px){.model-foot{flex-wrap:wrap}.model-foot>span{margin-left:auto}}
+@media(max-width:640px){
+  .model-foot{flex-direction:column;align-items:flex-start;gap:0}
+  .model-options{width:100%;gap:4px 12px}
+  .model-foot>span{text-align:left;margin:0 0 6px}
+  .load-summary,.overlay-note{margin-inline:2px}
+  .placement-groups{grid-template-columns:minmax(0,1fr);gap:16px}
+  .load-overlay .load-text{font-size:11px}
+}
+@media(max-width:360px){.model-options{gap:3px 8px}.model-options label{font-size:12px;gap:4px}}
+
+.model[data-printer-mode=true] .stage{height:clamp(420px,41vw,560px)}
+@media(max-width:980px){.model[data-printer-mode=true] .stage{height:clamp(440px,66vw,560px)}}
+@media(max-width:640px){.model[data-printer-mode=true] .stage{height:clamp(380px,106vw,460px)}}

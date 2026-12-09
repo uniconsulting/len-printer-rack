@@ -38,7 +38,7 @@
     "Rounded values from the engineering coordination receipt; not recalculated by the interface.",
     "Foot stiffness and contact, actual force spectrum, supports, machine foot arrangement, fastener fit and first-article geometry require physical checks."
   ],
-  "schema": "len.rack.r09.public-source.v2",
+  "schema": "len.rack.r09.public-source.v3",
   "source_pins": [
     {
       "source": "cad/LEN_R09_Flush_Concept.step",
@@ -69,6 +69,14 @@
       "sha256": "a718cda8ec7c805fe43fb25707c585a13f2d8cadd5a2a726ebf4cba106b7874b"
     },
     {
+      "source": "deck/design8-feet.csv",
+      "sha256": "c89d5884f7673fe44ccfdef1398b2dc7704996f87199102faab29d98d6c15a96"
+    },
+    {
+      "source": "deck/future8-feet.csv",
+      "sha256": "7c3283ba54256f5f8845bdb4b8c6778e9e139e434994791afac1c25459a4506d"
+    },
+    {
       "source": "deck/geometry-final.json",
       "sha256": "d520ef802940e21815104324902d7a1e995523a600e29382b090230aa8a4766f"
     },
@@ -77,12 +85,32 @@
       "sha256": "62ac4ee8b6116968b4b539f4f6d1d47508802d0d630345df42ce2e5b83ea464c"
     },
     {
+      "source": "deck/layout-check.json",
+      "sha256": "bd69379cdbf1b93436ac44e8c5c264e5496dc520d059337cee1540f70573c548"
+    },
+    {
       "source": "deck/trim-sensitivity.json",
       "sha256": "a34d742024c8ca33bb855e02dc108f099b04a2567c4009b7c64e2f263d76e053"
     },
     {
       "source": "deck/verification.json",
       "sha256": "148a1c11ad7b8a04bcbe739b19a71626f62380bca5613fa1cf0e2a4a4173081b"
+    },
+    {
+      "source": "equipment-layout-input.json",
+      "sha256": "3f720aea68ed307c687f7f3e47860f1ea0ec60a2128cc6f4bca8cc6a3e58ee17"
+    },
+    {
+      "source": "equipment-mesh-inputs/bambu.json",
+      "sha256": "87789e01dd1340077041d0ec41907383ec4af8c8503ada60833f737a60621753"
+    },
+    {
+      "source": "equipment-mesh-inputs/creality.json",
+      "sha256": "11b9af35506e26bb09edeb5148d50c7d09d6d3d93021aa4c5170575f5081b3ad"
+    },
+    {
+      "source": "equipment-mesh-inputs/qidi_snap.json",
+      "sha256": "653455b887c1fd19ea3befb137e24f1b7dc17a804176ad96fde54dddab2e2f2d"
     },
     {
       "source": "flush-geometry-check.json",
@@ -113,6 +141,10 @@
       "sha256": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1"
     },
     {
+      "source": "media/load-overlay-source-receipt.json",
+      "sha256": "accea7aabc2bb89419a2d57bc8ffe4550ee4d3a36ff4d2b575318ce2c2c0eed9"
+    },
+    {
       "source": "media/load-receipt.json",
       "sha256": "5d6282addecde46e0c41b55e9508180bb31fad8f8c68211ef3caa0bb9b09bf07"
     },
@@ -123,6 +155,10 @@
     {
       "source": "media/native-layout-receipt.json",
       "sha256": "8b5d97361ada98cb87d9157cb1514a52030bdd7cdd400b38eebd2743ada11cd9"
+    },
+    {
+      "source": "media/printers-layout-receipt.json",
+      "sha256": "05ce67c70232f432494b9a80fec08fae6bbe49a8e9d2e0254b106646dfc7349c"
     },
     {
       "source": "media/r09-layout-preview.png",
@@ -157,6 +193,10 @@
       "sha256": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
     },
     {
+      "source": "media/render-printer-layout.py",
+      "sha256": "58d245787ccc40cc16b4e7636f07bdca587a9c40e3b1056f06b1fc4b9e61a59f"
+    },
+    {
       "source": "media/shelf-section.svg",
       "sha256": "f74fc300785c4a48270af4e6782cde2473278338cd8e2e32b82a5a93ecd3bce4"
     },
@@ -177,6 +217,10 @@
       "sha256": "2d5e1f6f57af7604f7913bf74576167ec63eb2f6e4b17a86aab4fc913fbe69c5"
     },
     {
+      "source": "previously-checked-placement-input.json",
+      "sha256": "010e0e749d09f8ede4991939bf2e31e09e0497d676aa466bb273e029f491853f"
+    },
+    {
       "source": "support/support-screen.json",
       "sha256": "4407f6910669982cae80b63d531b96b46baf352d98dacefe68620d83ed918b80"
     }
@@ -187,8 +231,8 @@
       "bytes": 1520830
     },
     "index.html": {
-      "sha256": "b8b181f94827c1bd7bb9770a4f6d579770d34ccb2b37a77bc48dbc72db031af5",
-      "bytes": 14021
+      "sha256": "f3e3a2281453251ab1500f3f1ce2bf344f640829d9e72b836edddc3aa5772052",
+      "bytes": 16188
     },
     "r09-layout-preview.png": {
       "sha256": "3924782b9fa8c5a785e108969e12e82d411c3833ccb13c4391af199499bf0c04",
@@ -282,12 +326,12 @@
       ]
     },
     "r09.css": {
-      "sha256": "541d58dffd96b7993cf5e03dd5a477de6da536af868bb51adcfc17926bf24762",
-      "bytes": 12755
+      "sha256": "6d6b8824f9c6c30567aefff588451aa6048e8124ff53338af5811020636d3dbd",
+      "bytes": 15968
     },
     "r09.js": {
-      "sha256": "335fcb7a1f474527a6696de63197b13ebe4d3b2466ffa7e340665d91320e1e13",
-      "bytes": 12419
+      "sha256": "d4ddbc49f9e7545c1ce71a58a9aca548a85410a0b3e03c09f70f1a8d40cab9ec",
+      "bytes": 21212
     },
     "rack-cover.png": {
       "sha256": "8fb4f72dcd4d863192cf2217a80c69cdfd72f95ce3267a10d37b9ade6365206c",
@@ -320,6 +364,31 @@
         "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
         "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
       }
+    },
+    "r09-printers.json": {
+      "sha256": "b8e87f7b8c21034842261756809bb28ec78ffc34d81a4c3b5905571338d8b806",
+      "bytes": 4953827,
+      "source_pins_at_render": {
+        "equipment-mesh-inputs/bambu.json": "87789e01dd1340077041d0ec41907383ec4af8c8503ada60833f737a60621753",
+        "equipment-mesh-inputs/creality.json": "11b9af35506e26bb09edeb5148d50c7d09d6d3d93021aa4c5170575f5081b3ad",
+        "equipment-mesh-inputs/qidi_snap.json": "653455b887c1fd19ea3befb137e24f1b7dc17a804176ad96fde54dddab2e2f2d",
+        "equipment-layout-input.json": "3f720aea68ed307c687f7f3e47860f1ea0ec60a2128cc6f4bca8cc6a3e58ee17",
+        "previously-checked-placement-input.json": "010e0e749d09f8ede4991939bf2e31e09e0497d676aa466bb273e029f491853f",
+        "deck/layout-check.json": "bd69379cdbf1b93436ac44e8c5c264e5496dc520d059337cee1540f70573c548",
+        "deck/geometry-final.json": "d520ef802940e21815104324902d7a1e995523a600e29382b090230aa8a4766f",
+        "deck/future8-feet.csv": "7c3283ba54256f5f8845bdb4b8c6778e9e139e434994791afac1c25459a4506d",
+        "deck/design8-feet.csv": "c89d5884f7673fe44ccfdef1398b2dc7704996f87199102faab29d98d6c15a96",
+        "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
+        "media/render-printer-layout.py": "58d245787ccc40cc16b4e7636f07bdca587a9c40e3b1056f06b1fc4b9e61a59f",
+        "physics/mass-input.json": "f08a1c2463658387a38250fcf90678a86a5e186baf58f215c89609699ef07288",
+        "cad/LEN_R09_Flush_Concept.step": "80b39dea3a4e5dd120a65a528e99ae58d183845f01fe34fb3bbe5809746cc669",
+        "media/printers-layout-receipt.json": "05ce67c70232f432494b9a80fec08fae6bbe49a8e9d2e0254b106646dfc7349c",
+        "media/load-overlay-source-receipt.json": "accea7aabc2bb89419a2d57bc8ffe4550ee4d3a36ff4d2b575318ce2c2c0eed9"
+      },
+      "groups": 409,
+      "slots": 8,
+      "source_mesh_parts_verified": 589,
+      "default_geometry_state": "open"
     }
   },
   "brand_assets": {
@@ -339,5 +408,23 @@
       "sha256": "4416e581725fcc55de902d0c245ddaf72f7025397e1c750dd450d17a9f844114",
       "bytes": 7362
     }
+  },
+  "printer_layout": {
+    "schema": "len.rack.r09.printer-layout.v1",
+    "mesh_groups": 409,
+    "slots": 8,
+    "per_tier": 4,
+    "registered_seven_kg": 252.26,
+    "conditional_reserve": "В3 H2D-C",
+    "future8_nominal_kg": 290.96,
+    "rated_per_slot_kg": 60,
+    "rated_per_tier_kg": 240,
+    "rated_total_kg": 480,
+    "placement_source": "future8",
+    "rated_layout_source": "future8rated",
+    "foot_patch_count": 32,
+    "foot_patch_minimum_margin_mm": 16.5,
+    "geometry_scope": "Семь зарегистрированных моделей; восьмое место H2D-C условное. Внешняя геометрия восстановлена по паспортам и фотографиям, не натурный обмер. Пятна опирания 25×25 мм — допущение расчётной модели; не аттестованная геометрия ножек. Полный ход крышек, доступ и посадки требуют измерений.",
+    "source_aliases_note": "Equipment-mesh input names identify the previously validated nominal visual envelopes reused for the current placement, not download links."
   }
 }

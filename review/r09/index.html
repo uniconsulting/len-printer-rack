@@ -33,16 +33,27 @@
       </div>
       <div class="stage">
         <canvas id="canvas" tabindex="0" aria-label="CAD R09. Поворот перетаскиванием или стрелками, масштаб колесом или щипком."></canvas>
+        <svg id="load-overlay" class="load-overlay" aria-hidden="true" focusable="false"></svg>
         <p id="status" role="status">Загружаем геометрию R09…</p>
         <div class="camera" role="group" aria-label="Проекция"><button type="button" data-camera="iso" aria-pressed="true">3D</button><button type="button" data-camera="front" aria-pressed="false">Фасад</button><button type="button" data-camera="side" aria-pressed="false">Профиль</button></div>
-        <div class="stage-label"><span class="dot"></span><span id="stage-label">CAD-каркас без принтеров</span></div>
+        <div class="stage-label"><span class="dot"></span><span id="stage-label">8 мест · расчёт по 60 кг</span></div>
         <div class="zoom" role="group" aria-label="Масштаб">
           <button type="button" id="out" aria-label="Отдалить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
           <button type="button" id="home" aria-label="Вписать модель"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M12 8v8M8 12h8"/></svg></button>
           <button type="button" id="in" aria-label="Приблизить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12m-6-6v12"/></svg></button>
         </div>
       </div>
-      <footer class="model-foot"><label><input type="checkbox" id="decks" checked> Настилы</label><span>Перетаскивание · масштаб колесом или щипком</span></footer>
+      <footer class="model-foot">
+        <div class="model-options" role="group" aria-label="Видимость слоёв модели">
+          <label><input type="checkbox" id="decks" checked> Настилы</label>
+          <label><input type="checkbox" id="printers" checked disabled> Принтеры</label>
+          <label><input type="checkbox" id="loads" checked disabled> Нагрузка</label>
+        </div>
+        <span>Перетаскивание · масштаб колесом или щипком</span>
+      </footer>
+      <p id="overlay-note" class="overlay-note" hidden>Принтеры и нагрузка доступны в общем виде стеллажа.</p>
+      <p id="load-summary" class="load-summary" hidden><strong>Расчётная нагрузка: 480 кг</strong><span>В1–В4 и Н1–Н4 — по 60 кг на место, 240 кг на ярус. Стрелки обозначают суммарную массу на четырёх площадках каждого места, не фактический вес принтера.</span></p>
+      <p id="printer-error" class="overlay-note" role="status" hidden>Не удалось открыть модели принтеров. Каркас остаётся доступен; обновите страницу.</p>
     </section>
 
     <aside class="info" aria-label="Конструкция">
@@ -62,6 +73,15 @@
       </div>
     </aside>
   </div>
+
+  <section class="placement" id="placement" aria-labelledby="placement-title" hidden>
+    <div class="placement-heading">
+      <h2 id="placement-title">Схема размещения · 4 + 4</h2>
+      <p>Справочные массы моделей, отдельно от расчёта 8 × 60 кг.</p>
+    </div>
+    <div id="placement-groups" class="placement-groups"></div>
+    <p class="placement-note">Семь зарегистрированных принтеров — 252,26 кг. С резервным H2D-C — 290,96 кг. Массы справочные, без натурного обмера. Габариты принтеров модельные: открытые крышки и доступ требуют натурной проверки.</p>
+  </section>
 
   <section class="section layers" id="layers" aria-labelledby="layers-title">
     <div class="section-heading">
