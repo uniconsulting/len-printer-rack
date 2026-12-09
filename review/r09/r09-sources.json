@@ -38,7 +38,7 @@
     "Rounded values from the engineering coordination receipt; not recalculated by the interface.",
     "Foot stiffness and contact, actual force spectrum, supports, machine foot arrangement, fastener fit and first-article geometry require physical checks."
   ],
-  "schema": "len.rack.r09.public-source.v3",
+  "schema": "len.rack.r09.public-source.v4",
   "source_pins": [
     {
       "source": "cad/LEN_R09_Flush_Concept.step",
@@ -186,7 +186,7 @@
     },
     {
       "source": "media/rack-layout.svg",
-      "sha256": "ff30582e02bfb5890c0b21d37a01eb5df242a852ec6a0e3619d241ff39e671f1"
+      "sha256": "d29bddd917eef97f53947ea668313239506136149aa88323d45929630fd06d17"
     },
     {
       "source": "media/render-native-layout.py",
@@ -198,7 +198,11 @@
     },
     {
       "source": "media/shelf-section.svg",
-      "sha256": "f74fc300785c4a48270af4e6782cde2473278338cd8e2e32b82a5a93ecd3bce4"
+      "sha256": "374335e77c2d02d412d7803e076d7148727d036a37e8e17c22c285bc147dba26"
+    },
+    {
+      "source": "media/web-illustration-logo-receipt.json",
+      "sha256": "06eb63b2e0e14b2d2777692a13668220db7a03cd5b3c9e1b8e091103230f1e4c"
     },
     {
       "source": "physics/fit-summary-complete.json",
@@ -342,8 +346,8 @@
       ]
     },
     "rack-layout.svg": {
-      "sha256": "ff30582e02bfb5890c0b21d37a01eb5df242a852ec6a0e3619d241ff39e671f1",
-      "bytes": 94410,
+      "sha256": "d29bddd917eef97f53947ea668313239506136149aa88323d45929630fd06d17",
+      "bytes": 77735,
       "source_pins_at_render": {
         "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
         "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
@@ -351,11 +355,21 @@
         "media/brand/len.svg": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
         "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
         "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+      },
+      "html_illustration_brand_stamp": false,
+      "web_variant_receipt": {
+        "source": "media/web-illustration-logo-receipt.json",
+        "sha256": "06eb63b2e0e14b2d2777692a13668220db7a03cd5b3c9e1b8e091103230f1e4c"
+      },
+      "web_variant_generator": {
+        "source": "media/render-native-layout.py",
+        "sha256": "c86941dd8f40fd4b4576bfc00aecaac6c4be098dbf036a941a8d710ef40ef44d",
+        "mode": "--web-only"
       }
     },
     "shelf-section.svg": {
-      "sha256": "f74fc300785c4a48270af4e6782cde2473278338cd8e2e32b82a5a93ecd3bce4",
-      "bytes": 89083,
+      "sha256": "374335e77c2d02d412d7803e076d7148727d036a37e8e17c22c285bc147dba26",
+      "bytes": 72406,
       "source_pins_at_render": {
         "cad/assembly-index.json": "362b3140915d306d1e05d0baea14a65a741a2caf134b1b00ffcfa3392d2e0f41",
         "flush-geometry-check.json": "86069cf150d6ba21b0890b0cb663226e9bacd28ae64bc7a9672770254de60d39",
@@ -363,6 +377,16 @@
         "media/brand/len.svg": "e0f90b6738542d33c5e0986a83207a07950155cd4f47b6309a22dcc419ca80c1",
         "media/brand/Garet-Book.woff2": "5ed2fd6bbef9e7d6d55f93c908b07fb226f9c4934f59fa7e5056987c7569fcd1",
         "media/render-native-layout.py": "7291e72aeb87fad4cffc6a0d739aba5d987ebb0d1c33cc89bd106b4748121cdc"
+      },
+      "html_illustration_brand_stamp": false,
+      "web_variant_receipt": {
+        "source": "media/web-illustration-logo-receipt.json",
+        "sha256": "06eb63b2e0e14b2d2777692a13668220db7a03cd5b3c9e1b8e091103230f1e4c"
+      },
+      "web_variant_generator": {
+        "source": "media/render-native-layout.py",
+        "sha256": "c86941dd8f40fd4b4576bfc00aecaac6c4be098dbf036a941a8d710ef40ef44d",
+        "mode": "--web-only"
       }
     },
     "r09-printers.json": {
