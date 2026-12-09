@@ -48,7 +48,8 @@ function exteriorYaw(){return S.side==="left"?-.87:.87}
 function home(orient="iso"){
   let pair=cameras[orient]||cameras.iso;
   if(orient==="iso"){
-    if(S.mode==="end"){
+    if(S.product==="storage"&&S.mode==="assembly")pair=[.41,.46];
+    else if(S.mode==="end"){
       const side=S.side==="left"?-1:1;
       pair=S.end==="rear"?[side*2.35,.27]:[exteriorYaw(),S.end==="full"?.40:.29];
     }else if(S.mode==="x")pair=[.43,.67];else if(S.mode==="explode")pair=[.42,.37];else if(S.mode==="printer")pair=[selectedKey()==="U1"?-.42:.40,.19];
@@ -65,8 +66,9 @@ function checkLid(g){return !g.state||g.state==="both"||g.state===S.lid}
 function visible(g){
  if(S.product==="storage"){
    if(g.g==="roof")return S.storageRoof&&S.mode==="assembly";
-   if(S.mode==="sframe"||S.mode==="shardware")return !["deck","box"].includes(g.g);
-   return !(g.g==="deck"&&!S.storageDeck||g.g==="box"&&!S.storageBoxes);
+   if(S.mode==="sframe")return !["deck","box","topclip"].includes(g.g);
+   if(S.mode==="shardware")return !["deck","box"].includes(g.g);
+   return !((g.g==="deck"||g.g==="topclip")&&!S.storageDeck||g.g==="box"&&!S.storageBoxes);
  }
  if(S.mode==="printer")return g.g==="machine"&&g.printer===S.printer&&checkLid(g);
  if(g.g==="machine")return S.mode==="assembly"&&S.machines&&checkLid(g);
@@ -121,7 +123,7 @@ function globalShift(g){
   return mul(d,S.spread);
 }
 const structuralColors={post:[64,77,79],portal:[72,126,118],retainer:[178,111,52],bolt:[224,167,73],washer:[90,158,181],nut:[176,110,147],sleeve:[111,168,139],seat:[94,127,150],rail:[85,100,106],planx:[69,139,112],rubber:[52,70,62],mdf:[182,154,112],base:[72,84,78],backend:[96,106,108],weld:[135,111,82]};
-const storageParts={post:["Стойки",[66,92,102]],rail:["Ригели",[84,126,107]],brace:["Распорки",[121,147,153]],deck:["Настилы",[184,151,108]],hardware:["Накладки",[134,162,112]],box:["Упаковка",[190,165,136]]};
+const storageParts={post:["Стойки",[66,92,102]],rail:["Ригели",[84,126,107]],brace:["Распорки",[121,147,153]],deck:["Настилы",[184,151,108]],hardware:["Накладки",[134,162,112]],topclip:["Зацепы R1",[141,154,159]],box:["Упаковка",[190,165,136]]};
 function materialLabel(g){
   const m=(g.mat||"").toLowerCase();
   if(m.includes("фанер"))return "Фанера";if(g.product==="storage"&&g.g==="box")return "Упаковка";
@@ -194,7 +196,7 @@ function chooseSheet(){
  $("download").textContent=m?"Скачать GIF ↓":"Скачать PNG ↓";
  $("sheetsToggle").setAttribute("aria-pressed",S.sheets&&!m);$("loadsToggle").setAttribute("aria-pressed",S.sheets&&!!m);
  if(m){drawMotion(false);$("download").href=m.src;$("download").download=m.file;}
- else{motionPlaying=false;$("thumb").src=sheets[i];$("download").href=sheets[i];$("download").download=(S.product==="storage"?"LEN_ST_R0_":"LEN_R06_")+(i+1)+".png";}
+ else{motionPlaying=false;$("thumb").src=sheets[i];$("download").href=sheets[i];$("download").download=(S.product==="storage"?"LEN_ST_R1_":"LEN_R06_")+(i+1)+".png";}
 }
 function imageDialog(src,title){
  $("bigPic").src=src;$("bigPic").alt=title;$("dialogTitle").textContent=title;if(!dlg.open)dlg.showModal();imageScale(false);
@@ -233,14 +235,14 @@ function panel(){
   if(m==="printer")showSources();else{
     $("metricHeading").textContent="Габариты стеллажа";[2480,800,1331].forEach((v,i)=>$("metric"+i).textContent=v);
   }
-  const storage=S.product==="storage";$("storageControls").hidden=!storage||m!=="assembly";
+  const storage=S.product==="storage";$("storageControls").hidden=!storage||m!=="assembly";$("storageR1Info").hidden=!storage;
   $("storageBoxLabel").hidden=!storage||!groups.some(g=>g.g==="box");
   $("storageRoofLabel").hidden=!storage||!groups.some(g=>g.g==="roof");
   if(storage){
     $("storageDeck").checked=S.storageDeck;$("storageBoxes").checked=S.storageBoxes;
     for(const id of ["assemblyControls","lidControls","nodeControls","tierControls","explodeControls","printerControls","sourceCard"])$(id).hidden=true;
-    $("caption").textContent=m==="sframe"?"Трубы и накладки":m==="shardware"?"Разъёмные соединения":"Три секции · десять настилов";
-    $("description").textContent=m==="sframe"?"Несущие трубы и связи трёх секций.":m==="shardware"?"На каркасе выделены соединительные накладки с отверстиями. Болты М6 и распорные втулки приведены в чертежах.":"В левой секции четыре полки. На каждой помещается десять упаковок 71 × 206 × 208 мм. Допустимая нагрузка на складской стеллаж уточняется.";
+    $("caption").textContent=m==="sframe"?"Трубы и накладки":m==="shardware"?"Разъёмные соединения":"Три секции · 13 настилов, включая 3 верхних";
+    $("description").textContent=m==="sframe"?"Несущие трубы и связи трёх секций.":m==="shardware"?"Зелёным выделены соединительные накладки и съёмные зацепы верхних настилов. Болты М6 и распорные втулки приведены в чертежах.":"В левой секции четыре полки по десять упаковок 71 × 206 × 208 мм. На существующей раме три дополнительных горизонтальных настила под скосом для мелочей. Привязка скоса принята по R0, не новый обмер. Нагрузка и доступ к верхним полкам требуют натурной проверки.";
     [2500,500,1780].forEach((v,i)=>$("metric"+i).textContent=v);
   }
   showPartButtons();paletteKey();refreshStill();
@@ -310,7 +312,7 @@ function route(){
  S.product=product;const storage=product==="storage";
  groups=allGroups.filter(g=>storage?g.product==="storage":g.product!=="storage");sheets=storage?storageSheets:printerSheets;motion=storage?[]:printerMotions;
  S.pick=null;S.mode="assembly";S.palette="real";$("palette").value="real";motionPlaying=false;
- $("catalog").hidden=true;$("app").hidden=false;$("productTitle").textContent=storage?"Для деталей и катушек":"Для принтеров";$("productRevision").textContent=storage?"Складской стеллаж · R0":"Архив R06 · 7 принтеров";
+ $("catalog").hidden=true;$("app").hidden=false;$("productTitle").textContent=storage?"Для деталей и катушек":"Для принтеров";$("productRevision").textContent=storage?"Складской стеллаж · проект R1":"Архив R06 · 7 принтеров";
  document.title="Лён / Стеллажи / "+$("productTitle").textContent;
  document.querySelectorAll("[data-mode]").forEach(b=>b.hidden=!(storage?["assembly","sframe","shardware"]:["assembly","end","x","explode","printer"]).includes(b.dataset.mode));
  fillDocuments();chooseSheet();setSheet(false);panel();home();window.scrollTo(0,0);prepareModel();
@@ -331,7 +333,11 @@ async function start(){
    const response=await fetch(url);if(!response.ok)throw Error("Не удалось загрузить модель: "+response.status);
    return response.arrayBuffer();
  }));
- const stream=new Blob(bytes).stream().pipeThrough(new DecompressionStream("gzip")),buffer=await new Response(stream).arrayBuffer(),cpu=new Int16Array(buffer);
+ const stream=new Blob(bytes).stream().pipeThrough(new DecompressionStream("gzip")),baseBuffer=await new Response(stream).arrayBuffer();
+ const r1Response=await fetch("geometry/storage-r1-mesh.bin");if(!r1Response.ok)throw Error("Не удалось загрузить верхние настилы R1: "+r1Response.status);
+ const r1Buffer=await r1Response.arrayBuffer(),combined=new Uint8Array(baseBuffer.byteLength+r1Buffer.byteLength);
+ combined.set(new Uint8Array(baseBuffer));combined.set(new Uint8Array(r1Buffer),baseBuffer.byteLength);
+ const buffer=combined.buffer,cpu=new Int16Array(buffer);
  const mainBuffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,mainBuffer);gl.bufferData(gl.ARRAY_BUFFER,buffer,gl.STATIC_DRAW);
  const attr=[gl.getAttribLocation(program,"p"),gl.getAttribLocation(program,"n")];
  function bind(src){gl.bindBuffer(gl.ARRAY_BUFFER,src);gl.enableVertexAttribArray(attr[0]);gl.enableVertexAttribArray(attr[1]);gl.vertexAttribPointer(attr[0],3,gl.SHORT,false,10,0);gl.vertexAttribPointer(attr[1],3,gl.BYTE,true,10,6)}
@@ -380,7 +386,7 @@ async function start(){
        if(selected)rgb=structuralColors[g.type]||[235,164,50];
      }
      if(S.product==="storage"&&S.mode==="shardware"){
-       if(["hardware","plate","joint","fastener"].includes(g.g))rgb=[82,151,121];
+       if(["hardware","plate","joint","fastener","topclip"].includes(g.g))rgb=[82,151,121];
        else alpha=Math.min(alpha,.18);
      }
      const steel=["portal","post","seat","rail","retainer"].includes(g.type);
